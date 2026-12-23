@@ -68,6 +68,7 @@ fun CloudTabScreen(state: YushalaUiState, vm: YushalaViewModel) {
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
     var displayName by remember { mutableStateOf("") }
+    var useSupabaseAuth by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -93,6 +94,30 @@ fun CloudTabScreen(state: YushalaUiState, vm: YushalaViewModel) {
             }
         ) {
             if (state.cloudEmail == null) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    val activeColors = ButtonDefaults.buttonColors(
+                        containerColor = SaffronGold,
+                        contentColor = Color(0xFF240905)
+                    )
+                    val idleColors = ButtonDefaults.buttonColors(
+                        containerColor = StudioSurface,
+                        contentColor = SoftCream
+                    )
+                    Button(
+                        onClick = { useSupabaseAuth = false },
+                        modifier = Modifier.weight(1f),
+                        colors = if (!useSupabaseAuth) activeColors else idleColors
+                    ) { Text("Yushala Cloud", fontSize = 11.sp, fontWeight = FontWeight.Bold) }
+                    Button(
+                        onClick = { useSupabaseAuth = true },
+                        modifier = Modifier.weight(1f),
+                        colors = if (useSupabaseAuth) activeColors else idleColors
+                    ) { Text("Supabase Auth", fontSize = 11.sp, fontWeight = FontWeight.Bold) }
+                }
+                Spacer(Modifier.height(8.dp))
                 OutlinedTextField(
                     value = displayName,
                     onValueChange = { displayName = it },
@@ -129,14 +154,28 @@ fun CloudTabScreen(state: YushalaUiState, vm: YushalaViewModel) {
                 Spacer(Modifier.height(8.dp))
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(
-                        onClick = { vm.cloudLogin(email, password) },
+                        onClick = {
+                            if (useSupabaseAuth) vm.supabaseLogin(email, password)
+                            else vm.cloudLogin(email, password)
+                        },
                         modifier = Modifier.weight(1f),
                         colors = ButtonDefaults.buttonColors(containerColor = SaffronGold, contentColor = Color(0xFF240905))
                     ) { Text("SIGN IN", fontWeight = FontWeight.Bold) }
                     OutlinedButton(
-                        onClick = { vm.cloudRegister(email, password, displayName.ifBlank { "Musician" }) },
+                        onClick = {
+                            val name = displayName.ifBlank { "Musician" }
+                            if (useSupabaseAuth) vm.supabaseRegister(email, password, name)
+                            else vm.cloudRegister(email, password, name)
+                        },
                         modifier = Modifier.weight(1f)
                     ) { Text("CREATE ACCOUNT", fontSize = 11.sp, color = WarmAmber) }
+                }
+                if (useSupabaseAuth) {
+                    Spacer(Modifier.height(6.dp))
+                    OutlinedButton(
+                        onClick = { vm.supabaseResetPassword(email) },
+                        modifier = Modifier.fillMaxWidth()
+                    ) { Text("RESET PASSWORD", fontSize = 11.sp, color = SoftCream) }
                 }
             } else {
                 Row(

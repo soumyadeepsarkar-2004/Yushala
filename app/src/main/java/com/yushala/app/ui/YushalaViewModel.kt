@@ -316,6 +316,58 @@ class YushalaViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
+    fun supabaseRegister(email: String, password: String, displayName: String) {
+        viewModelScope.launch(Dispatchers.IO) {
+            _uiState.update { it.copy(cloudLoading = true) }
+            val res = cloudClient.supabaseSignUp(email.trim(), password, displayName.ifBlank { "Musician" })
+            res.fold(
+                onSuccess = { auth ->
+                    if (auth.token.isNotBlank()) {
+                        store.saveCloudMeta(_uiState.value.cloudUrl, auth.email, auth.displayName, auth.token)
+                        _uiState.update { it.copy(cloudLoading = false, cloudEmail = auth.email, cloudDisplayName = auth.displayName, statusBanner = "Supabase account created for ${auth.displayName}") }
+                    } else {
+                        _uiState.update { it.copy(cloudLoading = false, statusBanner = "Check ${auth.email} to confirm your Supabase account") }
+                    }
+                },
+                onFailure = { e ->
+                    _uiState.update { it.copy(cloudLoading = false, statusBanner = "Supabase sign up: ${e.message}") }
+                }
+            )
+        }
+    }
+
+    fun supabaseLogin(email: String, password: String) {
+        viewModelScope.launch(Dispatchers.IO) {
+            _uiState.update { it.copy(cloudLoading = true) }
+            val res = cloudClient.supabaseSignIn(email.trim(), password)
+            res.fold(
+                onSuccess = { auth ->
+                    store.saveCloudMeta(_uiState.value.cloudUrl, auth.email, auth.displayName, auth.token)
+                    _uiState.update { it.copy(cloudLoading = false, cloudEmail = auth.email, cloudDisplayName = auth.displayName, statusBanner = "Signed in via Supabase as ${auth.displayName}") }
+                },
+                onFailure = { e ->
+                    _uiState.update { it.copy(cloudLoading = false, statusBanner = "Supabase sign in: ${e.message}") }
+                }
+            )
+        }
+    }
+
+    fun supabaseResetPassword(email: String) {
+        viewModelScope.launch(Dispatchers.IO) {
+            _uiState.update { it.copy(cloudLoading = true) }
+            val res = cloudClient.supabaseResetPassword(email.trim())
+            _uiState.update {
+                it.copy(
+                    cloudLoading = false,
+                    statusBanner = res.fold(
+                        onSuccess = { msg -> msg },
+                        onFailure = { e -> "Reset failed: ${e.message}" }
+                    )
+                )
+            }
+        }
+    }
+
     fun pullCloudItems() {
         viewModelScope.launch(Dispatchers.IO) {
             _uiState.update { it.copy(cloudLoading = true) }
