@@ -58,6 +58,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.yushala.app.data.AppTab
 import com.yushala.app.data.YushalaUiState
+import com.yushala.app.ui.labelsFor
 import com.yushala.app.ui.theme.DeepTerracotta
 import com.yushala.app.ui.theme.EmeraldOk
 import com.yushala.app.ui.theme.MutedSand
@@ -75,9 +76,11 @@ fun YushalaHeaderBar(
     onToggleRecord: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenTuner: () -> Unit,
-    onOpenCloud: () -> Unit
+    onOpenCloud: () -> Unit,
+    onOpenAbout: () -> Unit
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
+    val strings = labelsFor(state.appLanguage)
 
     Column(
         modifier = Modifier
@@ -153,20 +156,20 @@ fun YushalaHeaderBar(
                         containerColor = StudioCard
                     ) {
                         DropdownMenuItem(
-                            text = { Text("Cloud Sync, Backup & Recordings", color = WarmAmber) },
+                            text = { Text(strings.cloudMenu, color = WarmAmber) },
                             onClick = { menuExpanded = false; onOpenCloud() }
                         )
                         DropdownMenuItem(
-                            text = { Text("Settings / Preferences", color = SoftCream) },
+                            text = { Text(strings.settingsMenu, color = SoftCream) },
                             onClick = { menuExpanded = false; onOpenSettings() }
                         )
                         DropdownMenuItem(
-                            text = { Text("Pitch Meter / Tuner", color = SoftCream) },
+                            text = { Text(strings.tunerMenu, color = SoftCream) },
                             onClick = { menuExpanded = false; onOpenTuner() }
                         )
                         DropdownMenuItem(
-                            text = { Text("About Yushala", color = MutedSand) },
-                            onClick = { menuExpanded = false; onOpenSettings() }
+                            text = { Text(strings.aboutMenu, color = MutedSand) },
+                            onClick = { menuExpanded = false; onOpenAbout() }
                         )
                     }
                 }
@@ -178,11 +181,13 @@ fun YushalaHeaderBar(
 @Composable
 fun YushalaSubHeaderBar(
     activeTab: AppTab,
+    language: String = "English",
     onSelectSession: () -> Unit,
     onSelectFx: () -> Unit,
     onToggleMic: () -> Unit,
     micActive: Boolean
 ) {
+    val strings = labelsFor(language)
     val isFx = activeTab == AppTab.FX
     val isSettings = activeTab == AppTab.SETTINGS
     val isSession = !isFx && !isSettings
@@ -197,8 +202,8 @@ fun YushalaSubHeaderBar(
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            SubTabChip(label = "SESSION", selected = isSession, onClick = onSelectSession)
-            SubTabChip(label = "FX", selected = isFx, onClick = onSelectFx)
+            SubTabChip(label = strings.session, selected = isSession, onClick = onSelectSession)
+            SubTabChip(label = strings.fx, selected = isFx, onClick = onSelectFx)
         }
         Row(
             modifier = Modifier
@@ -216,7 +221,7 @@ fun YushalaSubHeaderBar(
                 modifier = Modifier.size(16.dp)
             )
             Spacer(Modifier.width(4.dp))
-            Text("MIC", color = if (micActive) EmeraldOk else SoftCream, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            Text(strings.mic, color = if (micActive) EmeraldOk else SoftCream, fontSize = 11.sp, fontWeight = FontWeight.Bold)
         }
     }
 }
@@ -256,6 +261,7 @@ fun YushalaInstrumentRail(
     onToggleSwarmandal: () -> Unit,
     onToggleManjeera: () -> Unit
 ) {
+    val strings = labelsFor(state.appLanguage)
     Column(
         modifier = Modifier
             .width(74.dp)
@@ -268,7 +274,7 @@ fun YushalaInstrumentRail(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         RailTile(
-            label = "Global",
+            label = strings.global,
             icon = Icons.Rounded.Public,
             selected = state.activeTab == AppTab.GLOBAL,
             enabled = state.isPlaying,
@@ -277,7 +283,7 @@ fun YushalaInstrumentRail(
             onTogglePlay = onToggleMasterPlay
         )
         RailTile(
-            label = "Tabla",
+            label = strings.tabla,
             icon = Icons.Rounded.Album,
             drawableRes = R.drawable.ic_inst_tabla,
             selected = state.activeTab == AppTab.TABLA,
@@ -286,7 +292,7 @@ fun YushalaInstrumentRail(
             onTogglePlay = onToggleTabla
         )
         RailTile(
-            label = "Melody",
+            label = strings.melody,
             icon = Icons.Rounded.Piano,
             drawableRes = R.drawable.ic_inst_harmonium,
             selected = state.activeTab == AppTab.HARMONIUM,
@@ -295,7 +301,7 @@ fun YushalaInstrumentRail(
             onTogglePlay = onToggleHarmonium
         )
         RailTile(
-            label = "Tanpura 1",
+            label = strings.tanpura1,
             icon = Icons.Rounded.MusicNote,
             drawableRes = R.drawable.ic_inst_tanpura_1,
             selected = state.activeTab == AppTab.TANPURA,
@@ -304,7 +310,7 @@ fun YushalaInstrumentRail(
             onTogglePlay = onToggleTanpura1
         )
         RailTile(
-            label = "Tanpura 2",
+            label = strings.tanpura2,
             icon = Icons.Rounded.GraphicEq,
             drawableRes = R.drawable.ic_inst_tanpura_2,
             selected = false,
@@ -313,7 +319,7 @@ fun YushalaInstrumentRail(
             onTogglePlay = onToggleTanpura2
         )
         RailTile(
-            label = "Trills",
+            label = strings.trills,
             icon = Icons.Rounded.Equalizer,
             drawableRes = R.drawable.ic_inst_swarmandal,
             selected = state.activeTab == AppTab.SWARMANDAL || state.activeTab == AppTab.VIBRAPHONE,
@@ -322,7 +328,7 @@ fun YushalaInstrumentRail(
             onTogglePlay = onToggleSwarmandal
         )
         RailTile(
-            label = "Manjeera",
+            label = strings.manjeera,
             icon = Icons.Rounded.NotificationsActive,
             drawableRes = R.drawable.ic_inst_manjeera,
             selected = state.activeTab == AppTab.MANJEERA,
@@ -331,7 +337,7 @@ fun YushalaInstrumentRail(
             onTogglePlay = onToggleManjeera
         )
         RailTile(
-            label = "Prefs",
+            label = strings.prefs,
             icon = Icons.Rounded.Settings,
             selected = state.activeTab == AppTab.SETTINGS,
             enabled = false,

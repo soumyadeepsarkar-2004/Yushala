@@ -23,6 +23,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -33,6 +36,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.yushala.app.data.AppTab
 import com.yushala.app.ui.YushalaViewModel
+import com.yushala.app.ui.labelsFor
 import com.yushala.app.ui.components.StudioSlider
 import com.yushala.app.ui.components.StudioToggle
 import com.yushala.app.ui.components.YushalaHeaderBar
@@ -71,6 +75,8 @@ class MainActivity : ComponentActivity() {
 private fun YushalaRoot(vm: YushalaViewModel = viewModel()) {
     val state by vm.uiState.collectAsState()
     val context = LocalContext.current
+    var showAboutDialog by remember { mutableStateOf(false) }
+    val strings = labelsFor(state.appLanguage)
 
     val micPermLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
@@ -96,11 +102,13 @@ private fun YushalaRoot(vm: YushalaViewModel = viewModel()) {
             onToggleRecord = { vm.toggleRecording() },
             onOpenSettings = { vm.selectTab(AppTab.SETTINGS) },
             onOpenTuner = { vm.selectTab(AppTab.TUNER) },
-            onOpenCloud = { vm.selectTab(AppTab.CLOUD) }
+            onOpenCloud = { vm.selectTab(AppTab.CLOUD) },
+            onOpenAbout = { showAboutDialog = true }
         )
 
         YushalaSubHeaderBar(
             activeTab = state.activeTab,
+            language = state.appLanguage,
             onSelectSession = { vm.selectTab(AppTab.GLOBAL) },
             onSelectFx = { vm.selectTab(AppTab.FX) },
             onToggleMic = { vm.setShowMicOverlay(true) },
@@ -204,7 +212,19 @@ private fun YushalaRoot(vm: YushalaViewModel = viewModel()) {
                 }) { Text("OPEN TUNER", color = SaffronGold) }
             },
             dismissButton = {
-                TextButton(onClick = { vm.setShowMicOverlay(false) }) { Text("CLOSE", color = Color.LightGray) }
+                TextButton(onClick = { vm.setShowMicOverlay(false) }) { Text(strings.close, color = Color.LightGray) }
+            }
+        )
+    }
+
+    if (showAboutDialog) {
+        AlertDialog(
+            onDismissRequest = { showAboutDialog = false },
+            containerColor = StudioCard,
+            title = { Text(strings.aboutTitle, color = WarmAmber, fontWeight = FontWeight.Bold) },
+            text = { Text(strings.aboutBody, color = Color.White, fontSize = 13.sp) },
+            confirmButton = {
+                TextButton(onClick = { showAboutDialog = false }) { Text(strings.close, color = SaffronGold) }
             }
         )
     }
