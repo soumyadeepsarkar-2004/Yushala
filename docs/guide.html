@@ -68,7 +68,7 @@
       <h2 id="api">REST API reference</h2>
       <p>
         Production base URL: <code>https://yushala-cloud-backend.onrender.com</code>.
-        Protected routes require <code>Authorization: Bearer &lt;token&gt;</code> obtained from login or registration.
+        Protected routes accept <code>Authorization: Bearer &lt;token&gt;</code> from either custom Yushala Cloud auth (HMAC token) or Supabase Auth (verified JWT via <code>/auth/v1/user</code>).
       </p>
       <div class="tbl-wrap">
         <table>
