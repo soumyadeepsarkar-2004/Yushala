@@ -3,107 +3,131 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Instruments — Yushala</title>
+  <title>Audio Engine &amp; DSP — Yushala Docs</title>
   <link rel="icon" href="assets/yushala-logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="docs.css" />
 </head>
 <body>
-  <div class="util-bar">
-    <div class="wrap util-inner">
-      <div class="util-links">
-        <a href="https://github.com/soumyadeepsarkar-2004/Yushala">GitHub</a>
-        <a href="https://yushala-cloud-backend.onrender.com/api/health">API Status</a>
-      </div>
-      <div class="util-links">
-        <a href="guide.html">User Guide</a>
-        <a href="instruments.html">Instruments</a>
-        <a href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">Download APK</a>
-      </div>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="wrap header-inner">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" type="button" onclick="document.getElementById('sb').classList.toggle('open')">Menu</button>
       <a class="brand" href="index.html">
-        <img src="assets/yushala-logo.svg" alt="Yushala Logo" />
+        <img src="assets/yushala-logo.svg" alt="Yushala" />
         <span>Yushala</span>
       </a>
-      <nav class="nav">
-        <a href="index.html">Overview</a>
-        <a class="active" href="instruments.html">Instruments</a>
-        <a href="index.html#compare">Compare</a>
-        <a href="guide.html">User Guide</a>
-      </nav>
-      <a class="btn btn-primary" href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">Download APK</a>
+      <span class="brand-sep">/</span>
+      <span class="brand-sub">Docs</span>
     </div>
+    <nav class="topbar-links">
+      <a href="https://yushala.vercel.app">Web App</a>
+      <a href="https://yushala-cloud-backend.onrender.com/api/health">API Health</a>
+      <a href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">Releases</a>
+      <a href="https://github.com/soumyadeepsarkar-2004/Yushala">GitHub</a>
+    </nav>
   </header>
 
-  <main class="wrap">
-    <div class="breadcrumb"><a href="index.html">Home</a> / Instruments</div>
-    <div class="title-row">
-      <div>
-        <h1>Instruments &amp; Audio Engine</h1>
-        <p class="lead">Every voice synthesized in real time at 44.1 kHz stereo with zero proprietary sample packs.</p>
+  <div class="shell">
+    <aside class="sidebar" id="sb" aria-label="Documentation navigation">
+      <div class="nav-group">
+        <div class="nav-group-title">Getting started</div>
+        <a class="nav-link" href="index.html">Overview</a>
+        <a class="nav-link" href="index.html#architecture">Architecture map</a>
+        <a class="nav-link" href="index.html#repository">Repository layout</a>
+        <a class="nav-link" href="index.html#offline-model">Offline-first model</a>
       </div>
-    </div>
+      <div class="nav-group">
+        <div class="nav-group-title">Audio and DSP</div>
+        <a class="nav-link active" href="instruments.html">Engine overview</a>
+        <a class="nav-link" href="#tuning">Just intonation ratios</a>
+        <a class="nav-link" href="#instruments">Instrument synthesis</a>
+        <a class="nav-link" href="#recording">Tuner, WAV and MIDI</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title">Backend and build</div>
+        <a class="nav-link" href="guide.html">REST API reference</a>
+        <a class="nav-link" href="guide.html#schema">Supabase schema</a>
+        <a class="nav-link" href="guide.html#android-build">Build the Android APK</a>
+        <a class="nav-link" href="guide.html#self-host">Self-host backend</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title">Community</div>
+        <a class="nav-link" href="contributing.html">Contributing guide</a>
+      </div>
+    </aside>
 
-    <div class="card-grid">
-      <div class="info-card">
-        <span class="tag">Drone</span>
-        <h3>Tanpura 1 &amp; 2 (10 Models)</h3>
-        <p>Dual independent stereo tanpuras supporting Pa, Ma, Ni, Dha, and Sa presets, pluck spacing, string order switch, jawari buzz, stereo pan, and per-string gain &amp; decay.</p>
-      </div>
-      <div class="info-card">
-        <span class="tag">Percussion</span>
-        <h3>Tabla (3 Models)</h3>
-        <p>61 traditional taals across 7 tempo families (Ati Vilambit to Ati Drut), independent Dayan/Bayan tuning &amp; volume, visual dual Dagga/Dayan drumheads, manual bol pads, and custom loop recorder.</p>
-      </div>
-      <div class="info-card">
-        <span class="tag">Melody</span>
-        <h3>Harmonium &amp; Lehra</h3>
-        <p>True Just Intonation (Natural) and Equal Tempered tuning, 440/432 Hz reference pitch, octave coupler, bellows pumping, sustained chords (Sa-Pa-Sa / Sa-Ma-Sa), and Only Notes in Raga mode.</p>
-      </div>
-      <div class="info-card">
-        <span class="tag">Plucked</span>
-        <h3>Swarmandal &amp; Vibraphone</h3>
-        <p>Interactive 1–3 octave string board with tilt/rotate controls and instant raga-locked cascades for alap, bandish transitions, and concert ambience.</p>
-      </div>
-      <div class="info-card">
-        <span class="tag">Rhythm Accent</span>
-        <h3>Manjeera (6 Models)</h3>
-        <p>Synchronized cymbal accompaniment with customizable cycle selection and x1–x4 speed multipliers locked to the active taal.</p>
-      </div>
-      <div class="info-card">
-        <span class="tag">Studio Processing</span>
-        <h3>FX, Pitch Tuner, WAV &amp; MIDI</h3>
-        <p>Per-instrument FX routing (EQ, Reverb, Compressor, ADSR), live mic autocorrelation Pitch Tuner, 44.1 kHz mic-mixed stereo WAV recording, and USB/Bluetooth MIDI keyboard support.</p>
-      </div>
-    </div>
-  </main>
+    <main class="doc">
+      <div class="crumb"><a class="inline" href="index.html">Docs</a> / Audio Engine &amp; DSP</div>
+      <h1>Audio engine and DSP reference</h1>
+      <p class="lead">
+        All audio in <code>YushalaAudioEngine.kt</code> is synthesized in real time at 44.1 kHz stereo PCM via Android <code>AudioTrack</code> with zero external sample libraries.
+      </p>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <h4>Yushala</h4>
-          <a href="index.html">Overview</a>
-          <a href="instruments.html">Instruments</a>
-          <a href="guide.html">User Guide &amp; FAQ</a>
-        </div>
-        <div>
-          <h4>Developers</h4>
-          <a href="https://github.com/soumyadeepsarkar-2004/Yushala">GitHub Repository</a>
-          <a href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">Latest Release APK</a>
-          <a href="https://github.com/soumyadeepsarkar-2004/Yushala/blob/main/CONTRIBUTING.md">Contributing Guide</a>
-        </div>
-        <div>
-          <h4>Cloud Infrastructure</h4>
-          <a href="https://yushala-cloud-backend.onrender.com/api/health">Backend API Health</a>
-          <a href="https://github.com/soumyadeepsarkar-2004/Yushala/blob/main/backend/supabase-schema.sql">Supabase SQL Schema</a>
-        </div>
+      <h2 id="tuning">Just intonation ratios</h2>
+      <p>
+        When scale mode is set to <code>Natural</code>, every melodic voice (Tanpura, Harmonium/Lehra, Swarmandal, Vibraphone) computes frequencies using pure Hindustani just intonation ratios, optionally shifted by per-swara microtonal <code>swaraCents</code> from <code>RagaCatalog.kt</code>:
+      </p>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Semitone</th>
+              <th>Swara</th>
+              <th>Natural JI ratio</th>
+              <th>Decimal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>0</code></td><td>Sa</td><td><code>1 / 1</code></td><td><code>1.0000</code></td></tr>
+            <tr><td><code>1</code></td><td>komal Re</td><td><code>16 / 15</code></td><td><code>1.0667</code></td></tr>
+            <tr><td><code>2</code></td><td>shuddh Re</td><td><code>9 / 8</code></td><td><code>1.1250</code></td></tr>
+            <tr><td><code>3</code></td><td>komal Ga</td><td><code>6 / 5</code></td><td><code>1.2000</code></td></tr>
+            <tr><td><code>4</code></td><td>shuddh Ga</td><td><code>5 / 4</code></td><td><code>1.2500</code></td></tr>
+            <tr><td><code>5</code></td><td>shuddh Ma</td><td><code>4 / 3</code></td><td><code>1.3333</code></td></tr>
+            <tr><td><code>6</code></td><td>tivra Ma</td><td><code>45 / 32</code></td><td><code>1.4063</code></td></tr>
+            <tr><td><code>7</code></td><td>Pa</td><td><code>3 / 2</code></td><td><code>1.5000</code></td></tr>
+            <tr><td><code>8</code></td><td>komal Dha</td><td><code>8 / 5</code></td><td><code>1.6000</code></td></tr>
+            <tr><td><code>9</code></td><td>shuddh Dha</td><td><code>5 / 3</code></td><td><code>1.6667</code></td></tr>
+            <tr><td><code>10</code></td><td>komal Ni</td><td><code>9 / 5</code></td><td><code>1.8000</code></td></tr>
+            <tr><td><code>11</code></td><td>shuddh Ni</td><td><code>15 / 8</code></td><td><code>1.8750</code></td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="copyright">Yushala — Open-Source Hindustani Classical Accompaniment Studio</div>
-    </div>
-  </footer>
+      <p>
+        In <code>Tempered</code> mode, ratios fall back to standard 12-TET: <code>2^(semitone / 12)</code>, centered on either <code>440 Hz</code> or <code>432 Hz</code>.
+      </p>
+
+      <h2 id="instruments">Instrument synthesis</h2>
+      <ul>
+        <li><strong>Tanpura 1 and 2 (10 models):</strong> Dual independent stereo drones supporting <code>Pa/Ma/Ni/Dha/Sa</code> presets, pluck spacing, string order switch, stereo pan, per-string gain/decay, and <code>1.4 Hz</code> jawari upper-harmonic modulation.</li>
+        <li><strong>Tabla (3 models, 61 taals):</strong> Synthesized Dayan (treble resonant drumhead tuned to Sa) and Bayan (gliding bass membrane) across 7 tempo families from Ati Vilambit to Ati Drut.</li>
+        <li><strong>Harmonium and lehra:</strong> Reed oscillator bank with bellows pumping, octave coupler, sustained chords (<code>Sa-Pa-Sa</code> / <code>Sa-Ma-Sa</code>), and raga-locked sargam keyboard.</li>
+        <li><strong>Swarmandal and vibraphone:</strong> 1 to 3 octave plucked string cascades locked to active raga degrees.</li>
+        <li><strong>Manjeera (6 models):</strong> Cymbal accent engine synced to the taal beat grid with <code>x1</code> to <code>x4</code> speed multipliers.</li>
+        <li><strong>Per-instrument FX:</strong> Independent EQ, reverb, soft compressor, and ADSR envelopes routed per bus before soft analog saturation limiting.</li>
+      </ul>
+
+      <h2 id="recording">Tuner, WAV recorder and MIDI</h2>
+      <ul>
+        <li><strong>Pitch tuner (<code>PitchDetector.kt</code>):</strong> Real-time microphone autocorrelation reporting nearest swara, frequency (Hz), and cent deviation.</li>
+        <li><strong>Mic-mixed WAV capture (<code>SessionWavRecorder.kt</code>):</strong> Writes 44.1 kHz 16-bit stereo <code>.wav</code> files blending accompaniment with live microphone input controlled by the Mic Monitor slider (with accompaniment-only fallback when permission is denied).</li>
+        <li><strong>USB and Bluetooth MIDI (<code>MidiInputManager.kt</code>):</strong> Routes external MIDI keyboards directly to Harmonium, Swarmandal, or manual Tabla bol triggers.</li>
+      </ul>
+
+      <footer class="doc-footer">
+        <a class="inline" href="index.html">Previous: Overview</a>
+        <a class="inline" href="guide.html">Next: Backend API and build guide</a>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <a href="#tuning">Just intonation ratios</a>
+      <a href="#instruments">Instrument synthesis</a>
+      <a href="#recording">Tuner, WAV and MIDI</a>
+    </aside>
+  </div>
 </body>
 </html>

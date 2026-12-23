@@ -3,186 +3,172 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yushala — Indian Classical Music App for Riyaz</title>
-  <meta name="description" content="Free, open-source Hindustani classical music accompaniment app for Android. 112 ragas, 61 taals, dual Tanpura, Tabla, Harmonium, Swarmandal, Pitch Tuner, and WAV recording." />
+  <title>Yushala Documentation</title>
+  <meta name="description" content="Technical documentation for Yushala: Android DSP engine, 112 ragas, 61 taals, local WAV recording, and Render + Supabase cloud backend." />
   <link rel="icon" href="assets/yushala-logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="docs.css" />
 </head>
 <body>
-  <div class="util-bar">
-    <div class="wrap util-inner">
-      <div class="util-links">
-        <a href="https://github.com/soumyadeepsarkar-2004/Yushala">GitHub</a>
-        <a href="https://yushala-cloud-backend.onrender.com/api/health">API Status</a>
-      </div>
-      <div class="util-links">
-        <a href="guide.html">User Guide</a>
-        <a href="instruments.html">Instruments</a>
-        <a href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">Download APK</a>
-      </div>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="wrap header-inner">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" type="button" onclick="document.getElementById('sb').classList.toggle('open')">Menu</button>
       <a class="brand" href="index.html">
-        <img src="assets/yushala-logo.svg" alt="Yushala Logo" />
+        <img src="assets/yushala-logo.svg" alt="Yushala" />
         <span>Yushala</span>
       </a>
-      <nav class="nav">
-        <a class="active" href="index.html">Overview</a>
-        <a href="instruments.html">Instruments</a>
-        <a href="#compare">Compare</a>
-        <a href="guide.html">User Guide</a>
-      </nav>
-      <a class="btn btn-primary" href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">Download APK</a>
+      <span class="brand-sep">/</span>
+      <span class="brand-sub">Docs</span>
     </div>
+    <nav class="topbar-links" aria-label="External links">
+      <a href="https://yushala.vercel.app">Web App</a>
+      <a href="https://yushala-cloud-backend.onrender.com/api/health">API Health</a>
+      <a href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">Releases</a>
+      <a href="https://github.com/soumyadeepsarkar-2004/Yushala">GitHub</a>
+    </nav>
   </header>
 
-  <main class="wrap">
-    <div class="breadcrumb">
-      <a href="index.html">Home</a> / Yushala
-    </div>
-
-    <div class="title-row">
-      <div>
-        <h1>Yushala — Indian music app for riyaz</h1>
-        <p class="lead">Open-source Hindustani classical accompaniment studio for Android. Offline-first, zero subscriptions.</p>
+  <div class="shell">
+    <aside class="sidebar" id="sb" aria-label="Documentation navigation">
+      <div class="nav-group">
+        <div class="nav-group-title">Getting started</div>
+        <a class="nav-link active" href="index.html">Overview</a>
+        <a class="nav-link" href="#architecture">Architecture map</a>
+        <a class="nav-link" href="#repository">Repository layout</a>
+        <a class="nav-link" href="#offline-model">Offline-first model</a>
       </div>
-      <div class="cta-group">
-        <a class="btn btn-primary" href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">Download Latest APK</a>
-        <a class="btn btn-outline" href="https://github.com/soumyadeepsarkar-2004/Yushala">View Source</a>
+      <div class="nav-group">
+        <div class="nav-group-title">Audio and DSP</div>
+        <a class="nav-link" href="instruments.html">Engine overview</a>
+        <a class="nav-link" href="instruments.html#tuning">Just intonation ratios</a>
+        <a class="nav-link" href="instruments.html#instruments">Instrument synthesis</a>
+        <a class="nav-link" href="instruments.html#recording">Tuner, WAV and MIDI</a>
       </div>
-    </div>
+      <div class="nav-group">
+        <div class="nav-group-title">Backend and build</div>
+        <a class="nav-link" href="guide.html">REST API reference</a>
+        <a class="nav-link" href="guide.html#schema">Supabase schema</a>
+        <a class="nav-link" href="guide.html#android-build">Build the Android APK</a>
+        <a class="nav-link" href="guide.html#self-host">Self-host backend</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title">Community</div>
+        <a class="nav-link" href="contributing.html">Contributing guide</a>
+      </div>
+    </aside>
 
-    <div class="layout">
-      <div class="main-col">
-        <div class="video-frame">
-          <video src="assets/yushala-promo.mp4" controls playsinline poster="assets/yushala-logo.svg"></video>
-        </div>
+    <main class="doc">
+      <div class="crumb">Documentation / Overview</div>
+      <h1>Yushala Documentation</h1>
+      <p class="lead">
+        Technical reference for the open-source Android Hindustani classical accompaniment app,
+        its Next.js web studio, and the zero-dependency Node.js cloud API.
+      </p>
 
-        <p>
-          <strong>Yushala</strong> brings concert-ready Hindustani classical accompaniment to Android with pure real-time stereo synthesis.
-          Every instrument, raga, taal, pitch tuner, and WAV recording workflow runs 100% offline on your device without forcing a login or paywall.
-        </p>
-
-        <ul class="spec-list">
-          <li><strong>10 Tanpura models</strong> (dual stereo)</li>
-          <li><strong>3 Tabla models</strong> + dual Dagga/Dayan</li>
-          <li><strong>Harmonium &amp; Lehra</strong> (Just Intonation)</li>
-          <li><strong>Swarmandal &amp; Vibraphone</strong> (1–3 octaves)</li>
-          <li><strong>6 Manjeera models</strong> (x1–x4 speed)</li>
-          <li><strong>112 Ragas &amp; Shruti editor</strong></li>
-          <li><strong>61 Taals &amp; 7 tempo families</strong></li>
-          <li><strong>Live Pitch Tuner &amp; WAV recorder</strong></li>
-        </ul>
-
-        <h2 id="compare">Yushala vs. iShala Standard vs. iShala Pro</h2>
-        <p>Full parity with flagship accompaniment tools — released free and open-source.</p>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Feature</th>
-                <th>Yushala</th>
-                <th>iShala Standard</th>
-                <th>iShala Pro</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Price</td><td class="yes">Free &amp; Open-Source</td><td class="no">Paid</td><td class="no">Paid + Upgrade</td></tr>
-              <tr><td>Offline Play (No Login Required)</td><td class="yes">Yes</td><td class="no">License check</td><td class="no">License check</td></tr>
-              <tr><td>Ragas &amp; Shruti Editor</td><td class="yes">112 Ragas</td><td class="no">Limited</td><td class="no">110+</td></tr>
-              <tr><td>Rhythmic Cycles (Taals)</td><td class="yes">61 Taals</td><td class="no">Included</td><td class="no">60+</td></tr>
-              <tr><td>Tanpura Models (Pa/Ma/Ni/Dha/Sa)</td><td class="yes">10 Models (Dual)</td><td class="no">6 Models</td><td class="no">10 Models</td></tr>
-              <tr><td>Tabla &amp; Manjeera Models</td><td class="yes">3 Tablas / 6 Manjeeras</td><td class="no">2 / 3</td><td class="no">3 / 6</td></tr>
-              <tr><td>Harmonium, Lehra &amp; Swarmandal</td><td class="yes">Yes (+ Vibraphone)</td><td class="no">No Vibraphone</td><td class="no">Yes</td></tr>
-              <tr><td>Per-Instrument FX (EQ, Reverb, Comp, ADSR)</td><td class="yes">Yes</td><td class="no">Limited</td><td class="no">Yes</td></tr>
-              <tr><td>Natural (Just Intonation) &amp; 432/440 Hz</td><td class="yes">Yes</td><td class="no">Limited</td><td class="no">Yes</td></tr>
-              <tr><td>Manual Instrument Playback</td><td class="yes">Yes</td><td class="no">Yes</td><td class="no">Yes</td></tr>
-              <tr><td>Live Pitch Detection &amp; Autotune</td><td class="yes">Yes</td><td class="no">—</td><td class="no">Yes</td></tr>
-              <tr><td>Mic-Mixed 44.1 kHz Stereo WAV Recording</td><td class="yes">Yes (Local)</td><td class="no">Limited</td><td class="no">Yes</td></tr>
-              <tr><td>USB / Bluetooth MIDI Keyboard</td><td class="yes">Yes</td><td class="no">—</td><td class="no">Yes</td></tr>
-              <tr><td>Optional Cloud Backup &amp; Sync</td><td class="yes">Yes (Render + Supabase)</td><td class="no">Account</td><td class="no">Account</td></tr>
-            </tbody>
-          </table>
-        </div>
+      <div class="doc-grid">
+        <a class="doc-card" href="instruments.html">
+          <strong>Audio engine and DSP</strong>
+          <span>44.1 kHz synthesis, just intonation ratios, jawari modulation, WAV recording, and MIDI.</span>
+        </a>
+        <a class="doc-card" href="guide.html">
+          <strong>Backend API and build guide</strong>
+          <span>REST endpoints, Supabase Postgres schema, Gradle APK compilation, and deployment.</span>
+        </a>
       </div>
 
-      <aside class="sidebar">
-        <div class="side-card">
-          <h3>What's New</h3>
-          <div class="update-item">
-            <strong>Supabase Postgres Cloud Sync</strong>
-            <p>Cloud backup, restore, and community loops now persist directly to Supabase Postgres via Render.</p>
-          </div>
-          <div class="update-item">
-            <strong>Password Visibility Toggle</strong>
-            <p>Added a show/hide eye button to the Cloud Account sign-in screen alongside Supabase Auth helpers.</p>
-          </div>
-          <div class="update-item">
-            <strong>Hindi &amp; French Localization</strong>
-            <p>In-app UI strings support English, Hindi, and French with a dedicated About Yushala dialog.</p>
-          </div>
-          <div class="side-actions">
-            <a class="btn btn-primary" href="guide.html">User Guide &amp; FAQ</a>
-            <a class="btn btn-outline" href="instruments.html">Full Instrument List</a>
-          </div>
-        </div>
-
-        <div class="side-card">
-          <h3>Vertical Reel Preview</h3>
-          <video src="assets/yushala-reel.mp4" controls playsinline muted style="border-radius:6px;border:1px solid var(--border);"></video>
-          <div class="side-actions">
-            <a class="btn btn-outline" href="assets/yushala-reel.mp4" download>Download Reel (MP4)</a>
-          </div>
-        </div>
-
-        <div class="side-card">
-          <h3>Design Principles</h3>
-          <div class="quote">
-            "Zero accounts required for daily riyaz. Audio files stay locally on your phone for privacy and instant playback."
-            <strong>— Offline-First Architecture</strong>
-          </div>
-        </div>
-      </aside>
-    </div>
-
-    <div class="banner">
-      <div>
-        <h3>Open-Source &amp; Free Forever</h3>
-        <p>Inspect the Kotlin DSP engine, Node.js cloud backend, and Supabase schema on GitHub.</p>
+      <h2 id="architecture">Architecture map</h2>
+      <p>
+        Yushala splits product surfaces cleanly across three independent components hosted on free tiers:
+      </p>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Stack</th>
+              <th>Directory</th>
+              <th>Live URL</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Android App</strong></td>
+              <td>Kotlin, Jetpack Compose, AudioTrack DSP</td>
+              <td><code>app/</code></td>
+              <td><a class="inline" href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">GitHub Releases</a></td>
+            </tr>
+            <tr>
+              <td><strong>Product Web App</strong></td>
+              <td>Next.js 15, Tailwind CSS, Web Audio API</td>
+              <td><code>web/</code></td>
+              <td><a class="inline" href="https://yushala.vercel.app">yushala.vercel.app</a></td>
+            </tr>
+            <tr>
+              <td><strong>Cloud API</strong></td>
+              <td>Zero-dep Node.js <code>http</code>, Supabase Postgres</td>
+              <td><code>backend/</code></td>
+              <td><a class="inline" href="https://yushala-cloud-backend.onrender.com/api/health">Render /api/health</a></td>
+            </tr>
+            <tr>
+              <td><strong>Docs Portal</strong></td>
+              <td>Static HTML/CSS (GitHub Pages)</td>
+              <td><code>docs/</code></td>
+              <td><a class="inline" href="https://soumyadeepsarkar-2004.github.io/Yushala/">GitHub Pages</a></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <a class="btn btn-primary" href="https://github.com/soumyadeepsarkar-2004/Yushala">Explore Repository</a>
-    </div>
-  </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <h4>Yushala</h4>
-          <a href="index.html">Overview</a>
-          <a href="instruments.html">Instruments</a>
-          <a href="guide.html">User Guide &amp; FAQ</a>
-        </div>
-        <div>
-          <h4>Developers</h4>
-          <a href="https://github.com/soumyadeepsarkar-2004/Yushala">GitHub Repository</a>
-          <a href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">Latest Release APK</a>
-          <a href="https://github.com/soumyadeepsarkar-2004/Yushala/blob/main/CONTRIBUTING.md">Contributing Guide</a>
-        </div>
-        <div>
-          <h4>Cloud Infrastructure</h4>
-          <a href="https://yushala-cloud-backend.onrender.com/api/health">Backend API Health</a>
-          <a href="https://github.com/soumyadeepsarkar-2004/Yushala/blob/main/backend/supabase-schema.sql">Supabase SQL Schema</a>
-        </div>
+      <h2 id="repository">Repository layout</h2>
+      <pre><code>Yushala/
+├── app/                     # Android project (Kotlin + Jetpack Compose)
+│   └── src/main/java/com/yushala/app/
+│       ├── audio/           # YushalaAudioEngine, PitchDetector, SessionWavRecorder, MidiInputManager
+│       ├── data/            # RagaCatalog (112), TaalCatalog (61), SessionStore, CloudSyncClient
+│       └── ui/              # MainHeaderAndTabs, StudioWidgets, Screens, Strings (EN/HI/FR)
+├── backend/                 # Zero-dependency Node.js REST API + Dockerfile + SQL schema
+│   ├── server.js            # Auto-switches between Supabase PostgREST and local JSON
+│   ├── supabase-schema.sql  # 6 tables with Row Level Security enabled
+│   ├── render.yaml          # Free-tier Render Docker Blueprint
+│   └── test-api.js          # Automated API smoke tests
+├── web/                     # Next.js 15 flagship website deployed to Vercel
+│   └── src/                 # /, /ragas, /taals, /instruments, /guide, /cloud
+├── docs/                    # Technical documentation portal served by GitHub Pages
+└── .github/workflows/       # Scheduled keep-alive ping for Render and Supabase</code></pre>
+
+      <h2 id="offline-model">Offline-first model</h2>
+      <div class="callout">
+        <strong>Audio isolation:</strong> Practice <code>.wav</code> recordings remain strictly local on the Android device. Cloud sync stores only lightweight JSON metadata (sessions, custom ragas, custom loops, and tuning preferences), matching how commercial riyaz apps operate.
       </div>
-      <div class="copyright">
-        Yushala — Open-Source Hindustani Classical Accompaniment Studio · Built by soumyadeepsarkar-2004
-      </div>
-    </div>
-  </footer>
+      <ul>
+        <li>Every instrument, raga (112), taal (61), pitch tuner, and WAV recording workflow runs with zero login required.</li>
+        <li>Cloud sign-in is optional and enables encrypted backup, restore, and publishing custom loops to the shared community feed.</li>
+        <li>On Android, <code>SessionStore.kt</code> persists settings and custom presets locally before any network call.</li>
+      </ul>
+
+      <h2 id="quick-links">Quick links</h2>
+      <ul>
+        <li>Live playable web studio: <a class="inline" href="https://yushala.vercel.app">yushala.vercel.app</a></li>
+        <li>Browse all 112 ragas online: <a class="inline" href="https://yushala.vercel.app/ragas">yushala.vercel.app/ragas</a></li>
+        <li>Browse all 61 taals online: <a class="inline" href="https://yushala.vercel.app/taals">yushala.vercel.app/taals</a></li>
+        <li>Contributing guide: <a class="inline" href="https://github.com/soumyadeepsarkar-2004/Yushala/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a></li>
+      </ul>
+
+      <footer class="doc-footer">
+        <span>Yushala Technical Docs · Served via GitHub Pages from <code>docs/</code></span>
+        <a class="inline" href="instruments.html">Next: Audio engine and DSP</a>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <a href="#architecture">Architecture map</a>
+      <a href="#repository">Repository layout</a>
+      <a href="#offline-model">Offline-first model</a>
+      <a href="#quick-links">Quick links</a>
+    </aside>
+  </div>
 </body>
 </html>

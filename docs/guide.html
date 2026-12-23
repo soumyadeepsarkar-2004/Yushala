@@ -3,97 +3,147 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>User Guide &amp; FAQ — Yushala</title>
+  <title>Backend API &amp; Build Guide — Yushala Docs</title>
   <link rel="icon" href="assets/yushala-logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="docs.css" />
 </head>
 <body>
-  <div class="util-bar">
-    <div class="wrap util-inner">
-      <div class="util-links">
-        <a href="https://github.com/soumyadeepsarkar-2004/Yushala">GitHub</a>
-        <a href="https://yushala-cloud-backend.onrender.com/api/health">API Status</a>
-      </div>
-      <div class="util-links">
-        <a href="guide.html">User Guide</a>
-        <a href="instruments.html">Instruments</a>
-        <a href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">Download APK</a>
-      </div>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="wrap header-inner">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" type="button" onclick="document.getElementById('sb').classList.toggle('open')">Menu</button>
       <a class="brand" href="index.html">
-        <img src="assets/yushala-logo.svg" alt="Yushala Logo" />
+        <img src="assets/yushala-logo.svg" alt="Yushala" />
         <span>Yushala</span>
       </a>
-      <nav class="nav">
-        <a href="index.html">Overview</a>
-        <a href="instruments.html">Instruments</a>
-        <a href="index.html#compare">Compare</a>
-        <a class="active" href="guide.html">User Guide</a>
-      </nav>
-      <a class="btn btn-primary" href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">Download APK</a>
+      <span class="brand-sep">/</span>
+      <span class="brand-sub">Docs</span>
     </div>
+    <nav class="topbar-links">
+      <a href="https://yushala.vercel.app">Web App</a>
+      <a href="https://yushala-cloud-backend.onrender.com/api/health">API Health</a>
+      <a href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">Releases</a>
+      <a href="https://github.com/soumyadeepsarkar-2004/Yushala">GitHub</a>
+    </nav>
   </header>
 
-  <main class="wrap">
-    <div class="breadcrumb"><a href="index.html">Home</a> / User Guide &amp; FAQ</div>
-    <div class="title-row">
-      <div>
-        <h1>User Guide &amp; FAQ</h1>
-        <p class="lead">Everything you need to start practicing with Yushala offline or with optional cloud backup.</p>
+  <div class="shell">
+    <aside class="sidebar" id="sb" aria-label="Documentation navigation">
+      <div class="nav-group">
+        <div class="nav-group-title">Getting started</div>
+        <a class="nav-link" href="index.html">Overview</a>
+        <a class="nav-link" href="index.html#architecture">Architecture map</a>
+        <a class="nav-link" href="index.html#repository">Repository layout</a>
+        <a class="nav-link" href="index.html#offline-model">Offline-first model</a>
       </div>
-    </div>
+      <div class="nav-group">
+        <div class="nav-group-title">Audio and DSP</div>
+        <a class="nav-link" href="instruments.html">Engine overview</a>
+        <a class="nav-link" href="instruments.html#tuning">Just intonation ratios</a>
+        <a class="nav-link" href="instruments.html#instruments">Instrument synthesis</a>
+        <a class="nav-link" href="instruments.html#recording">Tuner, WAV and MIDI</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title">Backend and build</div>
+        <a class="nav-link active" href="guide.html">REST API reference</a>
+        <a class="nav-link" href="#schema">Supabase schema</a>
+        <a class="nav-link" href="#android-build">Build the Android APK</a>
+        <a class="nav-link" href="#self-host">Self-host backend</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title">Community</div>
+        <a class="nav-link" href="contributing.html">Contributing guide</a>
+      </div>
+    </aside>
 
-    <div class="card-grid">
-      <div class="info-card">
-        <span class="tag">Step 1</span>
-        <h3>Install &amp; Start Immediately</h3>
-        <p>Download the latest APK from GitHub Releases and open it. Every instrument, raga, taal, tuner, and WAV recorder works offline with zero login required.</p>
-      </div>
-      <div class="info-card">
-        <span class="tag">Step 2</span>
-        <h3>Choose Pitch, Raga &amp; Taal</h3>
-        <p>Set your Sa pitch, pick from 112 classical ragas (or customize shrutis in the Shruti editor), and select from 61 taals across 7 tempo families.</p>
-      </div>
-      <div class="info-card">
-        <span class="tag">Step 3</span>
-        <h3>Record Practice Sessions Locally</h3>
-        <p>Tap REC in the top header to capture real-time 44.1 kHz stereo WAV recordings mixing accompaniment with your live microphone. Files remain safely on your phone.</p>
-      </div>
-      <div class="info-card">
-        <span class="tag">Step 4</span>
-        <h3>Optional Cloud Backup</h3>
-        <p>Open the Cloud tab to sign in or create an account. Back up your presets, custom ragas, and custom loops to Supabase Postgres, or pull shared community sessions anytime.</p>
-      </div>
-    </div>
-  </main>
+    <main class="doc">
+      <div class="crumb"><a class="inline" href="index.html">Docs</a> / Backend API &amp; Build Guide</div>
+      <h1>Backend API and build guide</h1>
+      <p class="lead">
+        Complete REST API reference for <code>backend/server.js</code>, Supabase Postgres schema documentation, and local Android / web build instructions.
+      </p>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <h4>Yushala</h4>
-          <a href="index.html">Overview</a>
-          <a href="instruments.html">Instruments</a>
-          <a href="guide.html">User Guide &amp; FAQ</a>
-        </div>
-        <div>
-          <h4>Developers</h4>
-          <a href="https://github.com/soumyadeepsarkar-2004/Yushala">GitHub Repository</a>
-          <a href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">Latest Release APK</a>
-          <a href="https://github.com/soumyadeepsarkar-2004/Yushala/blob/main/CONTRIBUTING.md">Contributing Guide</a>
-        </div>
-        <div>
-          <h4>Cloud Infrastructure</h4>
-          <a href="https://yushala-cloud-backend.onrender.com/api/health">Backend API Health</a>
-          <a href="https://github.com/soumyadeepsarkar-2004/Yushala/blob/main/backend/supabase-schema.sql">Supabase SQL Schema</a>
-        </div>
+      <h2 id="api">REST API reference</h2>
+      <p>
+        Production base URL: <code>https://yushala-cloud-backend.onrender.com</code>.
+        Protected routes require <code>Authorization: Bearer &lt;token&gt;</code> obtained from login or registration.
+      </p>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Endpoint</th>
+              <th>Auth</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="method">GET</span></td><td><code>/api/health</code></td><td>No</td><td>Returns status, active storage (<code>supabase</code> or <code>json</code>), user and community counts.</td></tr>
+            <tr><td><span class="method">POST</span></td><td><code>/api/auth/register</code></td><td>No</td><td>Creates account using <code>scrypt</code> salted hash and returns signed HMAC bearer token.</td></tr>
+            <tr><td><span class="method">POST</span></td><td><code>/api/auth/login</code></td><td>No</td><td>Verifies credentials and returns bearer token, email, and display name.</td></tr>
+            <tr><td><span class="method">GET</span></td><td><code>/api/community/items</code></td><td>No</td><td>Lists shared community sessions and loops (up to 200 items).</td></tr>
+            <tr><td><span class="method">POST</span></td><td><code>/api/community/items</code></td><td>Bearer</td><td>Publishes a session or custom loop to the community catalog.</td></tr>
+            <tr><td><span class="method">GET</span></td><td><code>/api/sessions</code></td><td>Bearer</td><td>Fetches the authenticated user&apos;s saved session presets.</td></tr>
+            <tr><td><span class="method">POST</span></td><td><code>/api/sessions</code></td><td>Bearer</td><td>Creates or updates a session preset.</td></tr>
+            <tr><td><span class="method">DELETE</span></td><td><code>/api/sessions/:id</code></td><td>Bearer</td><td>Deletes a saved session preset by ID.</td></tr>
+            <tr><td><span class="method">GET</span> / <span class="method">POST</span></td><td><code>/api/ragas</code></td><td>Bearer</td><td>Lists or saves custom user ragas and shruti offsets.</td></tr>
+            <tr><td><span class="method">GET</span> / <span class="method">POST</span></td><td><code>/api/loops</code></td><td>Bearer</td><td>Lists or saves custom recorded tabla / instrument loops.</td></tr>
+            <tr><td><span class="method">POST</span></td><td><code>/api/backup</code></td><td>Bearer</td><td>Saves full JSON snapshot (sessions, custom ragas, loops, tuning prefs).</td></tr>
+            <tr><td><span class="method">GET</span></td><td><code>/api/backup/latest</code></td><td>Bearer</td><td>Returns the user&apos;s most recent cloud backup snapshot.</td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="copyright">Yushala — Open-Source Hindustani Classical Accompaniment Studio</div>
-    </div>
-  </footer>
+
+      <h2 id="schema">Supabase Postgres schema</h2>
+      <p>
+        Apply <code>backend/supabase-schema.sql</code> in the Supabase SQL Editor. All six tables enable Row Level Security so clients never query Postgres directly:
+      </p>
+      <ul>
+        <li><code>yushala_users</code> — email PK, display name, scrypt salt, and password hash.</li>
+        <li><code>yushala_sessions</code> — saved session presets referencing <code>yushala_users</code>.</li>
+        <li><code>yushala_custom_ragas</code> — custom raga definitions stored as <code>jsonb</code>.</li>
+        <li><code>yushala_custom_loops</code> — recorded bol/event sequences stored as <code>jsonb</code>.</li>
+        <li><code>yushala_backups</code> — latest full JSON snapshot per account.</li>
+        <li><code>yushala_community_items</code> — public community presets and shared loops.</li>
+      </ul>
+
+      <h2 id="android-build">Build the Android APK</h2>
+      <p>Requires JDK 17 and Android SDK configured in <code>local.properties</code>:</p>
+      <pre><code>git clone https://github.com/soumyadeepsarkar-2004/Yushala.git
+cd Yushala
+./gradlew testDebugUnitTest assembleDebug</code></pre>
+      <p>
+        The output APK is written to <code>app/build/outputs/apk/debug/app-debug.apk</code>.
+      </p>
+
+      <h2 id="self-host">Self-host the backend</h2>
+      <p>
+        <code>backend/server.js</code> has zero npm dependencies and runs on any Node 18+ runtime. It automatically uses Supabase PostgREST when both variables are set, or falls back to local JSON inside <code>DATA_DIR</code>:
+      </p>
+      <pre><code>SUPABASE_URL=https://&lt;project&gt;.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=&lt;service-role-key&gt;
+TOKEN_SECRET=&lt;random-hmac-secret&gt;
+node backend/server.js</code></pre>
+      <p>
+        Run smoke tests against a local or staging instance with <code>node backend/test-api.js</code>.
+      </p>
+
+      <footer class="doc-footer">
+        <a class="inline" href="instruments.html">Previous: Audio engine and DSP</a>
+        <a class="inline" href="https://yushala.vercel.app">Open web studio</a>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <a href="#api">REST API reference</a>
+      <a href="#schema">Supabase schema</a>
+      <a href="#android-build">Build the Android APK</a>
+      <a href="#self-host">Self-host backend</a>
+    </aside>
+  </div>
 </body>
 </html>

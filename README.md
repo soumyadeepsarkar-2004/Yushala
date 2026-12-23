@@ -1,79 +1,64 @@
+<div align="center">
+  <img src="docs/assets/yushala-logo.svg" alt="Yushala Logo" width="96" height="96" />
+  <h1>Yushala</h1>
+  <p><strong>Open-source Hindustani classical music accompaniment studio for Android and the web.</strong></p>
+  <p>
+    <a href="https://yushala.vercel.app"><strong>Live Web Studio</strong></a> ·
+    <a href="https://soumyadeepsarkar-2004.github.io/Yushala/"><strong>Documentation</strong></a> ·
+    <a href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest"><strong>Download APK</strong></a> ·
+    <a href="https://yushala-cloud-backend.onrender.com/api/health"><strong>API Status</strong></a>
+  </p>
+</div>
+
 <p align="center">
-  <img src="docs/assets/yushala-logo.svg" width="110" alt="Yushala Logo" />
+  <img src="docs/assets/yushala-promo.gif" alt="Yushala app preview animation" width="800" />
 </p>
 
-<h1 align="center">Yushala</h1>
+## Overview
 
-<p align="center">
-  <strong>Open-source Indian classical music (Hindustani <em>riyaz</em>) accompaniment studio for Android.</strong><br/>
-  Zero paywalls. Offline-first. Real-time stereo DSP synthesis.
-</p>
+Yushala is an offline-first, zero-paywall Indian classical (*Hindustani riyaz*) accompaniment studio built from scratch with real-time stereo DSP synthesis — no proprietary sample packs, no ads, and no forced login.
 
-<p align="center">
-  <a href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">
-    <img src="https://img.shields.io/github/v/release/soumyadeepsarkar-2004/Yushala?color=F2A007&label=Download%20APK" alt="Latest Release" />
-  </a>
-  <a href="https://yushala.vercel.app">
-    <img src="https://img.shields.io/badge/Website-yushala.vercel.app-FFC145" alt="Website" />
-  </a>
-  <a href="https://yushala-cloud-backend.onrender.com/api/health">
-    <img src="https://img.shields.io/badge/Cloud%20API-Live%20on%20Render-2ED573" alt="Cloud API Status" />
-  </a>
-  <a href="CONTRIBUTING.md">
-    <img src="https://img.shields.io/badge/PRs-Welcome-E0A23A" alt="PRs Welcome" />
-  </a>
-</p>
+| Surface | Technology | Location | Live Link |
+| --- | --- | --- | --- |
+| **Android App** | Kotlin, Jetpack Compose, 44.1 kHz `AudioTrack` DSP | [`app/`](app/) | [GitHub Releases](https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest) |
+| **Web Studio** | Next.js 15, Tailwind CSS, Web Audio API | [`web/`](web/) | [yushala.vercel.app](https://yushala.vercel.app) |
+| **Cloud Backend** | Zero-dependency Node.js `http`, Supabase Postgres | [`backend/`](backend/) | [API Health](https://yushala-cloud-backend.onrender.com/api/health) |
+| **Docs Portal** | Technical documentation (GitHub Pages) | [`docs/`](docs/) | [Documentation Hub](https://soumyadeepsarkar-2004.github.io/Yushala/) |
 
----
+## Key Features
 
-## Preview
-<p align="center">
-  <a href="https://yushala.vercel.app">
-    <img src="docs/assets/yushala-promo.gif" width="760" alt="Yushala Studio Preview" />
-  </a>
-</p>
+- **112 classical ragas** with aroha, avaroha, thaat, prahar, vadi/samvadi, microtonal shruti cent offsets, and custom raga editor
+- **61 traditional taals** across 7 tempo families (*Ati Vilambit* to *Ati Drut*) with Sam/Taali/Khali indicators, Tap Tempo, BPM ÷2/×2, and Auto-Accelerate
+- **Dual Tanpura 1 & 2** — 10 models, `Pa/Ma/Ni/Dha/Sa` presets, pluck spacing, string order switch, stereo pan, per-string gain/decay, and jawari shimmer
+- **Tabla & Manjeera** — 3 Tabla models, visual dual Dagga/Dayan drumheads, manual bol pads, custom loop recorder, and 6 Manjeera models (`x1`–`x4`)
+- **Harmonium, Lehra, Swarmandal & Vibraphone** — Just Intonation (`Natural`) and Equal Tempered (`440/432 Hz`), bellows pumping, octave coupler, sustained chords, and 1–3 octave Swarmandal
+- **FX, Pitch Tuner, WAV & MIDI** — Per-instrument FX routing (EQ, Reverb, Compressor, ADSR), live mic autocorrelation Pitch Tuner, 44.1 kHz mic-mixed stereo `.wav` recording saved locally on-device, and USB/Bluetooth MIDI input
+- **Optional Free Cloud Sync** — Zero login needed for offline play; sign in anytime to back up sessions, custom ragas, and custom loops to Supabase Postgres or pull community presets
+- **Localization** — English, Hindi, and French UI strings plus Indian sargam and Western notation
 
----
+## Documentation
 
-## Download & Install
-1. Grab the latest APK from **[GitHub Releases (v1.0.6)](https://github.com/soumyadeepsarkar-2004/Yushala/releases/tag/v1.0.6)**.
-2. Open the APK on your Android device (Android 7.0+ / API 24+).
-3. **No login required** — every instrument, raga, taal, tuner, and local `.wav` recording works immediately offline.
+Read the full technical docs at **[soumyadeepsarkar-2004.github.io/Yushala](https://soumyadeepsarkar-2004.github.io/Yushala/)**:
 
----
+- **[Overview & Architecture Map](https://soumyadeepsarkar-2004.github.io/Yushala/index.html)**
+- **[Audio Engine & Just Intonation DSP](https://soumyadeepsarkar-2004.github.io/Yushala/instruments.html)**
+- **[REST API Reference, Supabase Schema & Build Guide](https://soumyadeepsarkar-2004.github.io/Yushala/guide.html)**
+- **[Contributing & System Design](https://soumyadeepsarkar-2004.github.io/Yushala/contributing.html)**
 
-## Features
-| Category | Included in Yushala |
-|---|---|
-| **Raga Library** | **112 ragas** with aroha/avaroha, thaat, time of day, vadi/samvadi, and a **Microtonal Shruti Editor** (`PLAY RAGA`, `RESET 0¢`, save custom ragas) |
-| **Taal Library** | **61 taals** across 7 tempo families (*Ati Vilambit* → *Ati Drut*) with live **Sam / Taali / Khali / Matra** display |
-| **Tanpura 1 & 2** | 10 tonal profiles, `Pa / Ma / Ni / Dha / Sa` presets, pluck spacing, `SWITCH ORDER`, per-string Gain & Decay, jawari buzz, stereo pan |
-| **Tabla / Rhythm** | 3 tabla models, independent Dayan/Bayan volumes & tuning, fills toggle, visual dual **Dagga / Dayan** drumheads, manual bol pads, custom loop recorder |
-| **Harmonium / Lehra** | Raga-synced lehra, **Just Intonation** (`Natural`) vs `Tempered`, octave stepper, `Play at Octave` coupler, bellows pumping, sustained chords, manual keyboard (`Indian` / `Western`) |
-| **Swarmandal & Vibraphone** | Segmented toggle, 1–3 octave span, auto-arpeggio interval, `ASC` / `DESC` strums, tilt & rotate toggles, interactive string board |
-| **Manjeera** | 6 cymbal variants, cycle selector, `x1–x4` speed multiplier, manual strike pad |
-| **FX & Mixer** | Per-instrument FX routing (`EQ`, `Reverb`, `Compressor`, `ADSR`), master volume, Mic & Recording Mix overlay with headphone feedback interlock |
-| **Practice Tools** | Live microphone autocorrelation **Pitch Tuner** + `AUTOTUNE SA`, real-time mic + accompaniment **44.1 kHz stereo `.wav` recording**, USB/Bluetooth **MIDI input** |
-| **Cloud Sync (Optional)** | Pre-configured live backend (`https://yushala-cloud-backend.onrender.com`) for account login, session/raga/loop backup & restore, and community presets |
+## Quick Build
 
----
-
-## Architecture
-- **Android Client (`app/`):** Kotlin, Jetpack Compose, Material 3, pure-Kotlin real-time stereo `AudioTrack` PCM synthesizer (`YushalaAudioEngine.kt`), `AudioRecord` pitch detector & WAV mixer.
-- **Cloud Backend (`backend/`):** Zero-dependency Node.js `http` REST API (`server.js`), `scrypt` password hashing, signed bearer tokens, `Dockerfile`, Render blueprint (`render.yaml`), and Supabase Postgres schema (`supabase-schema.sql`).
-- **Keep-Alive (`.github/workflows/keep-alive.yml`):** Automated 12-minute health ping using the `YUSHALA_HEALTH_URL` repository secret.
-
----
-
-## Build Locally
 ```bash
-git clone https://github.com/soumyadeepsarkar-2004/Yushala.git
-cd Yushala
+# Android debug APK (requires JDK 17 + Android SDK)
 ./gradlew testDebugUnitTest assembleDebug
-```
-The compiled APK will be generated at `app/build/outputs/apk/debug/app-debug.apk`.
 
----
+# Next.js web studio
+cd web && npm install && npm run build
+
+# Cloud backend (zero npm dependencies; auto-uses Supabase when env vars are set)
+node backend/server.js
+node backend/test-api.js
+```
 
 ## Contributing
-Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Contributing docs page](https://soumyadeepsarkar-2004.github.io/Yushala/contributing.html) before opening a pull request.
