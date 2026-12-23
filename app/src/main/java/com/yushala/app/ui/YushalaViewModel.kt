@@ -272,15 +272,16 @@ class YushalaViewModel(application: Application) : AndroidViewModel(application)
 
     fun cloudRegister(email: String, password: String, displayName: String) {
         viewModelScope.launch(Dispatchers.IO) {
+            _uiState.update { it.copy(cloudLoading = true) }
             cloudClient.baseUrl = _uiState.value.cloudUrl
             val res = cloudClient.register(email, password, displayName)
             res.fold(
                 onSuccess = { auth ->
                     store.saveCloudMeta(_uiState.value.cloudUrl, auth.email, auth.displayName, auth.token)
-                    _uiState.update { it.copy(cloudEmail = auth.email, cloudDisplayName = auth.displayName, statusBanner = "Signed in as ${auth.displayName}") }
+                    _uiState.update { it.copy(cloudLoading = false, cloudEmail = auth.email, cloudDisplayName = auth.displayName, statusBanner = "Signed in as ${auth.displayName}") }
                 },
                 onFailure = { e ->
-                    _uiState.update { it.copy(statusBanner = "Register failed: ${e.message}") }
+                    _uiState.update { it.copy(cloudLoading = false, statusBanner = "Register failed: ${e.message}") }
                 }
             )
         }
@@ -288,15 +289,16 @@ class YushalaViewModel(application: Application) : AndroidViewModel(application)
 
     fun cloudLogin(email: String, password: String) {
         viewModelScope.launch(Dispatchers.IO) {
+            _uiState.update { it.copy(cloudLoading = true) }
             cloudClient.baseUrl = _uiState.value.cloudUrl
             val res = cloudClient.login(email, password)
             res.fold(
                 onSuccess = { auth ->
                     store.saveCloudMeta(_uiState.value.cloudUrl, auth.email, auth.displayName, auth.token)
-                    _uiState.update { it.copy(cloudEmail = auth.email, cloudDisplayName = auth.displayName, statusBanner = "Welcome back, ${auth.displayName}") }
+                    _uiState.update { it.copy(cloudLoading = false, cloudEmail = auth.email, cloudDisplayName = auth.displayName, statusBanner = "Welcome back, ${auth.displayName}") }
                 },
                 onFailure = { e ->
-                    _uiState.update { it.copy(statusBanner = "Login failed: ${e.message}") }
+                    _uiState.update { it.copy(cloudLoading = false, statusBanner = "Login failed: ${e.message}") }
                 }
             )
         }
@@ -304,14 +306,15 @@ class YushalaViewModel(application: Application) : AndroidViewModel(application)
 
     fun pullCloudItems() {
         viewModelScope.launch(Dispatchers.IO) {
+            _uiState.update { it.copy(cloudLoading = true) }
             cloudClient.baseUrl = _uiState.value.cloudUrl
             val res = cloudClient.pullCommunityItems()
             res.fold(
                 onSuccess = { items ->
-                    _uiState.update { it.copy(communityItems = items, statusBanner = "Pulled ${items.size} cloud sessions") }
+                    _uiState.update { it.copy(cloudLoading = false, communityItems = items, statusBanner = "Pulled ${items.size} cloud sessions") }
                 },
                 onFailure = { e ->
-                    _uiState.update { it.copy(statusBanner = "Pull failed: ${e.message}") }
+                    _uiState.update { it.copy(cloudLoading = false, statusBanner = "Pull failed: ${e.message}") }
                 }
             )
         }
@@ -319,11 +322,12 @@ class YushalaViewModel(application: Application) : AndroidViewModel(application)
 
     fun backupToCloud() {
         viewModelScope.launch(Dispatchers.IO) {
+            _uiState.update { it.copy(cloudLoading = true) }
             val s = _uiState.value
             cloudClient.baseUrl = s.cloudUrl
             val res = cloudClient.backupAll(s.sessions, s.ragas, s.customLoops, s.a4Hz, s.fineTuneCents)
             _uiState.update {
-                it.copy(statusBanner = res.fold(
+                it.copy(cloudLoading = false, statusBanner = res.fold(
                     onSuccess = { ts -> "Cloud backup saved ($ts)" },
                     onFailure = { e -> "Backup failed: ${e.message}" }
                 ))
@@ -333,6 +337,7 @@ class YushalaViewModel(application: Application) : AndroidViewModel(application)
 
     fun restoreFromCloud() {
         viewModelScope.launch(Dispatchers.IO) {
+            _uiState.update { it.copy(cloudLoading = true) }
             cloudClient.baseUrl = _uiState.value.cloudUrl
             val res = cloudClient.restoreLatest()
             res.fold(
@@ -341,6 +346,7 @@ class YushalaViewModel(application: Application) : AndroidViewModel(application)
                     if (snap.customRagas.isNotEmpty()) store.saveCustomRagas(snap.customRagas)
                     _uiState.update {
                         it.copy(
+                            cloudLoading = false,
                             sessions = snap.sessions.ifEmpty { it.sessions },
                             ragas = RagaCatalog.all + snap.customRagas,
                             customLoops = snap.customLoops.ifEmpty { it.customLoops },
@@ -349,7 +355,7 @@ class YushalaViewModel(application: Application) : AndroidViewModel(application)
                     }
                 },
                 onFailure = { e ->
-                    _uiState.update { it.copy(statusBanner = "Restore failed: ${e.message}") }
+                    _uiState.update { it.copy(cloudLoading = false, statusBanner = "Restore failed: ${e.message}") }
                 }
             )
         }

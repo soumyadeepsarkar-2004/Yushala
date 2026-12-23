@@ -26,6 +26,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -71,6 +72,13 @@ fun CloudTabScreen(state: YushalaUiState, vm: YushalaViewModel) {
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        if (state.cloudLoading) {
+            LinearProgressIndicator(
+                modifier = Modifier.fillMaxWidth(),
+                color = SaffronGold,
+                trackColor = StudioSurface
+            )
+        }
         // Clean Consumer Account Card (No manual server URL input)
         StudioCard(
             title = "Yushala Cloud Account",

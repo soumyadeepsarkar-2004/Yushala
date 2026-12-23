@@ -329,6 +329,7 @@ data class YushalaUiState(
     val cloudUrl: String = "https://yushala-cloud-backend.onrender.com",
     val cloudEmail: String? = null,
     val cloudDisplayName: String? = null,
+    val cloudLoading: Boolean = false,
     val communityItems: List<CloudCommunityItem> = emptyList(),
     val statusBanner: String? = null
 ) {
