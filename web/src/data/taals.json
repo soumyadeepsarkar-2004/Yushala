@@ -1,0 +1,1983 @@
+[
+  {
+    "id": "teentaal",
+    "name": "Teentaal",
+    "matras": 16,
+    "vibhags": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "category": "Classical",
+    "defaultBpm": 112,
+    "bols": [
+      "Dha",
+      "Dhin",
+      "Dhin",
+      "Dha",
+      "Dha",
+      "Dhin",
+      "Dhin",
+      "Dha",
+      "Dha",
+      "Tin",
+      "Tin",
+      "Ta",
+      "Ta",
+      "Dhin",
+      "Dhin",
+      "Dha"
+    ],
+    "markers": {
+      "0": "Sam",
+      "4": "Taali 2",
+      "8": "Khali",
+      "12": "Taali 3"
+    }
+  },
+  {
+    "id": "jhaptaal",
+    "name": "Jhaptaal",
+    "matras": 10,
+    "vibhags": [
+      2,
+      3,
+      2,
+      3
+    ],
+    "category": "Classical",
+    "defaultBpm": 104,
+    "bols": [
+      "Dhi",
+      "Na",
+      "Dhi",
+      "Dhi",
+      "Na",
+      "Ti",
+      "Na",
+      "Dhi",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "2": "Taali 2",
+      "5": "Khali",
+      "7": "Taali 3"
+    }
+  },
+  {
+    "id": "ektaal",
+    "name": "Ektaal",
+    "matras": 12,
+    "vibhags": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "category": "Classical",
+    "defaultBpm": 88,
+    "bols": [
+      "Dhin",
+      "Dhin",
+      "Dha",
+      "Ge",
+      "Te",
+      "Re",
+      "Kat",
+      "Ta",
+      "Dha",
+      "Ge",
+      "Te",
+      "Re"
+    ],
+    "markers": {
+      "0": "Sam",
+      "2": "Khali",
+      "4": "Taali 2",
+      "6": "Khali",
+      "8": "Taali 3",
+      "10": "Taali 4"
+    }
+  },
+  {
+    "id": "rupak",
+    "name": "Rupak",
+    "matras": 7,
+    "vibhags": [
+      3,
+      2,
+      2
+    ],
+    "category": "Classical",
+    "defaultBpm": 108,
+    "bols": [
+      "Tin",
+      "Tin",
+      "Na",
+      "Dhi",
+      "Na",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Khali",
+      "3": "Taali 2",
+      "5": "Taali 3"
+    }
+  },
+  {
+    "id": "dadra",
+    "name": "Dadra",
+    "matras": 6,
+    "vibhags": [
+      3,
+      3
+    ],
+    "category": "Light Classical",
+    "defaultBpm": 120,
+    "bols": [
+      "Dha",
+      "Dhi",
+      "Na",
+      "Dha",
+      "Tin",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "3": "Khali"
+    }
+  },
+  {
+    "id": "keherwa",
+    "name": "Keherwa",
+    "matras": 8,
+    "vibhags": [
+      4,
+      4
+    ],
+    "category": "Semi-Classical / Folk",
+    "defaultBpm": 124,
+    "bols": [
+      "Dha",
+      "Ge",
+      "Na",
+      "Ti",
+      "Na",
+      "Ke",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "4": "Khali"
+    }
+  },
+  {
+    "id": "chautaal",
+    "name": "Chautaal",
+    "matras": 12,
+    "vibhags": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "category": "Dhrupad",
+    "defaultBpm": 90,
+    "bols": [
+      "Dha",
+      "Dha",
+      "Dhi",
+      "Ta",
+      "Kat",
+      "Dha",
+      "Dhi",
+      "Ta",
+      "Te",
+      "Te",
+      "Kat",
+      "Ta"
+    ],
+    "markers": {
+      "0": "Sam",
+      "2": "Khali",
+      "4": "Taali 2",
+      "6": "Khali",
+      "8": "Taali 3",
+      "10": "Taali 4"
+    }
+  },
+  {
+    "id": "dhamar",
+    "name": "Dhamar",
+    "matras": 14,
+    "vibhags": [
+      5,
+      2,
+      3,
+      4
+    ],
+    "category": "Dhrupad",
+    "defaultBpm": 92,
+    "bols": [
+      "Kat",
+      "Dhi",
+      "Ta",
+      "Dhi",
+      "Ta",
+      "Dha",
+      "\u2014",
+      "Ge",
+      "Ti",
+      "Ta",
+      "Ti",
+      "Ta",
+      "Ta",
+      "\u2014"
+    ],
+    "markers": {
+      "0": "Sam",
+      "5": "Taali 2",
+      "7": "Khali",
+      "10": "Taali 3"
+    }
+  },
+  {
+    "id": "deepchandi",
+    "name": "Deepchandi",
+    "matras": 14,
+    "vibhags": [
+      3,
+      4,
+      3,
+      4
+    ],
+    "category": "Thumri",
+    "defaultBpm": 96,
+    "bols": [
+      "Dha",
+      "Dhin",
+      "\u2014",
+      "Dha",
+      "Dha",
+      "Tin",
+      "\u2014",
+      "Ta",
+      "Tin",
+      "\u2014",
+      "Dha",
+      "Dha",
+      "Dhin",
+      "\u2014"
+    ],
+    "markers": {
+      "0": "Sam",
+      "3": "Taali 2",
+      "7": "Khali",
+      "10": "Taali 3"
+    }
+  },
+  {
+    "id": "sultaal",
+    "name": "Sultaal",
+    "matras": 10,
+    "vibhags": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "category": "Dhrupad",
+    "defaultBpm": 108,
+    "bols": [
+      "Dha",
+      "Dha",
+      "Dhi",
+      "Ta",
+      "Kat",
+      "Dha",
+      "Te",
+      "Te",
+      "Kat",
+      "Ta"
+    ],
+    "markers": {
+      "0": "Sam",
+      "2": "Khali",
+      "4": "Taali 2",
+      "6": "Taali 3",
+      "8": "Khali"
+    }
+  },
+  {
+    "id": "tilwada",
+    "name": "Tilwada",
+    "matras": 16,
+    "vibhags": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "category": "Vilambit",
+    "defaultBpm": 48,
+    "bols": [
+      "Dha",
+      "Te",
+      "Re",
+      "Kat",
+      "Dhi",
+      "Dhi",
+      "Dha",
+      "Dha",
+      "Ta",
+      "Te",
+      "Re",
+      "Kat",
+      "Dhi",
+      "Dhi",
+      "Dha",
+      "Dha"
+    ],
+    "markers": {
+      "0": "Sam",
+      "4": "Taali 2",
+      "8": "Khali",
+      "12": "Taali 3"
+    }
+  },
+  {
+    "id": "bhajani",
+    "name": "Bhajani",
+    "matras": 8,
+    "vibhags": [
+      4,
+      4
+    ],
+    "category": "Devotional",
+    "defaultBpm": 116,
+    "bols": [
+      "Dhin",
+      "Na",
+      "Dhin",
+      "Dhin",
+      "Tin",
+      "Na",
+      "Dhin",
+      "Dhin"
+    ],
+    "markers": {
+      "0": "Sam",
+      "4": "Khali"
+    }
+  },
+  {
+    "id": "punjabi",
+    "name": "Punjabi / Sitar Khani",
+    "matras": 16,
+    "vibhags": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "category": "Instrumental",
+    "defaultBpm": 128,
+    "bols": [
+      "Dha",
+      "Dhin",
+      "\u2014",
+      "Dha",
+      "Dha",
+      "Dhin",
+      "\u2014",
+      "Dha",
+      "Dha",
+      "Tin",
+      "\u2014",
+      "Ta",
+      "Ta",
+      "Dhin",
+      "\u2014",
+      "Dha"
+    ],
+    "markers": {
+      "0": "Sam",
+      "4": "Taali 2",
+      "8": "Khali",
+      "12": "Taali 3"
+    }
+  },
+  {
+    "id": "ada_chautaal",
+    "name": "Ada Chautaal",
+    "matras": 14,
+    "vibhags": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "category": "Classical",
+    "defaultBpm": 92,
+    "bols": [
+      "Dhi",
+      "Te",
+      "Re",
+      "Kat",
+      "Dhi",
+      "Na",
+      "Tun",
+      "Na",
+      "Kat",
+      "Ta",
+      "Te",
+      "Re",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "2": "Taali 2",
+      "4": "Khali",
+      "6": "Taali 3",
+      "8": "Khali",
+      "10": "Taali 4",
+      "12": "Khali"
+    }
+  },
+  {
+    "id": "jhoomra",
+    "name": "Jhoomra",
+    "matras": 14,
+    "vibhags": [
+      3,
+      4,
+      3,
+      4
+    ],
+    "category": "Vilambit",
+    "defaultBpm": 46,
+    "bols": [
+      "Dhin",
+      "Dha",
+      "Te",
+      "Re",
+      "Dhin",
+      "Dhin",
+      "Dha",
+      "Ge",
+      "Te",
+      "Re",
+      "Tin",
+      "Ta",
+      "Te",
+      "Re"
+    ],
+    "markers": {
+      "0": "Sam",
+      "3": "Taali 2",
+      "7": "Khali",
+      "10": "Taali 3"
+    }
+  },
+  {
+    "id": "matta_taal",
+    "name": "Matta Taal",
+    "matras": 9,
+    "vibhags": [
+      2,
+      2,
+      2,
+      3
+    ],
+    "category": "Rare Classical",
+    "defaultBpm": 112,
+    "bols": [
+      "Dha",
+      "Ge",
+      "Te",
+      "Re",
+      "Dhi",
+      "Na",
+      "Dhi",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "2": "Taali 2",
+      "4": "Khali",
+      "6": "Taali 3"
+    }
+  },
+  {
+    "id": "teevra",
+    "name": "Teevra",
+    "matras": 7,
+    "vibhags": [
+      3,
+      2,
+      2
+    ],
+    "category": "Dhrupad",
+    "defaultBpm": 116,
+    "bols": [
+      "Dha",
+      "Dhi",
+      "Ta",
+      "Kat",
+      "Ta",
+      "Ge",
+      "Dhi"
+    ],
+    "markers": {
+      "0": "Sam",
+      "3": "Taali 2",
+      "5": "Taali 3"
+    }
+  },
+  {
+    "id": "addha",
+    "name": "Addha",
+    "matras": 16,
+    "vibhags": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "category": "Classical",
+    "defaultBpm": 104,
+    "bols": [
+      "Dha",
+      "Dhin",
+      "\u2014",
+      "Dha",
+      "Dha",
+      "Dhin",
+      "\u2014",
+      "Dha",
+      "Dha",
+      "Tin",
+      "\u2014",
+      "Ta",
+      "Ta",
+      "Dhin",
+      "\u2014",
+      "Dha"
+    ],
+    "markers": {
+      "0": "Sam",
+      "4": "Taali 2",
+      "8": "Khali",
+      "12": "Taali 3"
+    }
+  },
+  {
+    "id": "pancham_sawari",
+    "name": "Pancham Sawari",
+    "matras": 15,
+    "vibhags": [
+      3,
+      4,
+      4,
+      4
+    ],
+    "category": "Rare Classical",
+    "defaultBpm": 108,
+    "bols": [
+      "Dhi",
+      "Na",
+      "Dhi",
+      "Dhi",
+      "Kat",
+      "Dhi",
+      "Na",
+      "Ti",
+      "Na",
+      "Ti",
+      "Kat",
+      "Dhi",
+      "Na",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "3": "Taali 2",
+      "7": "Khali",
+      "11": "Taali 3"
+    }
+  },
+  {
+    "id": "khemta",
+    "name": "Khemta",
+    "matras": 12,
+    "vibhags": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "category": "Light Classical",
+    "defaultBpm": 124,
+    "bols": [
+      "Dha",
+      "Ti",
+      "Na",
+      "Dha",
+      "Dhi",
+      "Na",
+      "Ta",
+      "Ti",
+      "Na",
+      "Dha",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "3": "Taali 2",
+      "6": "Khali",
+      "9": "Taali 3"
+    }
+  },
+  {
+    "id": "pashto",
+    "name": "Pashto",
+    "matras": 7,
+    "vibhags": [
+      3,
+      2,
+      2
+    ],
+    "category": "Folk / Ghazal",
+    "defaultBpm": 118,
+    "bols": [
+      "Tin",
+      "\u2014",
+      "Ta",
+      "Dhi",
+      "Na",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "3": "Khali",
+      "5": "Taali 2"
+    }
+  },
+  {
+    "id": "bhajani_fast",
+    "name": "Bhajani (Drut)",
+    "matras": 8,
+    "vibhags": [
+      4,
+      4
+    ],
+    "category": "Devotional",
+    "defaultBpm": 168,
+    "bols": [
+      "Dhin",
+      "Na",
+      "Dhin",
+      "Na",
+      "Tin",
+      "Na",
+      "Dhin",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "4": "Khali"
+    }
+  },
+  {
+    "id": "rupak_drut",
+    "name": "Rupak (Drut)",
+    "matras": 7,
+    "vibhags": [
+      3,
+      2,
+      2
+    ],
+    "category": "Classical",
+    "defaultBpm": 164,
+    "bols": [
+      "Tin",
+      "Tin",
+      "Na",
+      "Dhi",
+      "Na",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Khali",
+      "3": "Taali 2",
+      "5": "Taali 3"
+    }
+  },
+  {
+    "id": "dadra_drut",
+    "name": "Dadra (Drut)",
+    "matras": 6,
+    "vibhags": [
+      3,
+      3
+    ],
+    "category": "Light Classical",
+    "defaultBpm": 180,
+    "bols": [
+      "Dha",
+      "Dhi",
+      "Na",
+      "Ta",
+      "Tin",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "3": "Khali"
+    }
+  },
+  {
+    "id": "keherwa_drut",
+    "name": "Keherwa (Drut)",
+    "matras": 8,
+    "vibhags": [
+      4,
+      4
+    ],
+    "category": "Semi-Classical",
+    "defaultBpm": 186,
+    "bols": [
+      "Dha",
+      "Ge",
+      "Na",
+      "Ti",
+      "Na",
+      "Ke",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "4": "Khali"
+    }
+  },
+  {
+    "id": "ektaal_vilambit",
+    "name": "Ektaal (Vilambit)",
+    "matras": 12,
+    "vibhags": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "category": "Vilambit",
+    "defaultBpm": 42,
+    "bols": [
+      "Dhin",
+      "Dhin",
+      "Dha",
+      "Ge",
+      "Te",
+      "Re",
+      "Kat",
+      "Ta",
+      "Dha",
+      "Ge",
+      "Te",
+      "Re"
+    ],
+    "markers": {
+      "0": "Sam",
+      "2": "Khali",
+      "4": "Taali 2",
+      "6": "Khali",
+      "8": "Taali 3",
+      "10": "Taali 4"
+    }
+  },
+  {
+    "id": "teentaal_vilambit",
+    "name": "Teentaal (Vilambit)",
+    "matras": 16,
+    "vibhags": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "category": "Vilambit",
+    "defaultBpm": 44,
+    "bols": [
+      "Dha",
+      "Dhin",
+      "Dhin",
+      "Dha",
+      "Dha",
+      "Dhin",
+      "Dhin",
+      "Dha",
+      "Dha",
+      "Tin",
+      "Tin",
+      "Ta",
+      "Ta",
+      "Dhin",
+      "Dhin",
+      "Dha"
+    ],
+    "markers": {
+      "0": "Sam",
+      "4": "Taali 2",
+      "8": "Khali",
+      "12": "Taali 3"
+    }
+  },
+  {
+    "id": "teentaal_drut",
+    "name": "Teentaal (Drut)",
+    "matras": 16,
+    "vibhags": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "category": "Drut",
+    "defaultBpm": 210,
+    "bols": [
+      "Dha",
+      "Dhin",
+      "Dhin",
+      "Dha",
+      "Dha",
+      "Dhin",
+      "Dhin",
+      "Dha",
+      "Dha",
+      "Tin",
+      "Tin",
+      "Ta",
+      "Ta",
+      "Dhin",
+      "Dhin",
+      "Dha"
+    ],
+    "markers": {
+      "0": "Sam",
+      "4": "Taali 2",
+      "8": "Khali",
+      "12": "Taali 3"
+    }
+  },
+  {
+    "id": "jhaptaal_drut",
+    "name": "Jhaptaal (Drut)",
+    "matras": 10,
+    "vibhags": [
+      2,
+      3,
+      2,
+      3
+    ],
+    "category": "Drut",
+    "defaultBpm": 184,
+    "bols": [
+      "Dhi",
+      "Na",
+      "Dhi",
+      "Dhi",
+      "Na",
+      "Ti",
+      "Na",
+      "Dhi",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "2": "Taali 2",
+      "5": "Khali",
+      "7": "Taali 3"
+    }
+  },
+  {
+    "id": "char_taal_ki_sawari",
+    "name": "Chartaal ki Sawari",
+    "matras": 11,
+    "vibhags": [
+      2,
+      2,
+      2,
+      2,
+      3
+    ],
+    "category": "Rare Classical",
+    "defaultBpm": 110,
+    "bols": [
+      "Dhi",
+      "Te",
+      "Re",
+      "Kat",
+      "Dhi",
+      "Na",
+      "Tun",
+      "Na",
+      "Kat",
+      "Ta",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "2": "Taali 2",
+      "4": "Khali",
+      "6": "Taali 3",
+      "8": "Taali 4"
+    }
+  },
+  {
+    "id": "rudra_taal",
+    "name": "Rudra Taal",
+    "matras": 11,
+    "vibhags": [
+      2,
+      2,
+      2,
+      2,
+      3
+    ],
+    "category": "Rare Classical",
+    "defaultBpm": 106,
+    "bols": [
+      "Dha",
+      "Te",
+      "Re",
+      "Kat",
+      "Dhi",
+      "Na",
+      "Dhi",
+      "Na",
+      "Kat",
+      "Ta",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "2": "Khali",
+      "4": "Taali 2",
+      "6": "Taali 3",
+      "8": "Taali 4"
+    }
+  },
+  {
+    "id": "matt_taal_fast",
+    "name": "Matta Taal (Drut)",
+    "matras": 9,
+    "vibhags": [
+      2,
+      2,
+      2,
+      3
+    ],
+    "category": "Drut",
+    "defaultBpm": 168,
+    "bols": [
+      "Dha",
+      "Ge",
+      "Te",
+      "Re",
+      "Dhi",
+      "Na",
+      "Dhi",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "2": "Taali 2",
+      "4": "Khali",
+      "6": "Taali 3"
+    }
+  },
+  {
+    "id": "brahma_taal",
+    "name": "Brahma Taal",
+    "matras": 14,
+    "vibhags": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "category": "Dhrupad",
+    "defaultBpm": 96,
+    "bols": [
+      "Dha",
+      "Te",
+      "Re",
+      "Kat",
+      "Dhi",
+      "Na",
+      "Dhi",
+      "Na",
+      "Te",
+      "Re",
+      "Kat",
+      "Ta",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "2": "Taali 2",
+      "4": "Khali",
+      "6": "Taali 3",
+      "8": "Taali 4",
+      "10": "Khali",
+      "12": "Taali 2"
+    }
+  },
+  {
+    "id": "deepchandi_vilambit",
+    "name": "Deepchandi (Slow)",
+    "matras": 14,
+    "vibhags": [
+      3,
+      4,
+      3,
+      4
+    ],
+    "category": "Thumri",
+    "defaultBpm": 64,
+    "bols": [
+      "Dha",
+      "Dhin",
+      "\u2014",
+      "Dha",
+      "Dha",
+      "Tin",
+      "\u2014",
+      "Ta",
+      "Tin",
+      "\u2014",
+      "Dha",
+      "Dha",
+      "Dhin",
+      "\u2014"
+    ],
+    "markers": {
+      "0": "Sam",
+      "3": "Taali 2",
+      "7": "Khali",
+      "10": "Taali 3"
+    }
+  },
+  {
+    "id": "dhamar_drut",
+    "name": "Dhamar (Drut)",
+    "matras": 14,
+    "vibhags": [
+      5,
+      2,
+      3,
+      4
+    ],
+    "category": "Drut",
+    "defaultBpm": 160,
+    "bols": [
+      "Kat",
+      "Dhi",
+      "Ta",
+      "Dhi",
+      "Ta",
+      "Dha",
+      "\u2014",
+      "Ge",
+      "Ti",
+      "Ta",
+      "Ti",
+      "Ta",
+      "Ta",
+      "\u2014"
+    ],
+    "markers": {
+      "0": "Sam",
+      "5": "Taali 2",
+      "7": "Khali",
+      "10": "Taali 3"
+    }
+  },
+  {
+    "id": "sultaal_drut",
+    "name": "Sultaal (Drut)",
+    "matras": 10,
+    "vibhags": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "category": "Drut",
+    "defaultBpm": 172,
+    "bols": [
+      "Dha",
+      "Dha",
+      "Dhi",
+      "Ta",
+      "Kat",
+      "Dha",
+      "Te",
+      "Te",
+      "Kat",
+      "Ta"
+    ],
+    "markers": {
+      "0": "Sam",
+      "2": "Khali",
+      "4": "Taali 2",
+      "6": "Taali 3",
+      "8": "Khali"
+    }
+  },
+  {
+    "id": "jhaptal_vilambit",
+    "name": "Jhaptaal (Vilambit)",
+    "matras": 10,
+    "vibhags": [
+      2,
+      3,
+      2,
+      3
+    ],
+    "category": "Vilambit",
+    "defaultBpm": 52,
+    "bols": [
+      "Dhi",
+      "Na",
+      "Dhi",
+      "Dhi",
+      "Na",
+      "Ti",
+      "Na",
+      "Dhi",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "2": "Taali 2",
+      "5": "Khali",
+      "7": "Taali 3"
+    }
+  },
+  {
+    "id": "rupak_vilambit",
+    "name": "Rupak (Vilambit)",
+    "matras": 7,
+    "vibhags": [
+      3,
+      2,
+      2
+    ],
+    "category": "Vilambit",
+    "defaultBpm": 54,
+    "bols": [
+      "Tin",
+      "Tin",
+      "Na",
+      "Dhi",
+      "Na",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Khali",
+      "3": "Taali 2",
+      "5": "Taali 3"
+    }
+  },
+  {
+    "id": "ektaal_drut",
+    "name": "Ektaal (Drut)",
+    "matras": 12,
+    "vibhags": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "category": "Drut",
+    "defaultBpm": 200,
+    "bols": [
+      "Dhin",
+      "Dhin",
+      "Dha",
+      "Ge",
+      "Te",
+      "Re",
+      "Kat",
+      "Ta",
+      "Dha",
+      "Ge",
+      "Te",
+      "Re"
+    ],
+    "markers": {
+      "0": "Sam",
+      "2": "Khali",
+      "4": "Taali 2",
+      "6": "Khali",
+      "8": "Taali 3",
+      "10": "Taali 4"
+    }
+  },
+  {
+    "id": "chautaal_drut",
+    "name": "Chautaal (Drut)",
+    "matras": 12,
+    "vibhags": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "category": "Dhrupad",
+    "defaultBpm": 168,
+    "bols": [
+      "Dha",
+      "Dha",
+      "Dhi",
+      "Ta",
+      "Kat",
+      "Dha",
+      "Dhi",
+      "Ta",
+      "Te",
+      "Te",
+      "Kat",
+      "Ta"
+    ],
+    "markers": {
+      "0": "Sam",
+      "2": "Khali",
+      "4": "Taali 2",
+      "6": "Khali",
+      "8": "Taali 3",
+      "10": "Taali 4"
+    }
+  },
+  {
+    "id": "tilwada_madhya",
+    "name": "Tilwada (Madhya)",
+    "matras": 16,
+    "vibhags": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "category": "Classical",
+    "defaultBpm": 92,
+    "bols": [
+      "Dha",
+      "Te",
+      "Re",
+      "Kat",
+      "Dhi",
+      "Dhi",
+      "Dha",
+      "Dha",
+      "Ta",
+      "Te",
+      "Re",
+      "Kat",
+      "Dhi",
+      "Dhi",
+      "Dha",
+      "Dha"
+    ],
+    "markers": {
+      "0": "Sam",
+      "4": "Taali 2",
+      "8": "Khali",
+      "12": "Taali 3"
+    }
+  },
+  {
+    "id": "jhoomra_madhya",
+    "name": "Jhoomra (Madhya)",
+    "matras": 14,
+    "vibhags": [
+      3,
+      4,
+      3,
+      4
+    ],
+    "category": "Classical",
+    "defaultBpm": 88,
+    "bols": [
+      "Dhin",
+      "Dha",
+      "Te",
+      "Re",
+      "Dhin",
+      "Dhin",
+      "Dha",
+      "Ge",
+      "Te",
+      "Re",
+      "Tin",
+      "Ta",
+      "Te",
+      "Re"
+    ],
+    "markers": {
+      "0": "Sam",
+      "3": "Taali 2",
+      "7": "Khali",
+      "10": "Taali 3"
+    }
+  },
+  {
+    "id": "punjabi_drut",
+    "name": "Punjabi (Drut)",
+    "matras": 16,
+    "vibhags": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "category": "Drut",
+    "defaultBpm": 190,
+    "bols": [
+      "Dha",
+      "Dhin",
+      "\u2014",
+      "Dha",
+      "Dha",
+      "Dhin",
+      "\u2014",
+      "Dha",
+      "Dha",
+      "Tin",
+      "\u2014",
+      "Ta",
+      "Ta",
+      "Dhin",
+      "\u2014",
+      "Dha"
+    ],
+    "markers": {
+      "0": "Sam",
+      "4": "Taali 2",
+      "8": "Khali",
+      "12": "Taali 3"
+    }
+  },
+  {
+    "id": "keherwa_vilambit",
+    "name": "Keherwa (Slow)",
+    "matras": 8,
+    "vibhags": [
+      4,
+      4
+    ],
+    "category": "Ghazal",
+    "defaultBpm": 76,
+    "bols": [
+      "Dha",
+      "Ge",
+      "Na",
+      "Ti",
+      "Na",
+      "Ke",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "4": "Khali"
+    }
+  },
+  {
+    "id": "dadra_vilambit",
+    "name": "Dadra (Slow)",
+    "matras": 6,
+    "vibhags": [
+      3,
+      3
+    ],
+    "category": "Thumri",
+    "defaultBpm": 72,
+    "bols": [
+      "Dha",
+      "Dhi",
+      "Na",
+      "Dha",
+      "Tin",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "3": "Khali"
+    }
+  },
+  {
+    "id": "dhumali",
+    "name": "Dhumali",
+    "matras": 8,
+    "vibhags": [
+      4,
+      4
+    ],
+    "category": "Folk / Semi-Classical",
+    "defaultBpm": 136,
+    "bols": [
+      "Dha",
+      "Dhin",
+      "Dha",
+      "Tin",
+      "Ta",
+      "Tin",
+      "Dha",
+      "Dhin"
+    ],
+    "markers": {
+      "0": "Sam",
+      "4": "Khali"
+    }
+  },
+  {
+    "id": "qawwali",
+    "name": "Qawwali",
+    "matras": 8,
+    "vibhags": [
+      4,
+      4
+    ],
+    "category": "Devotional",
+    "defaultBpm": 144,
+    "bols": [
+      "Dha",
+      "Ge",
+      "Na",
+      "Ti",
+      "Na",
+      "Ke",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "4": "Khali"
+    }
+  },
+  {
+    "id": "garba",
+    "name": "Garba",
+    "matras": 8,
+    "vibhags": [
+      4,
+      4
+    ],
+    "category": "Folk",
+    "defaultBpm": 152,
+    "bols": [
+      "Dha",
+      "Dhi",
+      "Na",
+      "Ta",
+      "Dha",
+      "Dhi",
+      "Na",
+      "Ta"
+    ],
+    "markers": {
+      "0": "Sam",
+      "4": "Khali"
+    }
+  },
+  {
+    "id": "bhajani_slow",
+    "name": "Bhajani (Slow)",
+    "matras": 8,
+    "vibhags": [
+      4,
+      4
+    ],
+    "category": "Devotional",
+    "defaultBpm": 86,
+    "bols": [
+      "Dhin",
+      "Na",
+      "Dhin",
+      "Dhin",
+      "Tin",
+      "Na",
+      "Dhin",
+      "Dhin"
+    ],
+    "markers": {
+      "0": "Sam",
+      "4": "Khali"
+    }
+  },
+  {
+    "id": "khemta_drut",
+    "name": "Khemta (Drut)",
+    "matras": 12,
+    "vibhags": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "category": "Drut",
+    "defaultBpm": 176,
+    "bols": [
+      "Dha",
+      "Ti",
+      "Na",
+      "Dha",
+      "Dhi",
+      "Na",
+      "Ta",
+      "Ti",
+      "Na",
+      "Dha",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "3": "Taali 2",
+      "6": "Khali",
+      "9": "Taali 3"
+    }
+  },
+  {
+    "id": "farodast",
+    "name": "Farodast",
+    "matras": 14,
+    "vibhags": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "category": "Classical",
+    "defaultBpm": 96,
+    "bols": [
+      "Dhi",
+      "Dhi",
+      "Dha",
+      "Ge",
+      "Te",
+      "Re",
+      "Kat",
+      "Ta",
+      "Dha",
+      "Ge",
+      "Te",
+      "Re",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "2": "Khali",
+      "4": "Taali 2",
+      "6": "Taali 3",
+      "8": "Khali",
+      "10": "Taali 4",
+      "12": "Taali 2"
+    }
+  },
+  {
+    "id": "lakshmi",
+    "name": "Lakshmi Taal",
+    "matras": 18,
+    "vibhags": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "category": "Rare Classical",
+    "defaultBpm": 104,
+    "bols": [
+      "Dha",
+      "Dhi",
+      "Na",
+      "Dha",
+      "Dhi",
+      "Na",
+      "Ti",
+      "Na",
+      "Ta",
+      "Dha",
+      "Dhi",
+      "Na",
+      "Te",
+      "Re",
+      "Kat",
+      "Dha",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "3": "Taali 2",
+      "6": "Khali",
+      "9": "Taali 3",
+      "12": "Khali",
+      "15": "Taali 4"
+    }
+  },
+  {
+    "id": "shikhar",
+    "name": "Shikhar Taal",
+    "matras": 17,
+    "vibhags": [
+      6,
+      6,
+      5
+    ],
+    "category": "Rare Classical",
+    "defaultBpm": 102,
+    "bols": [
+      "Dha",
+      "Te",
+      "Re",
+      "Kat",
+      "Dhi",
+      "Na",
+      "Dhi",
+      "Na",
+      "Te",
+      "Re",
+      "Kat",
+      "Ta",
+      "Dha",
+      "Dhi",
+      "Na",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "6": "Taali 2",
+      "12": "Khali"
+    }
+  },
+  {
+    "id": "basant",
+    "name": "Basant Taal",
+    "matras": 9,
+    "vibhags": [
+      3,
+      3,
+      3
+    ],
+    "category": "Rare Classical",
+    "defaultBpm": 110,
+    "bols": [
+      "Dha",
+      "Dhi",
+      "Na",
+      "Ti",
+      "Na",
+      "Ta",
+      "Dhi",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "3": "Taali 2",
+      "6": "Khali"
+    }
+  },
+  {
+    "id": "ganesh",
+    "name": "Ganesh Taal",
+    "matras": 21,
+    "vibhags": [
+      7,
+      7,
+      7
+    ],
+    "category": "Rare Classical",
+    "defaultBpm": 100,
+    "bols": [
+      "Dha",
+      "Dhi",
+      "Na",
+      "Te",
+      "Re",
+      "Kat",
+      "Ta",
+      "Dha",
+      "Dhi",
+      "Na",
+      "Te",
+      "Re",
+      "Kat",
+      "Ta",
+      "Dha",
+      "Dhi",
+      "Na",
+      "Dhi",
+      "Dhi",
+      "Na",
+      "\u2014"
+    ],
+    "markers": {
+      "0": "Sam",
+      "7": "Taali 2",
+      "14": "Khali"
+    }
+  },
+  {
+    "id": "ashtamangal",
+    "name": "Ashtamangal",
+    "matras": 11,
+    "vibhags": [
+      4,
+      4,
+      3
+    ],
+    "category": "Rare Classical",
+    "defaultBpm": 108,
+    "bols": [
+      "Dha",
+      "Dhi",
+      "Dhi",
+      "Na",
+      "Ta",
+      "Ti",
+      "Ti",
+      "Na",
+      "Dha",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "4": "Taali 2",
+      "8": "Khali"
+    }
+  },
+  {
+    "id": "gaj_jhampa",
+    "name": "Gaj Jhampa",
+    "matras": 15,
+    "vibhags": [
+      4,
+      4,
+      4,
+      3
+    ],
+    "category": "Rare Classical",
+    "defaultBpm": 100,
+    "bols": [
+      "Dha",
+      "Dhi",
+      "Na",
+      "Kat",
+      "Dha",
+      "Dhi",
+      "Na",
+      "Kat",
+      "Ta",
+      "Ti",
+      "Na",
+      "Kat",
+      "Dha",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "4": "Taali 2",
+      "8": "Khali",
+      "12": "Taali 3"
+    }
+  },
+  {
+    "id": "jat",
+    "name": "Jat Taal",
+    "matras": 16,
+    "vibhags": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "category": "Thumri",
+    "defaultBpm": 96,
+    "bols": [
+      "Dha",
+      "\u2014",
+      "Dhin",
+      "\u2014",
+      "Dha",
+      "Dha",
+      "Tin",
+      "\u2014",
+      "Ta",
+      "\u2014",
+      "Tin",
+      "\u2014",
+      "Dha",
+      "Dha",
+      "Dhin",
+      "\u2014"
+    ],
+    "markers": {
+      "0": "Sam",
+      "4": "Taali 2",
+      "8": "Khali",
+      "12": "Taali 3"
+    }
+  },
+  {
+    "id": "sawaari",
+    "name": "Punjabi Sawaari",
+    "matras": 15,
+    "vibhags": [
+      3,
+      4,
+      4,
+      4
+    ],
+    "category": "Classical",
+    "defaultBpm": 118,
+    "bols": [
+      "Dhi",
+      "Na",
+      "Dhi",
+      "Dhi",
+      "Kat",
+      "Dhi",
+      "Na",
+      "Ti",
+      "Na",
+      "Ti",
+      "Kat",
+      "Dhi",
+      "Na",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "3": "Taali 2",
+      "7": "Khali",
+      "11": "Taali 3"
+    }
+  },
+  {
+    "id": "addha_drut",
+    "name": "Addha (Drut)",
+    "matras": 16,
+    "vibhags": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "category": "Drut",
+    "defaultBpm": 180,
+    "bols": [
+      "Dha",
+      "Dhin",
+      "\u2014",
+      "Dha",
+      "Dha",
+      "Dhin",
+      "\u2014",
+      "Dha",
+      "Dha",
+      "Tin",
+      "\u2014",
+      "Ta",
+      "Ta",
+      "Dhin",
+      "\u2014",
+      "Dha"
+    ],
+    "markers": {
+      "0": "Sam",
+      "4": "Taali 2",
+      "8": "Khali",
+      "12": "Taali 3"
+    }
+  },
+  {
+    "id": "bhim_taal",
+    "name": "Bhim Taal",
+    "matras": 10,
+    "vibhags": [
+      2,
+      3,
+      2,
+      3
+    ],
+    "category": "Rare Classical",
+    "defaultBpm": 104,
+    "bols": [
+      "Dha",
+      "Ge",
+      "Dhi",
+      "Dhi",
+      "Na",
+      "Ta",
+      "Ke",
+      "Dhi",
+      "Dhi",
+      "Na"
+    ],
+    "markers": {
+      "0": "Sam",
+      "2": "Taali 2",
+      "5": "Khali",
+      "7": "Taali 3"
+    }
+  }
+]

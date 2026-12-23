@@ -1,0 +1,69 @@
+{
+  "pages": {
+    "/_not-found/page": [
+      "static/chunks/webpack-a2a7106df7a920d1.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-ebd51be49873d76c.js",
+      "static/chunks/main-app-5bdf9cc9b9ec7f70.js",
+      "static/chunks/app/_not-found/page-17f059929f5947a6.js"
+    ],
+    "/layout": [
+      "static/chunks/webpack-a2a7106df7a920d1.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-ebd51be49873d76c.js",
+      "static/chunks/main-app-5bdf9cc9b9ec7f70.js",
+      "static/css/fc2066f0bef20fc0.css",
+      "static/chunks/619-ba102abea3e3d0e4.js",
+      "static/chunks/977-e38f027544dfb32c.js",
+      "static/chunks/app/layout-3d85634d22f54e78.js"
+    ],
+    "/cloud/page": [
+      "static/chunks/webpack-a2a7106df7a920d1.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-ebd51be49873d76c.js",
+      "static/chunks/main-app-5bdf9cc9b9ec7f70.js",
+      "static/chunks/977-e38f027544dfb32c.js",
+      "static/chunks/app/cloud/page-f589b040ec4c309a.js"
+    ],
+    "/guide/page": [
+      "static/chunks/webpack-a2a7106df7a920d1.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-ebd51be49873d76c.js",
+      "static/chunks/main-app-5bdf9cc9b9ec7f70.js",
+      "static/chunks/app/guide/page-62388c8a7f18a702.js"
+    ],
+    "/instruments/page": [
+      "static/chunks/webpack-a2a7106df7a920d1.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-ebd51be49873d76c.js",
+      "static/chunks/main-app-5bdf9cc9b9ec7f70.js",
+      "static/chunks/619-ba102abea3e3d0e4.js",
+      "static/chunks/app/instruments/page-e7bea5cee270e67d.js"
+    ],
+    "/ragas/page": [
+      "static/chunks/webpack-a2a7106df7a920d1.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-ebd51be49873d76c.js",
+      "static/chunks/main-app-5bdf9cc9b9ec7f70.js",
+      "static/chunks/977-e38f027544dfb32c.js",
+      "static/chunks/app/ragas/page-1a9eb9a4f609c73a.js"
+    ],
+    "/page": [
+      "static/chunks/webpack-a2a7106df7a920d1.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-ebd51be49873d76c.js",
+      "static/chunks/main-app-5bdf9cc9b9ec7f70.js",
+      "static/chunks/619-ba102abea3e3d0e4.js",
+      "static/chunks/977-e38f027544dfb32c.js",
+      "static/chunks/app/page-3337f4cace9edb12.js"
+    ],
+    "/taals/page": [
+      "static/chunks/webpack-a2a7106df7a920d1.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-ebd51be49873d76c.js",
+      "static/chunks/main-app-5bdf9cc9b9ec7f70.js",
+      "static/chunks/977-e38f027544dfb32c.js",
+      "static/chunks/app/taals/page-8261c03e2471d4e6.js"
+    ]
+  }
+}
