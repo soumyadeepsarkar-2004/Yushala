@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path android:fillColor="#2A0504" android:pathData="M0,0h64v64h-64z" />
+    <!-- Red cord -->
+    <path android:strokeColor="#D92B2B" android:strokeWidth="2.4" android:pathData="M18,22 C24,10 40,10 46,22" />
+    <!-- Left cymbal -->
+    <path android:fillColor="#E0A23A" android:pathData="M24,36m-13,0a13,13 0 1,0 26,0a13,13 0 1,0 -26,0" />
+    <path android:fillColor="#FFC145" android:pathData="M24,36m-7,0a7,7 0 1,0 14,0a7,7 0 1,0 -14,0" />
+    <!-- Right cymbal -->
+    <path android:fillColor="#C4831D" android:pathData="M42,38m-13,0a13,13 0 1,0 26,0a13,13 0 1,0 -26,0" />
+    <path android:fillColor="#F2A007" android:pathData="M42,38m-7,0a7,7 0 1,0 14,0a7,7 0 1,0 -14,0" />
+</vector>

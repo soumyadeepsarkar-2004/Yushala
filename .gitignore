@@ -1,0 +1,18 @@
+# Gradle & Android build artifacts
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+*.jks
+*.keystore
+
+# Backend local runtime data
+backend/data/
+backend/*.log
+node_modules/
+.env

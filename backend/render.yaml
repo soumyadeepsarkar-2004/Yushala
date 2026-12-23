@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: yushala-cloud-backend
+    runtime: docker
+    rootDir: .
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "8787"
+      - key: TOKEN_SECRET
+        generateValue: true
+      - key: DATA_DIR
+        value: /app/data

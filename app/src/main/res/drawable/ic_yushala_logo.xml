@@ -1,0 +1,19 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Deep Maroon Studio Background with Saffron Border -->
+    <path android:fillColor="#3A0605" android:pathData="M0,0h108v108h-108z" />
+    <path android:strokeColor="#F2A007" android:strokeWidth="3.5" android:pathData="M54,8 A46,46 0 1,0 54,100 A46,46 0 1,0 54,8 Z" />
+    <!-- Stylized Tanpura Neck -->
+    <path android:fillColor="#B06B20" android:pathData="M49,18h10v34h-10z" />
+    <!-- Tuning Pegs -->
+    <path android:fillColor="#F2A007" android:pathData="M44,24h5v3h-5z M59,24h5v3h-5z M44,32h5v3h-5z M59,32h5v3h-5z" />
+    <!-- Resonator Tumba Gourd -->
+    <path android:fillColor="#8C410C" android:pathData="M54,67m-22,0a22,22 0 1,0 44,0a22,22 0 1,0 -44,0" />
+    <path android:fillColor="#D99B38" android:pathData="M54,67m-16,0a16,16 0 1,0 32,0a16,16 0 1,0 -32,0" />
+    <!-- Bridge & glowing strings -->
+    <path android:fillColor="#F6EFE6" android:pathData="M45,65h18v4h-18z" />
+    <path android:strokeColor="#FFD27A" android:strokeWidth="1.2" android:pathData="M50.5,18v66 M52.8,18v66 M55.2,18v66 M57.5,18v66" />
+</vector>

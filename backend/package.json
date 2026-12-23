@@ -1,0 +1,13 @@
+{
+  "name": "yushala-cloud-backend",
+  "version": "1.0.0",
+  "description": "Zero-dependency REST cloud sync, backup/restore, auth, and community library backend for Yushala.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test-api.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <path android:fillColor="#2A0504" android:pathData="M0,0h64v64h-64z" />
+    <!-- Neck -->
+    <path android:fillColor="#B06B20" android:pathData="M29,6h6v30h-6z" />
+    <!-- Tumba gourd -->
+    <path android:fillColor="#8C410C" android:pathData="M32,44m-15,0a15,15 0 1,0 30,0a15,15 0 1,0 -30,0" />
+    <path android:fillColor="#D99B38" android:pathData="M32,44m-11,0a11,11 0 1,0 22,0a11,11 0 1,0 -22,0" />
+    <!-- Bridge & glowing strings -->
+    <path android:fillColor="#F6EFE6" android:pathData="M26,43h12v3h-12z" />
+    <path android:strokeColor="#FFD27A" android:strokeWidth="0.9" android:pathData="M29.5,6v48 M31.2,6v48 M32.8,6v48 M34.5,6v48" />
+</vector>
