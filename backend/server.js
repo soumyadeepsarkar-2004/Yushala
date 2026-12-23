@@ -18,6 +18,80 @@ const PORT = Number(process.env.PORT || 8787);
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "data");
 const DB_FILE = path.join(DATA_DIR, "yushala-db.json");
 const TOKEN_SECRET = process.env.TOKEN_SECRET || crypto.createHash("sha256").update("yushala-local-secret-" + __dirname).digest("hex");
+const SUPABASE_URL = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
+const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+const USE_SUPABASE = Boolean(SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY);
+
+async function sbFetch(tablePath, options = {}) {
+  if (!USE_SUPABASE) return null;
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${tablePath}`, {
+    ...options,
+    headers: {
+      apikey: SUPABASE_SERVICE_ROLE_KEY,
+      Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+      "Content-Type": "application/json",
+      Prefer: options.prefer || "return=representation",
+      ...(options.headers || {})
+    }
+  });
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    throw new Error(`Supabase ${tablePath} HTTP ${res.status}: ${text}`);
+  }
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+}
+
+async function sbUpsert(table, row, onConflict) {
+  if (!USE_SUPABASE) return;
+  const q = onConflict ? `${table}?on_conflict=${encodeURIComponent(onConflict)}` : table;
+  await sbFetch(q, {
+    method: "POST",
+    prefer: "resolution=merge-duplicates,return=minimal",
+    body: JSON.stringify(row)
+  });
+}
+
+async function sbDelete(table, filterQuery) {
+  if (!USE_SUPABASE) return;
+  await sbFetch(`${table}?${filterQuery}`, {
+    method: "DELETE",
+    prefer: "return=minimal"
+  });
+}
+
+async function hydrateFromSupabase() {
+  if (!USE_SUPABASE) return;
+  try {
+    const users = await sbFetch("yushala_users?select=email,display_name,password_salt,password_hash,created_at");
+    if (Array.isArray(users)) {
+      for (const u of users) {
+        db.users[u.email] = {
+          email: u.email,
+          displayName: u.display_name,
+          salt: u.password_salt,
+          hash: u.password_hash,
+          createdAt: u.created_at
+        };
+      }
+    }
+    const community = await sbFetch("yushala_community_items?select=id,author,name,item_type,payload,published_at&order=published_at.desc&limit=200");
+    if (Array.isArray(community) && community.length > 0) {
+      db.community = community.map((c) => ({
+        ...(c.payload || {}),
+        id: c.id,
+        author: c.author,
+        name: c.name,
+        type: c.item_type,
+        publishedAt: c.published_at
+      }));
+    }
+    saveDb(db);
+    console.log(`Hydrated from Supabase (${Object.keys(db.users).length} users, ${db.community.length} community items)`);
+  } catch (err) {
+    console.error("Supabase hydrate warning (continuing with local cache):", err.message);
+  }
+}
 
 if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -175,7 +249,7 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, {
         status: "ok",
         service: "yushala-cloud-backend",
-        version: "1.0.0",
+        storage: USE_SUPABASE ? "supabase" : "json",
         users: Object.keys(db.users).length,
         communityItems: db.community.length
       });
@@ -193,11 +267,20 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 409, { error: "Account already exists." });
       }
       const salt = crypto.randomBytes(16).toString("hex");
-      db.users[email] = { email, displayName, salt, hash: hashPassword(password, salt), createdAt: new Date().toISOString() };
+      const hash = hashPassword(password, salt);
+      const createdAt = new Date().toISOString();
+      db.users[email] = { email, displayName, salt, hash, createdAt };
       db.sessions[email] = [];
       db.ragas[email] = [];
       db.loops[email] = [];
       saveDb(db);
+      await sbUpsert("yushala_users", {
+        email,
+        display_name: displayName,
+        password_salt: salt,
+        password_hash: hash,
+        created_at: createdAt
+      }, "email").catch((e) => console.error("Supabase user upsert:", e.message));
       return sendJson(res, 201, { token: signToken(email), email, displayName });
     }
 
@@ -234,6 +317,19 @@ const server = http.createServer(async (req, res) => {
       list.push(saved);
       db.sessions[userEmail] = list;
       saveDb(db);
+      await sbUpsert("yushala_sessions", {
+        id,
+        user_email: userEmail,
+        name: String(saved.name || "Untitled Session"),
+        pitch: String(saved.pitch || "C_SHARP_3"),
+        raga_id: String(saved.ragaId || "yaman"),
+        taal_id: String(saved.taalId || "teentaal"),
+        bpm: Number(saved.bpm || 112),
+        tempo_family: String(saved.tempoFamily || "MADHYA"),
+        a4_hz: Number(saved.a4Hz || 440.0),
+        fine_tune_cents: Number(saved.fineTuneCents || 0),
+        updated_at: saved.updatedAt
+      }, "id").catch((e) => console.error("Supabase session upsert:", e.message));
       return sendJson(res, 200, { session: saved });
     }
 
@@ -241,6 +337,8 @@ const server = http.createServer(async (req, res) => {
       const id = decodeURIComponent(pathname.slice("/api/sessions/".length));
       db.sessions[userEmail] = (db.sessions[userEmail] || []).filter((s) => s.id !== id);
       saveDb(db);
+      await sbDelete("yushala_sessions", `id=eq.${encodeURIComponent(id)}&user_email=eq.${encodeURIComponent(userEmail)}`)
+        .catch((e) => console.error("Supabase session delete:", e.message));
       return sendJson(res, 200, { deleted: id });
     }
 
@@ -256,6 +354,13 @@ const server = http.createServer(async (req, res) => {
       list.push(saved);
       db.ragas[userEmail] = list;
       saveDb(db);
+      await sbUpsert("yushala_custom_ragas", {
+        id,
+        user_email: userEmail,
+        name: String(saved.name || "Custom Raga"),
+        payload: saved,
+        updated_at: saved.updatedAt
+      }, "id").catch((e) => console.error("Supabase raga upsert:", e.message));
       return sendJson(res, 200, { raga: saved });
     }
 
@@ -271,6 +376,14 @@ const server = http.createServer(async (req, res) => {
       list.push(saved);
       db.loops[userEmail] = list;
       saveDb(db);
+      await sbUpsert("yushala_custom_loops", {
+        id,
+        user_email: userEmail,
+        name: String(saved.name || "Custom Loop"),
+        instrument: String(saved.instrument || "TABLA"),
+        events: saved.events || [],
+        updated_at: saved.updatedAt
+      }, "id").catch((e) => console.error("Supabase loop upsert:", e.message));
       return sendJson(res, 200, { loop: saved });
     }
 
@@ -285,6 +398,14 @@ const server = http.createServer(async (req, res) => {
       db.community.unshift(item);
       if (db.community.length > 200) db.community.length = 200;
       saveDb(db);
+      await sbUpsert("yushala_community_items", {
+        id: item.id,
+        author: item.author,
+        name: String(item.name || "Shared Item"),
+        item_type: String(item.type || "session"),
+        payload: item,
+        published_at: item.publishedAt
+      }, "id").catch((e) => console.error("Supabase community upsert:", e.message));
       return sendJson(res, 201, { item });
     }
 
@@ -302,11 +423,28 @@ const server = http.createServer(async (req, res) => {
       db.ragas[userEmail] = snapshot.customRagas;
       db.loops[userEmail] = snapshot.customLoops;
       saveDb(db);
+      await sbUpsert("yushala_backups", {
+        user_email: userEmail,
+        snapshot,
+        saved_at: snapshot.savedAt
+      }, "user_email").catch((e) => console.error("Supabase backup upsert:", e.message));
       return sendJson(res, 200, { ok: true, savedAt: snapshot.savedAt });
     }
 
     if (req.method === "GET" && pathname === "/api/backup/latest") {
-      const snapshot = db.backups[userEmail];
+      let snapshot = db.backups[userEmail];
+      if (!snapshot && USE_SUPABASE) {
+        try {
+          const rows = await sbFetch(`yushala_backups?user_email=eq.${encodeURIComponent(userEmail)}&select=snapshot&limit=1`);
+          if (Array.isArray(rows) && rows[0]?.snapshot) {
+            snapshot = rows[0].snapshot;
+            db.backups[userEmail] = snapshot;
+            saveDb(db);
+          }
+        } catch (e) {
+          console.error("Supabase backup read:", e.message);
+        }
+      }
       if (!snapshot) return sendJson(res, 404, { error: "No cloud backup found yet." });
       return sendJson(res, 200, snapshot);
     }
@@ -317,6 +455,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, "0.0.0.0", () => {
-  console.log(`Yushala Cloud Backend listening on http://0.0.0.0:${PORT}`);
+server.listen(PORT, "0.0.0.0", async () => {
+  console.log(`Yushala Cloud Backend listening on http://0.0.0.0:${PORT} (storage: ${USE_SUPABASE ? "supabase" : "json"})`);
+  await hydrateFromSupabase();
 });
