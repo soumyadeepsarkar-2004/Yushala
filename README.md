@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="app/src/main/res/drawable/ic_yushala_logo.xml" width="110" alt="Yushala Logo" />
+  <img src="docs/assets/yushala-logo.svg" width="110" alt="Yushala Logo" />
 </p>
 
 <h1 align="center">Yushala</h1>
