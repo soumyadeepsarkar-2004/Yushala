@@ -287,6 +287,18 @@ class YushalaViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
+    fun cloudSignOut() {
+        cloudClient.token = null
+        store.saveCloudMeta(_uiState.value.cloudUrl, null, null, null)
+        _uiState.update {
+            it.copy(
+                cloudEmail = null,
+                cloudDisplayName = null,
+                statusBanner = "Signed out"
+            )
+        }
+    }
+
     fun cloudLogin(email: String, password: String) {
         viewModelScope.launch(Dispatchers.IO) {
             _uiState.update { it.copy(cloudLoading = true) }

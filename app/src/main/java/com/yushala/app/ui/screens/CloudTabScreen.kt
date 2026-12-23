@@ -126,12 +126,21 @@ fun CloudTabScreen(state: YushalaUiState, vm: YushalaViewModel) {
                     ) { Text("CREATE ACCOUNT", fontSize = 11.sp, color = WarmAmber) }
                 }
             } else {
-                Text(
-                    text = "● Connected to Yushala Cloud",
-                    color = EmeraldOk,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "● Connected to Yushala Cloud",
+                        color = EmeraldOk,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    OutlinedButton(onClick = { vm.cloudSignOut() }) {
+                        Text("SIGN OUT", fontSize = 11.sp, color = WarmAmber)
+                    }
+                }
             }
         }
 
