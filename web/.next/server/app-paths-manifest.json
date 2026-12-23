@@ -1,9 +1,0 @@
-{
-  "/_not-found/page": "app/_not-found/page.js",
-  "/cloud/page": "app/cloud/page.js",
-  "/guide/page": "app/guide/page.js",
-  "/instruments/page": "app/instruments/page.js",
-  "/ragas/page": "app/ragas/page.js",
-  "/page": "app/page.js",
-  "/taals/page": "app/taals/page.js"
-}
