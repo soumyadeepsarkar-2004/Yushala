@@ -1,29 +1,67 @@
-# Yushala
+<p align="center">
+  <img src="app/src/main/res/drawable/ic_yushala_logo.xml" width="110" alt="Yushala Logo" />
+</p>
 
-A free, clean-room Android accompaniment studio for Indian classical music (*Hindustani riyaz*), inspired by the layout and workflow of **iShala**.
+<h1 align="center">Yushala</h1>
 
-## Highlights
-- **iShala-Inspired Maroon & Saffron-Gold Studio UI:** Top header (`yushala`, `REC` pill, `PRO` badge, options menu), sub-header (`SESSION | FX | MIC`), and a 7-tile left vertical instrument rail.
-- **Zero Proprietary Assets / Real-Time DSP Audio Engine:** Synthesizes all instruments in pure Kotlin via stereo `AudioTrack` PCM (44.1 kHz).
-  - **Tanpura 1 & 2:** 10 tonal profiles, `Pa/Ma/Ni/Dha/Sa` string layouts, real-time per-string gain & decay editor, pluck speed, jawari buzz, stereo pan.
-  - **Tabla / Rhythm:** 13 foundational taals (`Teentaal`, `Jhaptaal`, `Ektaal`, `Rupak`, `Dadra`, `Keherwa`, `Chautaal`, `Dhamar`, `Deepchandi`, `Sultaal`, `Tilwada`, `Bhajani`, `Punjabi`), animated **Sam / Taali / Khali / Matra** display, independent **Dayan & Bayan** volume sliders, tuning, and manual touch-play bol pads.
-  - **Melody / Harmonium (Lehra):** Auto-synced melodic lehra locked to active Raga & Taal/BPM, sustain slider, and full-octave manual sargam keyboard.
-  - **Swarmandal / Vibraphone:** Segmented toggle, auto-arpeggio interval control, ascending/descending strum triggers, and raga-locked interactive string board.
-  - **Manjeera:** 6 cymbal variants locked to Sam/Taali accents + manual tap pad.
-  - **FX Pane:** Per-instrument & master EQ (`Low`/`Mid`/`High`), Reverb mix, and ADSR envelope controls.
-  - **Pitch Meter / Tuner:** Real-time microphone autocorrelation pitch detector displaying detected Swara, Hz, cents deviation bar, and `AUTOTUNE SA`.
-  - **Session Manager & Custom Ragas:** Save/load/delete practice sessions and create custom microtonal (*shruti*) ragas persisted locally.
-  - **Preferences:** `A4 = 440 Hz / 432 Hz`, global `±100 cents` fine-tuning, master & mic monitor levels.
+<p align="center">
+  <strong>Open-source Indian classical music (Hindustani <em>riyaz</em>) accompaniment studio for Android.</strong><br/>
+  Zero paywalls. Offline-first. Real-time stereo DSP synthesis.
+</p>
 
-## Project Location
-`C:\projects\Yushala`
+<p align="center">
+  <a href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">
+    <img src="https://img.shields.io/github/v/release/soumyadeepsarkar-2004/Yushala?color=F2A007&label=Download%20APK" alt="Latest Release" />
+  </a>
+  <a href="https://yushala-cloud-backend.onrender.com/api/health">
+    <img src="https://img.shields.io/badge/Cloud%20API-Live%20on%20Render-2ED573" alt="Cloud API Status" />
+  </a>
+  <a href="CONTRIBUTING.md">
+    <img src="https://img.shields.io/badge/PRs-Welcome-E0A23A" alt="PRs Welcome" />
+  </a>
+</p>
 
-## How to Build & Run
-1. Install JDK 17 (e.g., Eclipse Temurin 17) or open `C:\projects\Yushala` directly in **Android Studio** (which bundles a JBR JDK).
-2. Let Gradle sync using the Android SDK at `C:\Users\shann\AppData\Local\Android\Sdk` (already configured in `local.properties`).
-3. Run unit tests: `.\gradlew testDebugUnitTest`
-4. Build debug APK: `.\gradlew assembleDebug`
-5. Install to a connected device/emulator and enjoy your *riyaaz*!
+---
 
-## Note on Local Machine
-Android SDK platforms (`33`, `34`, `36`) and build-tools (`34.0.0`, `35.0.0`) were detected on this machine, along with cached Gradle wrapper distributions, **but no `java.exe` JDK was found on `PATH`**. Opening the project in Android Studio or installing JDK 17 will enable immediate APK compilation.
+## Download & Install
+1. Grab the latest APK from **[GitHub Releases (v1.0.1)](https://github.com/soumyadeepsarkar-2004/Yushala/releases/tag/v1.0.1)**.
+2. Open the APK on your Android device (Android 7.0+ / API 24+).
+3. **No login required** — every instrument, raga, taal, tuner, and local `.wav` recording works immediately offline.
+
+---
+
+## Features
+| Category | Included in Yushala |
+|---|---|
+| **Raga Library** | **112 ragas** with aroha/avaroha, thaat, time of day, vadi/samvadi, and a **Microtonal Shruti Editor** (`PLAY RAGA`, `RESET 0¢`, save custom ragas) |
+| **Taal Library** | **61 taals** across 7 tempo families (*Ati Vilambit* → *Ati Drut*) with live **Sam / Taali / Khali / Matra** display |
+| **Tanpura 1 & 2** | 10 tonal profiles, `Pa / Ma / Ni / Dha / Sa` presets, pluck spacing, `SWITCH ORDER`, per-string Gain & Decay, jawari buzz, stereo pan |
+| **Tabla / Rhythm** | 3 tabla models, independent Dayan/Bayan volumes & tuning, fills toggle, visual dual **Dagga / Dayan** drumheads, manual bol pads, custom loop recorder |
+| **Harmonium / Lehra** | Raga-synced lehra, **Just Intonation** (`Natural`) vs `Tempered`, octave stepper, `Play at Octave` coupler, bellows pumping, sustained chords, manual keyboard (`Indian` / `Western`) |
+| **Swarmandal & Vibraphone** | Segmented toggle, 1–3 octave span, auto-arpeggio interval, `ASC` / `DESC` strums, tilt & rotate toggles, interactive string board |
+| **Manjeera** | 6 cymbal variants, cycle selector, `x1–x4` speed multiplier, manual strike pad |
+| **FX & Mixer** | Per-instrument FX routing (`EQ`, `Reverb`, `Compressor`, `ADSR`), master volume, Mic & Recording Mix overlay with headphone feedback interlock |
+| **Practice Tools** | Live microphone autocorrelation **Pitch Tuner** + `AUTOTUNE SA`, real-time mic + accompaniment **44.1 kHz stereo `.wav` recording**, USB/Bluetooth **MIDI input** |
+| **Cloud Sync (Optional)** | Pre-configured live backend (`https://yushala-cloud-backend.onrender.com`) for account login, session/raga/loop backup & restore, and community presets |
+
+---
+
+## Architecture
+- **Android Client (`app/`):** Kotlin, Jetpack Compose, Material 3, pure-Kotlin real-time stereo `AudioTrack` PCM synthesizer (`YushalaAudioEngine.kt`), `AudioRecord` pitch detector & WAV mixer.
+- **Cloud Backend (`backend/`):** Zero-dependency Node.js `http` REST API (`server.js`), `scrypt` password hashing, signed bearer tokens, `Dockerfile`, Render blueprint (`render.yaml`), and Supabase Postgres schema (`supabase-schema.sql`).
+- **Keep-Alive (`.github/workflows/keep-alive.yml`):** Automated 12-minute health ping using the `YUSHALA_HEALTH_URL` repository secret.
+
+---
+
+## Build Locally
+```bash
+git clone https://github.com/soumyadeepsarkar-2004/Yushala.git
+cd Yushala
+./gradlew testDebugUnitTest assembleDebug
+```
+The compiled APK will be generated at `app/build/outputs/apk/debug/app-debug.apk`.
+
+---
+
+## Contributing
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
