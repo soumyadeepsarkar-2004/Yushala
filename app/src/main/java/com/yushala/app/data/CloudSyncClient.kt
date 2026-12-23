@@ -33,7 +33,7 @@ data class CloudBackupSnapshot(
  * Default base URL is http://10.0.2.2:8787 (Android emulator loopback to host machine).
  */
 class CloudSyncClient(
-    @Volatile var baseUrl: String = "http://10.0.2.2:8787"
+    @Volatile var baseUrl: String = "https://yushala-cloud-backend.onrender.com"
 ) {
     @Volatile
     var token: String? = null

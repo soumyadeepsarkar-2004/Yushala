@@ -326,7 +326,7 @@ data class YushalaUiState(
     val recordings: List<com.yushala.app.audio.RecordingItem> = emptyList(),
     val customLoops: List<CustomLoop> = emptyList(),
     val isLoopRecording: Boolean = false,
-    val cloudUrl: String = "http://10.0.2.2:8787",
+    val cloudUrl: String = "https://yushala-cloud-backend.onrender.com",
     val cloudEmail: String? = null,
     val cloudDisplayName: String? = null,
     val communityItems: List<CloudCommunityItem> = emptyList(),

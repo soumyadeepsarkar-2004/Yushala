@@ -159,7 +159,7 @@ class SessionStore(context: Context) {
             .apply()
     }
 
-    fun loadCloudUrl(): String = prefs.getString("cloud_url", "http://10.0.2.2:8787") ?: "http://10.0.2.2:8787"
+    fun loadCloudUrl(): String = prefs.getString("cloud_url", "https://yushala-cloud-backend.onrender.com") ?: "https://yushala-cloud-backend.onrender.com"
     fun loadCloudEmail(): String? = prefs.getString("cloud_email", null)
     fun loadCloudName(): String? = prefs.getString("cloud_name", null)
     fun loadCloudToken(): String? = prefs.getString("cloud_token", null)
