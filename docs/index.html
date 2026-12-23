@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yushala — Indian Classical Riyaz Studio</title>
+  <link rel="icon" href="assets/yushala-logo.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #3A0605;
+      --surface: #4A0B0A;
+      --card: #56120F;
+      --amber-bg: #6B2B08;
+      --border: #B57B1C;
+      --gold: #F2A007;
+      --gold-light: #FFC145;
+      --cream: #F9F1E7;
+      --sand: #D6B99B;
+      --green: #2ED573;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, var(--amber-bg), var(--bg) 55%);
+      color: var(--cream);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 48px 24px 72px; }
+    .hero { text-align: center; padding: 36px 0 48px; }
+    .logo { width: 108px; height: 108px; margin-bottom: 18px; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.45)); }
+    h1 { font-size: 3rem; font-weight: 800; letter-spacing: 0.04em; color: var(--gold-light); margin-bottom: 10px; }
+    .tagline { font-size: 1.15rem; color: var(--sand); max-width: 640px; margin: 0 auto 28px; }
+    .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 13px 26px; border-radius: 10px; font-weight: 700;
+      text-decoration: none; transition: transform .15s ease, opacity .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary { background: var(--gold); color: #240905; }
+    .btn-secondary { background: var(--card); color: var(--cream); border: 1px solid var(--border); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 36px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .card h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 6px; }
+    .card p { color: var(--sand); font-size: 0.93rem; }
+    .status {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
+      padding: 6px 14px; border-radius: 999px; background: var(--surface);
+      border: 1px solid var(--border); font-size: 0.85rem; color: var(--cream);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    footer { text-align: center; margin-top: 56px; color: var(--sand); font-size: 0.85rem; }
+    footer a { color: var(--gold-light); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <img src="assets/yushala-logo.svg" alt="Yushala Logo" class="logo" />
+      <h1>Yushala</h1>
+      <p class="tagline">
+        Open-source Indian classical music (<em>Hindustani riyaz</em>) accompaniment studio for Android.
+        Offline-first, zero paywalls, real-time stereo DSP synthesis.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">Download Latest APK</a>
+        <a class="btn btn-secondary" href="https://github.com/soumyadeepsarkar-2004/Yushala">View Source on GitHub</a>
+      </div>
+      <div>
+        <span class="status"><span class="dot"></span> Cloud API Live · 112 Ragas · 61 Taals · Offline-First</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>112 Ragas & Shruti Editor</h3>
+        <p>Full aroha, avaroha, thaat, vadi/samvadi, microtonal cents tuning, custom raga saving, and instant raga auditioning.</p>
+      </div>
+      <div class="card">
+        <h3>61 Taals & Live Beat Grid</h3>
+        <p>7 tempo families (Ati Vilambit to Ati Drut) with animated Sam, Taali, Khali, Matra display, BPM ÷2/×2, Tap Tempo, and Auto-Accelerate.</p>
+      </div>
+      <div class="card">
+        <h3>Tanpura 1 & 2</h3>
+        <p>10 tonal models, Pa/Ma/Ni/Dha/Sa tuning, pluck spacing, string order switch, jawari buzz, stereo pan, and per-string gain/decay.</p>
+      </div>
+      <div class="card">
+        <h3>Tabla, Harmonium & Swarmandal</h3>
+        <p>Visual dual Dagga/Dayan drumheads, manual bol pads, custom loop recorder, Just Intonation Lehra, octave coupler, bellows pumping, and 1–3 octave Swarmandal.</p>
+      </div>
+      <div class="card">
+        <h3>Studio FX, Tuner & MIDI</h3>
+        <p>Per-instrument FX routing (EQ, Reverb, Compressor, ADSR), live mic Pitch Tuner with Autotune, real-time mic-mixed WAV recording, and USB/BT MIDI input.</p>
+      </div>
+      <div class="card">
+        <h3>Optional Free Cloud Sync</h3>
+        <p>Pre-connected to Render + Supabase Postgres schema for backup, restore, and community loop sharing. Zero login required for offline play.</p>
+      </div>
+    </div>
+
+    <footer>
+      <p>
+        Built by <a href="https://github.com/soumyadeepsarkar-2004">soumyadeepsarkar-2004</a> ·
+        <a href="https://github.com/soumyadeepsarkar-2004/Yushala/blob/main/CONTRIBUTING.md">Contributing</a> ·
+        <a href="https://yushala-cloud-backend.onrender.com/api/health">API Health</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
