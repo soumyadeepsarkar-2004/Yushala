@@ -23,6 +23,16 @@
 
 ---
 
+## Promo Video
+<p align="center">
+  <video src="https://raw.githubusercontent.com/soumyadeepsarkar-2004/Yushala/main/docs/assets/yushala-promo.mp4" controls width="720"></video>
+</p>
+<p align="center">
+  <a href="https://raw.githubusercontent.com/soumyadeepsarkar-2004/Yushala/main/docs/assets/yushala-promo.mp4">Watch / Download yushala-promo.mp4 (1080p)</a>
+</p>
+
+---
+
 ## Download & Install
 1. Grab the latest APK from **[GitHub Releases (v1.0.1)](https://github.com/soumyadeepsarkar-2004/Yushala/releases/tag/v1.0.1)**.
 2. Open the APK on your Android device (Android 7.0+ / API 24+).
