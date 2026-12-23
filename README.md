@@ -13,6 +13,9 @@
   <a href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">
     <img src="https://img.shields.io/github/v/release/soumyadeepsarkar-2004/Yushala?color=F2A007&label=Download%20APK" alt="Latest Release" />
   </a>
+  <a href="https://yushala.vercel.app">
+    <img src="https://img.shields.io/badge/Website-yushala.vercel.app-FFC145" alt="Website" />
+  </a>
   <a href="https://yushala-cloud-backend.onrender.com/api/health">
     <img src="https://img.shields.io/badge/Cloud%20API-Live%20on%20Render-2ED573" alt="Cloud API Status" />
   </a>
@@ -23,18 +26,17 @@
 
 ---
 
-## Promo Video
+## Preview
 <p align="center">
-  <video src="https://raw.githubusercontent.com/soumyadeepsarkar-2004/Yushala/main/docs/assets/yushala-promo.mp4" controls width="720"></video>
-</p>
-<p align="center">
-  <a href="https://raw.githubusercontent.com/soumyadeepsarkar-2004/Yushala/main/docs/assets/yushala-promo.mp4">Watch / Download yushala-promo.mp4 (1080p)</a>
+  <a href="https://yushala.vercel.app">
+    <img src="docs/assets/yushala-promo.gif" width="760" alt="Yushala Studio Preview" />
+  </a>
 </p>
 
 ---
 
 ## Download & Install
-1. Grab the latest APK from **[GitHub Releases (v1.0.1)](https://github.com/soumyadeepsarkar-2004/Yushala/releases/tag/v1.0.1)**.
+1. Grab the latest APK from **[GitHub Releases (v1.0.6)](https://github.com/soumyadeepsarkar-2004/Yushala/releases/tag/v1.0.6)**.
 2. Open the APK on your Android device (Android 7.0+ / API 24+).
 3. **No login required** — every instrument, raga, taal, tuner, and local `.wav` recording works immediately offline.
 
