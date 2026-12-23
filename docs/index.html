@@ -3,111 +3,669 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yushala — Indian Classical Riyaz Studio</title>
+  <title>Yushala — Open-Source Hindustani Classical Studio</title>
+  <meta name="description" content="Free, open-source, offline-first Indian classical music accompaniment studio for Android. 112 ragas, 61 taals, dual Tanpura, Tabla, Harmonium, Swarmandal, Pitch Tuner, and WAV recording." />
   <link rel="icon" href="assets/yushala-logo.svg" type="image/svg+xml" />
   <style>
     :root {
-      --bg: #3A0605;
-      --surface: #4A0B0A;
-      --card: #56120F;
-      --amber-bg: #6B2B08;
-      --border: #B57B1C;
+      --bg-deep: #150202;
+      --bg: #260404;
+      --maroon: #3A0605;
+      --surface: #440B0A;
+      --card: rgba(74, 11, 10, 0.72);
+      --amber: #A8440A;
+      --border: rgba(242, 160, 7, 0.28);
       --gold: #F2A007;
-      --gold-light: #FFC145;
-      --cream: #F9F1E7;
-      --sand: #D6B99B;
-      --green: #2ED573;
+      --gold-bright: #FFD166;
+      --cream: #FFF5E4;
+      --sand: #D8B8A4;
+      --green: #38E592;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, var(--amber-bg), var(--bg) 55%);
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(242,160,7,0.18), transparent 40%),
+        radial-gradient(circle at 82% 28%, rgba(168,68,10,0.24), transparent 46%),
+        linear-gradient(180deg, #1A0202 0%, #2B0404 42%, #180202 100%);
       color: var(--cream);
       line-height: 1.6;
       min-height: 100vh;
     }
-    .container { max-width: 960px; margin: 0 auto; padding: 48px 24px 72px; }
-    .hero { text-align: center; padding: 36px 0 48px; }
-    .logo { width: 108px; height: 108px; margin-bottom: 18px; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.45)); }
-    h1 { font-size: 3rem; font-weight: 800; letter-spacing: 0.04em; color: var(--gold-light); margin-bottom: 10px; }
-    .tagline { font-size: 1.15rem; color: var(--sand); max-width: 640px; margin: 0 auto 28px; }
-    .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    a { color: inherit; }
+
+    /* Sticky Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(21, 2, 2, 0.82);
+      border-bottom: 1px solid rgba(242, 160, 7, 0.16);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 1.2rem;
+      letter-spacing: 0.04em;
+      color: var(--gold-bright);
+    }
+    .nav-brand img { width: 34px; height: 34px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--sand);
+    }
+    .nav-links a { text-decoration: none; transition: color .15s; }
+    .nav-links a:hover { color: var(--gold-bright); }
     .btn {
-      display: inline-block; padding: 13px 26px; border-radius: 10px; font-weight: 700;
-      text-decoration: none; transition: transform .15s ease, opacity .15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+      cursor: pointer;
+      border: none;
     }
-    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
-    .btn-primary { background: var(--gold); color: #240905; }
-    .btn-secondary { background: var(--card); color: var(--cream); border: 1px solid var(--border); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 36px; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #240604;
+      box-shadow: 0 8px 26px rgba(242, 160, 7, 0.28);
+    }
+    .btn-secondary {
+      background: rgba(255, 245, 228, 0.06);
+      color: var(--cream);
+      border: 1px solid var(--border);
+    }
+    .btn-sm { padding: 9px 16px; font-size: 0.86rem; border-radius: 10px; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 56px;
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(242, 160, 7, 0.1);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4.1rem);
+      line-height: 1.04;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #FFD166, #F2A007, #FF8C2B);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--sand);
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-media {
+      position: relative;
+      border-radius: 22px;
+      padding: 8px;
+      background: linear-gradient(145deg, rgba(255,209,102,0.34), rgba(168,68,10,0.22));
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.55);
+    }
+    .hero-media video {
+      width: 100%;
+      display: block;
+      border-radius: 16px;
+      background: #140202;
+    }
+
+    /* Stats Strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      padding: 24px 0 64px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      line-height: 1.15;
+    }
+    .stat span { font-size: 0.84rem; color: var(--sand); font-weight: 600; }
+
+    /* Section Header */
+    section { padding: 72px 0; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 44px; }
+    .sec-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .sec-head h2 {
+      font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .sec-head p { color: var(--sand); font-size: 1.02rem; }
+
+    /* Interactive Showcase */
+    .showcase {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 48px;
+      align-items: center;
+      background: rgba(58, 6, 5, 0.48);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 40px;
+    }
+    .tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tab-btn {
+      text-align: left;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(255, 245, 228, 0.04);
+      border: 1px solid rgba(242, 160, 7, 0.16);
+      color: var(--cream);
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+    .tab-btn:hover { border-color: rgba(242, 160, 7, 0.45); }
+    .tab-btn.active {
+      background: rgba(242, 160, 7, 0.14);
+      border-color: var(--gold);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    .tab-btn h3 { font-size: 1.08rem; color: var(--gold-bright); margin-bottom: 4px; }
+    .tab-btn p { font-size: 0.9rem; color: var(--sand); }
+
+    /* Phone frame */
+    .phone {
+      width: 316px;
+      height: 580px;
+      margin: 0 auto;
+      border-radius: 44px;
+      padding: 12px;
+      background: linear-gradient(145deg, #4B2518, #1A0806 60%, #6A3712);
+      box-shadow: 0 32px 72px rgba(0,0,0,0.65), inset 0 0 0 1px rgba(255,209,102,0.32);
+      position: relative;
+    }
+    .notch {
+      position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+      width: 88px; height: 20px; border-radius: 999px; background: #0D0403; z-index: 4;
+    }
+    .screen {
+      width: 100%; height: 100%;
+      border-radius: 34px;
+      background: linear-gradient(180deg, #2D0504 0%, #4A0B0A 45%, #230404 100%);
+      padding: 46px 16px 16px;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+    }
+    .app-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .app-hdr strong { color: var(--gold-bright); font-size: 0.9rem; letter-spacing: 0.04em; }
+    .badge {
+      font-size: 0.65rem; font-weight: 800; padding: 4px 8px; border-radius: 8px;
+      background: rgba(242,160,7,0.18); color: var(--gold-bright); border: 1px solid rgba(242,160,7,0.35);
+    }
+    .app-card {
+      border-radius: 16px; background: rgba(0,0,0,0.28);
+      border: 1px solid rgba(242,160,7,0.22); padding: 14px; margin-bottom: 12px;
+    }
+    .app-card small { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sand); margin-bottom: 8px; font-weight: 700; }
+    .strings { display: flex; justify-content: space-around; height: 170px; padding: 8px 14px; }
+    .str {
+      width: 4px; border-radius: 4px;
+      background: linear-gradient(180deg, #FFD166, #F2A007, #8C4A0A);
+      box-shadow: 0 0 12px rgba(242,160,7,0.7);
+      position: relative;
+      animation: vib 1.1s ease-in-out infinite;
+    }
+    .str:nth-child(2) { animation-delay: .2s; }
+    .str:nth-child(3) { animation-delay: .4s; }
+    .str:nth-child(4) { animation-delay: .6s; }
+    @keyframes vib {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-2px); }
+      75% { transform: translateX(2px); }
+    }
+    .str span { position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%); font-size: 0.78rem; font-weight: 800; color: var(--gold-bright); }
+    .taal-ring { width: 196px; height: 196px; margin: 4px auto 12px; position: relative; }
+    .beat-dot {
+      position: absolute; width: 24px; height: 24px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.62rem; font-weight: 800;
+      background: rgba(255,245,228,0.08); color: var(--sand);
+      border: 1px solid rgba(242,160,7,0.22);
+      transform: translate(-50%, -50%);
+    }
+    .beat-dot.active { background: var(--gold); color: #240404; box-shadow: 0 0 16px var(--gold); transform: translate(-50%, -50%) scale(1.22); }
+    .ring-center {
+      position: absolute; inset: 54px; border-radius: 50%;
+      background: rgba(242,160,7,0.08); border: 1px solid rgba(242,160,7,0.3);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .keys { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; height: 150px; }
+    .key {
+      border-radius: 0 0 10px 10px;
+      background: linear-gradient(180deg, #FFF5E4, #E8D2B5);
+      color: #3A0605; display: flex; align-items: flex-end; justify-content: center;
+      padding-bottom: 10px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+    }
+    .key.active { background: linear-gradient(180deg, #FFD166, #F2A007); box-shadow: 0 0 14px rgba(242,160,7,0.85); }
+
+    /* Feature Grid */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      transition: transform .18s ease, border-color .18s ease;
     }
-    .card h3 { color: var(--gold-light); font-size: 1.05rem; margin-bottom: 6px; }
+    .card:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .card h3 { color: var(--gold-bright); font-size: 1.08rem; margin-bottom: 8px; }
     .card p { color: var(--sand); font-size: 0.93rem; }
-    .status {
-      display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
-      padding: 6px 14px; border-radius: 999px; background: var(--surface);
-      border: 1px solid var(--border); font-size: 0.85rem; color: var(--cream);
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--card);
     }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
-    footer { text-align: center; margin-top: 56px; color: var(--sand); font-size: 0.85rem; }
-    footer a { color: var(--gold-light); text-decoration: none; }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    th, td { padding: 16px 20px; text-align: left; border-bottom: 1px solid rgba(242,160,7,0.14); font-size: 0.95rem; }
+    th { color: var(--gold-bright); font-weight: 800; background: rgba(242,160,7,0.08); }
+    tr:last-child td { border-bottom: none; }
+    .ok { color: var(--green); font-weight: 800; }
+    .dim { color: var(--sand); }
+
+    /* Vertical Reel Section */
+    .reel-box {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 48px;
+      align-items: center;
+      background: rgba(58, 6, 5, 0.48);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 40px;
+    }
+    .reel-box video {
+      width: 100%;
+      border-radius: 24px;
+      border: 2px solid rgba(242,160,7,0.38);
+      box-shadow: 0 28px 64px rgba(0,0,0,0.55);
+      background: #140202;
+    }
+
+    /* FAQ */
+    .faq { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+    }
+    summary { cursor: pointer; font-weight: 700; color: var(--gold-bright); font-size: 1rem; }
+    details p { margin-top: 10px; color: var(--sand); font-size: 0.94rem; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(242,160,7,0.16);
+      padding: 36px 24px 48px;
+      text-align: center;
+      color: var(--sand);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--gold-bright); text-decoration: none; }
+
+    @media (max-width: 920px) {
+      .hero, .showcase, .reel-box { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="hero">
-      <img src="assets/yushala-logo.svg" alt="Yushala Logo" class="logo" />
-      <h1>Yushala</h1>
-      <p class="tagline">
-        Open-source Indian classical music (<em>Hindustani riyaz</em>) accompaniment studio for Android.
-        Offline-first, zero paywalls, real-time stereo DSP synthesis.
-      </p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">Download Latest APK</a>
-        <a class="btn btn-secondary" href="https://github.com/soumyadeepsarkar-2004/Yushala">View Source on GitHub</a>
-      </div>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#">
+        <img src="assets/yushala-logo.svg" alt="Yushala" />
+        <span>Yushala</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#showcase">Showcase</a>
+        <a href="#features">Features</a>
+        <a href="#compare">Compare</a>
+        <a href="#reel">Reel</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">Download APK</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
       <div>
-        <span class="status"><span class="dot"></span> Cloud API Live · 112 Ragas · 61 Taals · Offline-First</span>
+        <div class="status-pill"><span class="dot"></span> Free · Open-Source · Supabase Cloud Live</div>
+        <h1>Your Pocket<br/><span>Hindustani Studio</span></h1>
+        <p>
+          Tanpura 1 &amp; 2, Tabla, Harmonium, Swarmandal, Manjeera, Pitch Tuner, and live mic-mixed WAV recording —
+          real-time stereo DSP on Android with zero paywalls and offline-first riyaz.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">Download Latest APK</a>
+          <a class="btn btn-secondary" href="https://github.com/soumyadeepsarkar-2004/Yushala">View Source on GitHub</a>
+        </div>
       </div>
+      <div class="hero-media">
+        <video src="assets/yushala-promo.mp4" autoplay muted loop playsinline controls poster="assets/yushala-logo.svg"></video>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><strong>112</strong><span>Classical Ragas</span></div>
+      <div class="stat"><strong>61</strong><span>Traditional Taals</span></div>
+      <div class="stat"><strong>10</strong><span>Tanpura Models</span></div>
+      <div class="stat"><strong>44.1 kHz</strong><span>Stereo WAV Rec</span></div>
+      <div class="stat"><strong>₹0</strong><span>Free Forever</span></div>
     </div>
 
-    <div class="grid">
-      <div class="card">
-        <h3>112 Ragas & Shruti Editor</h3>
-        <p>Full aroha, avaroha, thaat, vadi/samvadi, microtonal cents tuning, custom raga saving, and instant raga auditioning.</p>
+    <section id="showcase">
+      <div class="sec-head">
+        <div class="sec-kicker">Interactive Preview</div>
+        <h2>Explore Every Studio Screen</h2>
+        <p>Switch between instruments to preview the live Yushala experience right inside your browser.</p>
       </div>
-      <div class="card">
-        <h3>61 Taals & Live Beat Grid</h3>
-        <p>7 tempo families (Ati Vilambit to Ati Drut) with animated Sam, Taali, Khali, Matra display, BPM ÷2/×2, Tap Tempo, and Auto-Accelerate.</p>
+      <div class="showcase">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="selectTab('tanpura', this)">
+            <h3>Dual Tanpura Engine</h3>
+            <p>10 authentic models, Pa/Ma/Ni/Dha/Sa presets, jawari buzz, per-string gain &amp; decay.</p>
+          </button>
+          <button class="tab-btn" onclick="selectTab('tabla', this)">
+            <h3>Tabla &amp; 16-Beat Teentaal Ring</h3>
+            <p>Live pulsing matra ring, dual Dagga/Dayan drumheads, manual bol pads &amp; custom loops.</p>
+          </button>
+          <button class="tab-btn" onclick="selectTab('harmonium', this)">
+            <h3>Harmonium, Lehra &amp; Swarmandal</h3>
+            <p>True Just Intonation, octave coupler, bellows pumping, and raga-locked sargam keyboard.</p>
+          </button>
+          <button class="tab-btn" onclick="selectTab('tuner', this)">
+            <h3>Live Pitch Tuner &amp; WAV Recorder</h3>
+            <p>Real-time autocorrelation pitch meter plus mic-mixed stereo practice recordings.</p>
+          </button>
+        </div>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="screen" id="demoScreen"></div>
+        </div>
       </div>
-      <div class="card">
-        <h3>Tanpura 1 & 2</h3>
-        <p>10 tonal models, Pa/Ma/Ni/Dha/Sa tuning, pluck spacing, string order switch, jawari buzz, stereo pan, and per-string gain/decay.</p>
-      </div>
-      <div class="card">
-        <h3>Tabla, Harmonium & Swarmandal</h3>
-        <p>Visual dual Dagga/Dayan drumheads, manual bol pads, custom loop recorder, Just Intonation Lehra, octave coupler, bellows pumping, and 1–3 octave Swarmandal.</p>
-      </div>
-      <div class="card">
-        <h3>Studio FX, Tuner & MIDI</h3>
-        <p>Per-instrument FX routing (EQ, Reverb, Compressor, ADSR), live mic Pitch Tuner with Autotune, real-time mic-mixed WAV recording, and USB/BT MIDI input.</p>
-      </div>
-      <div class="card">
-        <h3>Optional Free Cloud Sync</h3>
-        <p>Pre-connected to Render + Supabase Postgres schema for backup, restore, and community loop sharing. Zero login required for offline play.</p>
-      </div>
-    </div>
+    </section>
 
-    <footer>
-      <p>
-        Built by <a href="https://github.com/soumyadeepsarkar-2004">soumyadeepsarkar-2004</a> ·
-        <a href="https://github.com/soumyadeepsarkar-2004/Yushala/blob/main/CONTRIBUTING.md">Contributing</a> ·
-        <a href="https://yushala-cloud-backend.onrender.com/api/health">API Health</a>
-      </p>
-    </footer>
-  </div>
+    <section id="features">
+      <div class="sec-head">
+        <div class="sec-kicker">Built for Serious Riyaz</div>
+        <h2>Everything You Need. Zero Paywalls.</h2>
+        <p>Engineered from scratch in Kotlin &amp; Jetpack Compose with real-time stereo audio synthesis.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>112 Ragas &amp; Shruti Editor</h3>
+          <p>Complete aroha, avaroha, thaat, vadi/samvadi, microtonal cents tuning, custom raga saving, and auditioning.</p>
+        </div>
+        <div class="card">
+          <h3>61 Taals &amp; 7 Tempo Families</h3>
+          <p>Ati Vilambit to Ati Drut with Sam/Taali/Khali indicators, BPM ÷2/×2, Tap Tempo, and Auto-Accelerate.</p>
+        </div>
+        <div class="card">
+          <h3>Tanpura 1 &amp; 2 Studio</h3>
+          <p>Independent stereo drones with Pa/Ma/Ni/Dha/Sa, pluck spacing, string order switch, and jawari buzz.</p>
+        </div>
+        <div class="card">
+          <h3>Harmonium &amp; Swarmandal</h3>
+          <p>Just Intonation Lehra, sustained chords, bellows pumping, and 1–3 octave interactive Swarmandal string board.</p>
+        </div>
+        <div class="card">
+          <h3>Per-Instrument FX &amp; MIDI</h3>
+          <p>EQ, Reverb, Compressor, ADSR envelopes, live Pitch Tuner, headphone feedback interlock, and USB/BT MIDI input.</p>
+        </div>
+        <div class="card">
+          <h3>Optional Cloud Sync</h3>
+          <p>Use 100% offline with zero account — or sign in to back up sessions, custom loops, and community presets on Supabase Postgres.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="sec-head">
+        <div class="sec-kicker">Why Yushala</div>
+        <h2>Yushala vs. iShala Standard vs. iShala Pro</h2>
+        <p>Every Pro-tier studio capability — free, open-source, and offline-first.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Yushala</th>
+              <th>iShala Standard</th>
+              <th>iShala Pro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Price</td><td class="ok">Free &amp; Open-Source</td><td class="dim">Paid</td><td class="dim">Paid + Upgrade</td></tr>
+            <tr><td>Offline Play (No Login Required)</td><td class="ok">✓ Yes</td><td class="dim">License Check</td><td class="dim">License Check</td></tr>
+            <tr><td>Classical Ragas &amp; Custom Shruti Editor</td><td class="ok">112 Ragas</td><td class="dim">Limited</td><td class="dim">110+</td></tr>
+            <tr><td>Traditional Taals &amp; 7 Tempos</td><td class="ok">61 Taals</td><td class="dim">Included</td><td class="dim">60+</td></tr>
+            <tr><td>Tanpura Models (Pa/Ma/Ni/Dha/Sa)</td><td class="ok">10 Models (Dual)</td><td class="dim">6 Models</td><td class="dim">10 Models</td></tr>
+            <tr><td>Tabla &amp; Manjeera Models</td><td class="ok">3 Tablas · 6 Manjeeras</td><td class="dim">2 · 3</td><td class="dim">3 · 6</td></tr>
+            <tr><td>Harmonium, Lehra &amp; Swarmandal</td><td class="ok">✓ + Vibraphone</td><td class="dim">No Vibraphone</td><td class="dim">✓ Included</td></tr>
+            <tr><td>Per-Instrument FX (EQ, Reverb, Compressor, ADSR)</td><td class="ok">✓ Included</td><td class="dim">Limited</td><td class="dim">✓ Included</td></tr>
+            <tr><td>Natural (Just Intonation) vs. Equal Tempered</td><td class="ok">✓ Both + 432/440 Hz</td><td class="dim">Limited</td><td class="dim">✓ Included</td></tr>
+            <tr><td>Live Pitch Tuner &amp; Autotune</td><td class="ok">✓ Included</td><td class="dim">—</td><td class="dim">✓ Included</td></tr>
+            <tr><td>Live Mic-Mixed 44.1 kHz Stereo WAV Rec</td><td class="ok">✓ Local on Device</td><td class="dim">Limited</td><td class="dim">✓ Included</td></tr>
+            <tr><td>USB / Bluetooth MIDI Keyboard Input</td><td class="ok">✓ Included</td><td class="dim">—</td><td class="dim">✓ Included</td></tr>
+            <tr><td>Optional Free Cloud Backup &amp; Community Loops</td><td class="ok">✓ Render + Supabase</td><td class="dim">Paid Cloud</td><td class="dim">Account</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="reel">
+      <div class="reel-box">
+        <video src="assets/yushala-reel.mp4" controls playsinline muted loop></video>
+        <div>
+          <div class="sec-kicker">Vertical Reel</div>
+          <h2 style="font-size:2.2rem;font-weight:900;margin-bottom:14px;">Ready for Reels &amp; Shorts</h2>
+          <p style="color:var(--sand);margin-bottom:24px;">
+            Download the vertical 9:16 promo video complete with animated Yushala mockups and a warm C# tanpura drone audio bed.
+          </p>
+          <a class="btn btn-primary" href="assets/yushala-reel.mp4" download>Download Vertical Reel (MP4)</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-head">
+        <div class="sec-kicker">FAQ</div>
+        <h2>Quick Answers</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Do I need an account to use Yushala?</summary>
+          <p>No. Every instrument, raga, taal, tuner, and WAV recording feature works 100% offline with zero login. Sign in only if you want cloud backup or community loop sharing.</p>
+        </details>
+        <details>
+          <summary>Where are my WAV recordings stored?</summary>
+          <p>Just like commercial studio apps, your practice WAV recordings stay locally on your Android device for privacy and instant playback/sharing. Cloud sync stores only lightweight metadata.</p>
+        </details>
+        <details>
+          <summary>Is Yushala really free forever?</summary>
+          <p>Yes. Yushala is open-source, backed by free-tier Render and Supabase Postgres infrastructure, with zero ads or subscriptions.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Built by <a href="https://github.com/soumyadeepsarkar-2004">soumyadeepsarkar-2004</a> ·
+      <a href="https://github.com/soumyadeepsarkar-2004/Yushala">GitHub</a> ·
+      <a href="https://github.com/soumyadeepsarkar-2004/Yushala/blob/main/CONTRIBUTING.md">Contributing</a> ·
+      <a href="https://yushala-cloud-backend.onrender.com/api/health">API Health</a>
+    </p>
+  </footer>
+
+  <script>
+    let beatTimer = null;
+    let currentBeat = 0;
+
+    function renderDemo(tab) {
+      const el = document.getElementById('demoScreen');
+      if (beatTimer) { clearInterval(beatTimer); beatTimer = null; }
+
+      if (tab === 'tanpura') {
+        el.innerHTML = `
+          <div class="app-hdr"><strong>TANPURA 1 &amp; 2</strong><span class="badge">C# · JUST</span></div>
+          <div class="app-card">
+            <small>Live Jawari Strings</small>
+            <div class="strings">
+              <div class="str"><span>Pa</span></div>
+              <div class="str"><span>Sa</span></div>
+              <div class="str"><span>Sa</span></div>
+              <div class="str"><span>Sa</span></div>
+            </div>
+            <div style="height:20px"></div>
+          </div>
+          <div class="app-card">
+            <small>Selected Raga</small>
+            <div style="font-size:1.3rem;font-weight:800;color:var(--gold-bright);">Raga Yaman</div>
+            <div style="font-size:0.78rem;color:var(--sand);">Kalyan Thaat · 112 Ragas</div>
+          </div>
+          <div class="app-card" style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:0.78rem;color:var(--sand);font-weight:700;">TEMPERAMENT</span>
+            <span class="badge">NATURAL JI</span>
+          </div>`;
+      } else if (tab === 'tabla') {
+        const bols = ['Dha','Dhin','Dhin','Dha','Dha','Dhin','Dhin','Dha','Dha','Tin','Tin','Ta','Ta','Dhin','Dhin','Dha'];
+        const draw = () => {
+          let dots = '';
+          for (let i = 0; i < 16; i++) {
+            const a = (i / 16) * Math.PI * 2 - Math.PI / 2;
+            dots += `<div class="beat-dot ${i===currentBeat?'active':''}" style="left:${98+Math.cos(a)*82}px;top:${98+Math.sin(a)*82}px">${i+1}</div>`;
+          }
+          el.innerHTML = `
+            <div class="app-hdr"><strong>TABLA · TEENTAAL</strong><span class="badge">16 MATRAS</span></div>
+            <div class="app-card">
+              <div class="taal-ring">${dots}<div class="ring-center"><small style="margin:0">BOL</small><strong style="font-size:1.35rem;color:var(--gold-bright)">${bols[currentBeat]}</strong></div></div>
+            </div>
+            <div class="app-card" style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:0.78rem;color:var(--sand);font-weight:700;">61 TAALS</span>
+              <span class="badge">MANJEERA ×2</span>
+            </div>`;
+        };
+        draw();
+        beatTimer = setInterval(() => { currentBeat = (currentBeat + 1) % 16; draw(); }, 420);
+      } else if (tab === 'harmonium') {
+        const notes = ['Sa','Re','Ga','Ma','Pa','Dha','Ni'];
+        el.innerHTML = `
+          <div class="app-hdr"><strong>HARMONIUM &amp; LEHRA</strong><span class="badge">SARGAM</span></div>
+          <div class="app-card">
+            <small>Tap any key</small>
+            <div class="keys">${notes.map((n,i)=>`<div class="key ${i===0||i===4?'active':''}" onclick="this.classList.toggle('active')">${n}</div>`).join('')}</div>
+          </div>
+          <div class="app-card" style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:0.78rem;color:var(--sand);font-weight:700;">ONLY NOTES IN RAGA</span>
+            <span class="badge">ON</span>
+          </div>`;
+      } else {
+        el.innerHTML = `
+          <div class="app-hdr"><strong>PITCH TUNER &amp; REC</strong><span class="badge">● LIVE WAV</span></div>
+          <div class="app-card" style="text-align:center;padding:34px 16px;">
+            <small>Real-Time Autocorrelation</small>
+            <div style="font-size:3.2rem;font-weight:900;color:var(--gold-bright);margin:10px 0 4px;">C# <span style="font-size:1.2rem;color:var(--sand);">Sa</span></div>
+            <div style="font-size:0.85rem;color:var(--green);font-weight:800;">IN TUNE · 0.0¢</div>
+          </div>
+          <div class="app-card">
+            <small>Mic-Mixed Stereo Recording</small>
+            <div style="font-size:0.82rem;color:var(--sand);">44.1 kHz · 16-bit Stereo WAV saved locally on your device.</div>
+          </div>`;
+      }
+    }
+
+    function selectTab(tab, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderDemo(tab);
+    }
+
+    renderDemo('tanpura');
+  </script>
 </body>
 </html>

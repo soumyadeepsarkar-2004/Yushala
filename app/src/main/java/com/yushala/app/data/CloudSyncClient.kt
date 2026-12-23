@@ -33,10 +33,87 @@ data class CloudBackupSnapshot(
  * Default base URL is http://10.0.2.2:8787 (Android emulator loopback to host machine).
  */
 class CloudSyncClient(
-    @Volatile var baseUrl: String = "https://yushala-cloud-backend.onrender.com"
+    @Volatile var baseUrl: String = "https://yushala-cloud-backend.onrender.com",
+    @Volatile var supabaseUrl: String = "https://benamlnwgceimqtrioqx.supabase.co",
+    @Volatile var supabaseAnonKey: String = ""
 ) {
     @Volatile
     var token: String? = null
+
+    @Volatile
+    var authProvider: String = "yushala"
+
+    fun supabaseSignUp(email: String, password: String, displayName: String): Result<CloudAuthResult> = runCatching {
+        check(supabaseAnonKey.isNotBlank()) { "Supabase anon key is not configured in this build yet." }
+        val payload = JSONObject().apply {
+            put("email", email)
+            put("password", password)
+            put("data", JSONObject().apply { put("display_name", displayName) })
+        }
+        val json = JSONObject(supabaseRequest("POST", "/auth/v1/signup", payload.toString()))
+        val userObj = json.optJSONObject("user") ?: JSONObject()
+        val accessToken = json.optString("access_token", "")
+        val res = CloudAuthResult(
+            token = accessToken,
+            email = userObj.optString("email", email),
+            displayName = userObj.optJSONObject("user_metadata")?.optString("display_name", displayName) ?: displayName
+        )
+        if (accessToken.isNotBlank()) token = accessToken
+        authProvider = "supabase"
+        res
+    }
+
+    fun supabaseSignIn(email: String, password: String): Result<CloudAuthResult> = runCatching {
+        check(supabaseAnonKey.isNotBlank()) { "Supabase anon key is not configured in this build yet." }
+        val payload = JSONObject().apply {
+            put("email", email)
+            put("password", password)
+        }
+        val json = JSONObject(supabaseRequest("POST", "/auth/v1/token?grant_type=password", payload.toString()))
+        val userObj = json.optJSONObject("user") ?: JSONObject()
+        val accessToken = json.getString("access_token")
+        val res = CloudAuthResult(
+            token = accessToken,
+            email = userObj.optString("email", email),
+            displayName = userObj.optJSONObject("user_metadata")?.optString("display_name") ?: email.substringBefore("@")
+        )
+        token = accessToken
+        authProvider = "supabase"
+        res
+    }
+
+    fun supabaseResetPassword(email: String): Result<String> = runCatching {
+        check(supabaseAnonKey.isNotBlank()) { "Supabase anon key is not configured in this build yet." }
+        val payload = JSONObject().apply { put("email", email) }
+        supabaseRequest("POST", "/auth/v1/recover", payload.toString())
+        "Password reset link sent to $email"
+    }
+
+    private fun supabaseRequest(method: String, path: String, jsonBody: String?): String {
+        val url = URL(supabaseUrl.trimEnd('/') + path)
+        val conn = (url.openConnection() as HttpURLConnection).apply {
+            requestMethod = method
+            connectTimeout = 5000
+            readTimeout = 8000
+            setRequestProperty("Content-Type", "application/json")
+            setRequestProperty("apikey", supabaseAnonKey)
+            if (!token.isNullOrBlank()) {
+                setRequestProperty("Authorization", "Bearer $token")
+            }
+            if (jsonBody != null) {
+                doOutput = true
+                outputStream.use { it.write(jsonBody.toByteArray(Charsets.UTF_8)) }
+            }
+        }
+        val code = conn.responseCode
+        val stream = if (code in 200..299) conn.inputStream else conn.errorStream
+        val text = stream?.let { BufferedReader(InputStreamReader(it)).use { r -> r.readText() } } ?: ""
+        conn.disconnect()
+        if (code !in 200..299) {
+            throw IllegalStateException("Supabase HTTP $code: $text")
+        }
+        return text
+    }
 
     fun healthCheck(): Result<String> = runCatching {
         val resp = request("GET", "/api/health", null, useAuth = false)
