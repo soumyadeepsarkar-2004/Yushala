@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yushala — Launch Promo (16:9)</title>
+<style>
+  :root {
+    --bg-deep: #160202;
+    --maroon: #3A0605;
+    --maroon-mid: #5A0D0B;
+    --amber: #A8440A;
+    --gold: #F2A007;
+    --gold-bright: #FFD166;
+    --cream: #FFF5E4;
+    --muted: #D8B8A4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: var(--bg-deep);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--cream);
+  }
+  .stage {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 22% 28%, rgba(242,160,7,0.22), transparent 46%),
+      radial-gradient(circle at 78% 68%, rgba(168,68,10,0.34), transparent 52%),
+      linear-gradient(135deg, #1E0303 0%, #3A0605 52%, #140202 100%);
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(55px);
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .orb1 { width: 420px; height: 420px; background: var(--gold); left: -110px; top: -110px; }
+  .orb2 { width: 480px; height: 480px; background: #B83A0B; right: -120px; bottom: -140px; }
+  .grid-lines {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(242,160,7,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(242,160,7,0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(circle at 50% 50%, black 28%, transparent 82%);
+  }
+
+  /* Left content column */
+  .left {
+    position: absolute;
+    left: 74px;
+    top: 0;
+    width: 560px;
+    height: 720px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 4;
+  }
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(242,160,7,0.12);
+    border: 1px solid rgba(242,160,7,0.38);
+    color: var(--gold-bright);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .brand-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 12px var(--gold);
+  }
+  .headline {
+    font-size: 62px;
+    line-height: 1.02;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 18px;
+  }
+  .headline span.gold {
+    background: linear-gradient(90deg, #FFD166, #F2A007, #FF8C2B);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .sub {
+    font-size: 21px;
+    line-height: 1.45;
+    color: var(--muted);
+    max-width: 500px;
+    margin-bottom: 28px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .chip {
+    padding: 9px 15px;
+    border-radius: 12px;
+    background: rgba(255,245,228,0.06);
+    border: 1px solid rgba(242,160,7,0.24);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cream);
+  }
+
+  /* Equalizer bar strip */
+  .eq {
+    position: absolute;
+    left: 74px;
+    bottom: 48px;
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    height: 36px;
+    z-index: 4;
+  }
+  .eq-bar {
+    width: 5px;
+    border-radius: 4px;
+    background: linear-gradient(to top, var(--amber), var(--gold-bright));
+  }
+
+  /* Right phone mockup */
+  .phone-wrap {
+    position: absolute;
+    right: 96px;
+    top: 50%;
+    transform: translateY(-50%) perspective(1400px) rotateY(-12deg) rotateX(4deg);
+    z-index: 5;
+  }
+  .phone-glow {
+    position: absolute;
+    inset: -34px;
+    border-radius: 56px;
+    background: radial-gradient(circle, rgba(242,160,7,0.28), transparent 68%);
+    filter: blur(24px);
+    z-index: -1;
+  }
+  .phone {
+    width: 312px;
+    height: 616px;
+    border-radius: 44px;
+    padding: 12px;
+    background: linear-gradient(145deg, #4B2518, #1A0806 60%, #6A3712);
+    box-shadow:
+      0 34px 80px rgba(0,0,0,0.68),
+      inset 0 0 0 1px rgba(255,209,102,0.32);
+    position: relative;
+  }
+  .notch {
+    position: absolute;
+    top: 18px; left: 50%;
+    transform: translateX(-50%);
+    width: 92px; height: 22px;
+    border-radius: 999px;
+    background: #0D0403;
+    z-index: 10;
+  }
+  .screen {
+    width: 100%; height: 100%;
+    border-radius: 34px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #2D0504 0%, #4A0B0A 45%, #230404 100%);
+    position: relative;
+    padding: 46px 16px 16px;
+    display: flex;
+    flex-direction: column;
+  }
+  .app-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .app-hdr-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--gold-bright);
+    letter-spacing: 0.04em;
+  }
+  .app-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: rgba(242,160,7,0.18);
+    color: var(--gold-bright);
+    border: 1px solid rgba(242,160,7,0.35);
+  }
+  .app-card {
+    border-radius: 18px;
+    background: rgba(0,0,0,0.28);
+    border: 1px solid rgba(242,160,7,0.22);
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .card-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  /* Tanpura strings */
+  .strings {
+    display: flex;
+    justify-content: space-around;
+    align-items: stretch;
+    height: 180px;
+    padding: 8px 16px;
+  }
+  .string {
+    width: 4px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #FFD166, #F2A007, #8C4A0A);
+    box-shadow: 0 0 12px rgba(242,160,7,0.65);
+    position: relative;
+  }
+  .string-label {
+    position: absolute;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold-bright);
+  }
+
+  /* Teentaal ring & drumheads */
+  .taal-ring {
+    width: 196px; height: 196px;
+    margin: 6px auto 14px;
+    position: relative;
+  }
+  .beat-dot {
+    position: absolute;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 800;
+    background: rgba(255,245,228,0.1);
+    color: var(--muted);
+    border: 1px solid rgba(242,160,7,0.22);
+    transform: translate(-50%, -50%);
+  }
+  .beat-dot.active {
+    background: var(--gold);
+    color: #240404;
+    box-shadow: 0 0 18px var(--gold);
+    transform: translate(-50%, -50%) scale(1.22);
+  }
+  .ring-center {
+    position: absolute;
+    inset: 52px;
+    border-radius: 50%;
+    background: rgba(242,160,7,0.08);
+    border: 1px solid rgba(242,160,7,0.3);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .drums {
+    display: flex;
+    justify-content: space-around;
+    gap: 12px;
+  }
+  .drum {
+    width: 106px; height: 106px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #1E1310 0 32%, #EEDAC0 33% 72%, #8C4A0A 73% 100%);
+    border: 3px solid var(--gold);
+    display: flex; align-items: flex-end; justify-content: center;
+    padding-bottom: 8px;
+    font-size: 10px; font-weight: 800; color: #240404;
+  }
+  .drum.hit {
+    box-shadow: 0 0 28px rgba(242,160,7,0.85);
+  }
+
+  /* Harmonium keys */
+  .keys {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    height: 150px;
+    margin-top: 8px;
+  }
+  .key {
+    border-radius: 0 0 10px 10px;
+    background: linear-gradient(180deg, #FFF5E4, #E8D2B5);
+    color: #3A0605;
+    display: flex; align-items: flex-end; justify-content: center;
+    padding-bottom: 10px;
+    font-size: 12px; font-weight: 800;
+  }
+  .key.active {
+    background: linear-gradient(180deg, #FFD166, #F2A007);
+    box-shadow: 0 0 16px rgba(242,160,7,0.85);
+  }
+
+  /* Tuner */
+  .tuner-arc {
+    width: 220px; height: 120px;
+    margin: 22px auto 10px;
+    border-top-left-radius: 120px;
+    border-top-right-radius: 120px;
+    border: 6px solid rgba(242,160,7,0.28);
+    border-bottom: none;
+    position: relative;
+  }
+  .needle {
+    position: absolute;
+    bottom: 0; left: 50%;
+    width: 4px; height: 96px;
+    background: var(--gold-bright);
+    transform-origin: bottom center;
+    border-radius: 4px;
+    box-shadow: 0 0 12px var(--gold);
+  }
+  .tuner-note {
+    text-align: center;
+    font-size: 46px;
+    font-weight: 900;
+    color: var(--gold-bright);
+  }
+
+  /* Full-screen intro / outro overlay */
+  .overlay {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 20;
+    background: radial-gradient(circle at 50% 48%, rgba(74,11,10,0.92), rgba(20,2,2,0.97));
+    text-align: center;
+    pointer-events: none;
+  }
+  .logo-big {
+    width: 112px; height: 112px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 28px rgba(242,160,7,0.65));
+  }
+  .overlay-title {
+    font-size: 74px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    background: linear-gradient(90deg, #FFF5E4, #FFD166, #F2A007);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .overlay-sub {
+    font-size: 24px;
+    color: var(--muted);
+    margin-top: 10px;
+    font-weight: 500;
+  }
+  .subtle-url {
+    margin-top: 26px;
+    font-size: 16px;
+    letter-spacing: 0.12em;
+    color: rgba(255,209,102,0.8);
+    text-transform: lowercase;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(242,160,7,0.3);
+    background: rgba(242,160,7,0.08);
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="orb orb1" id="orb1"></div>
+  <div class="orb orb2" id="orb2"></div>
+  <div class="grid-lines"></div>
+
+  <div class="left" id="leftCol">
+    <div class="brand-pill"><span class="brand-dot"></span><span id="pillText">YUSHALA STUDIO</span></div>
+    <h1 class="headline" id="headline">Your Pocket<br/><span class="gold">Hindustani Studio</span></h1>
+    <p class="sub" id="subtext">Tanpura, Tabla, Harmonium, Swarmandal, Manjeera, Pitch Tuner & WAV recording — free and offline.</p>
+    <div class="chips" id="chips">
+      <div class="chip">112 Ragas</div>
+      <div class="chip">61 Taals</div>
+      <div class="chip">True Just Intonation</div>
+      <div class="chip">Zero Cost</div>
+    </div>
+  </div>
+
+  <div class="eq" id="eq"></div>
+
+  <div class="phone-wrap" id="phoneWrap">
+    <div class="phone-glow"></div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen" id="screen"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="introOverlay">
+    <svg class="logo-big" viewBox="0 0 120 120" fill="none">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="120" y2="120">
+          <stop offset="0%" stop-color="#FFD166"/>
+          <stop offset="100%" stop-color="#F2A007"/>
+        </linearGradient>
+      </defs>
+      <circle cx="60" cy="60" r="54" stroke="url(#g)" stroke-width="3" opacity="0.5"/>
+      <circle cx="60" cy="78" r="24" fill="url(#g)"/>
+      <rect x="55" y="18" width="10" height="58" rx="5" fill="url(#g)"/>
+      <circle cx="60" cy="78" r="10" fill="#3A0605"/>
+      <line x1="57" y1="22" x2="57" y2="94" stroke="#3A0605" stroke-width="1.6"/>
+      <line x1="63" y1="22" x2="63" y2="94" stroke="#3A0605" stroke-width="1.6"/>
+    </svg>
+    <div class="overlay-title">YUSHALA</div>
+    <div class="overlay-sub">Classical Accompaniment. Reimagined.</div>
+  </div>
+
+  <div class="overlay" id="outroOverlay" style="opacity:0;">
+    <svg class="logo-big" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="54" stroke="#F2A007" stroke-width="3" opacity="0.5"/>
+      <circle cx="60" cy="78" r="24" fill="#F2A007"/>
+      <rect x="55" y="18" width="10" height="58" rx="5" fill="#F2A007"/>
+      <circle cx="60" cy="78" r="10" fill="#3A0605"/>
+    </svg>
+    <div class="overlay-title">YUSHALA</div>
+    <div class="overlay-sub">Free · Open-Source · Built for Riyaz</div>
+    <div class="subtle-url" id="outroUrl">yushala.vercel.app</div>
+  </div>
+</div>
+
+<script>
+const eq = document.getElementById('eq');
+for (let i = 0; i < 28; i++) {
+  const b = document.createElement('div');
+  b.className = 'eq-bar';
+  b.style.height = '10px';
+  eq.appendChild(b);
+}
+const eqBars = Array.from(document.querySelectorAll('.eq-bar'));
+
+function easeOutCubic(x) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3); }
+
+function renderTanpura(t) {
+  const notes = ['Pa', 'Sa', 'Sa', 'Sa'];
+  return `
+    <div class="app-hdr"><span class="app-hdr-title">TANPURA 1 & 2</span><span class="app-badge">C# · JUST</span></div>
+    <div class="app-card">
+      <div class="card-label">Active Strings · Jawari Buzz</div>
+      <div class="strings">
+        ${notes.map((n, i) => {
+          const vib = Math.sin(t * 28 + i * 1.9) * (3 + 2 * Math.sin(t * 6 + i));
+          return `<div class="string" style="transform:translateX(${vib.toFixed(1)}px)"><span class="string-label">${n}</span></div>`;
+        }).join('')}
+      </div>
+      <div style="height:24px;"></div>
+    </div>
+    <div class="app-card">
+      <div class="card-label">Raga Selection</div>
+      <div style="font-size:20px;font-weight:800;color:#FFD166;">Raga Yaman</div>
+      <div style="font-size:12px;color:#D8B8A4;margin-top:4px;">Kalyan Thaat · Evening · 112 Ragas</div>
+    </div>
+    <div class="app-card" style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:12px;color:#D8B8A4;font-weight:700;">TEMPERAMENT</span>
+      <span class="app-badge">NATURAL JI</span>
+    </div>
+  `;
+}
+
+function renderTabla(t) {
+  const beat = Math.floor(t * 2.6) % 16;
+  const bols = ['Dha','Dhin','Dhin','Dha','Dha','Dhin','Dhin','Dha','Dha','Tin','Tin','Ta','Ta','Dhin','Dhin','Dha'];
+  let dots = '';
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2 - Math.PI / 2;
+    const x = 98 + Math.cos(a) * 82;
+    const y = 98 + Math.sin(a) * 82;
+    dots += `<div class="beat-dot ${i===beat?'active':''}" style="left:${x}px;top:${y}px;">${i+1}</div>`;
+  }
+  const hitL = beat % 2 === 0;
+  const hitR = beat % 4 === 0 || beat % 4 === 3;
+  return `
+    <div class="app-hdr"><span class="app-hdr-title">TABLA · TEENTAAL</span><span class="app-badge">16 MATRAS</span></div>
+    <div class="app-card" style="padding:10px;">
+      <div class="taal-ring">
+        ${dots}
+        <div class="ring-center">
+          <div style="font-size:10px;color:#D8B8A4;font-weight:700;">BOL</div>
+          <div style="font-size:24px;font-weight:900;color:#FFD166;">${bols[beat]}</div>
+          <div style="font-size:10px;color:#F2A007;">MATRA ${beat+1}</div>
+        </div>
+      </div>
+      <div class="drums">
+        <div class="drum ${hitL?'hit':''}">DAGGA</div>
+        <div class="drum ${hitR?'hit':''}">DAYAN</div>
+      </div>
+    </div>
+    <div class="app-card" style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:12px;color:#D8B8A4;font-weight:700;">61 TAALS READY</span>
+      <span class="app-badge">MANJEERA ×2</span>
+    </div>
+  `;
+}
+
+function renderHarmonium(t) {
+  const sargam = ['Sa','Re','Ga','Ma','Pa','Dha','Ni'];
+  const active = Math.floor(t * 3) % 7;
+  return `
+    <div class="app-hdr"><span class="app-hdr-title">HARMONIUM & LEHRA</span><span class="app-badge">SARGAM</span></div>
+    <div class="app-card">
+      <div class="card-label">Play at Octave · Bellows Active</div>
+      <div class="keys">
+        ${sargam.map((s, i) => `<div class="key ${i===active || i===(active+4)%7 ? 'active':''}">${s}</div>`).join('')}
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="card-label">Swarmandal Cascade</div>
+      <div style="display:flex;gap:6px;align-items:flex-end;height:66px;">
+        ${Array.from({length:12}).map((_,i)=>{
+          const h = 24 + Math.abs(Math.sin(t*5 + i*0.6))*40;
+          return `<div style="flex:1;height:${h}px;border-radius:4px;background:linear-gradient(to top,#A8440A,#FFD166);"></div>`;
+        }).join('')}
+      </div>
+    </div>
+    <div class="app-card" style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:12px;color:#D8B8A4;font-weight:700;">ONLY NOTES IN RAGA</span>
+      <span class="app-badge">ON</span>
+    </div>
+  `;
+}
+
+function renderTuner(t) {
+  const deg = Math.sin(t * 2.5) * 14 * Math.exp(-((t % 3.5) * 0.6));
+  return `
+    <div class="app-hdr"><span class="app-hdr-title">PITCH TUNER & REC</span><span class="app-badge">● LIVE WAV</span></div>
+    <div class="app-card">
+      <div class="card-label">Real-Time Autocorrelation</div>
+      <div class="tuner-arc">
+        <div class="needle" style="transform:translateX(-50%) rotate(${deg.toFixed(1)}deg);"></div>
+      </div>
+      <div class="tuner-note">C# <span style="font-size:18px;color:#D8B8A4;">Sa</span></div>
+      <div style="text-align:center;font-size:12px;color:#5CE1A8;font-weight:700;">IN TUNE · ${deg.toFixed(1)}¢</div>
+    </div>
+    <div class="app-card">
+      <div class="card-label">Mic-Mixed Stereo Recording</div>
+      <div style="display:flex;gap:4px;align-items:center;height:46px;">
+        ${Array.from({length:22}).map((_,i)=>{
+          const h = 8 + Math.abs(Math.sin(t*7 + i*0.45))*36;
+          return `<div style="flex:1;height:${h}px;border-radius:3px;background:#F2A007;"></div>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+const scenes = [
+  { start: 2.2, end: 6.2, pill: 'DUAL TANPURA ENGINE', h: 'Pure Acoustic<br/><span class="gold">Jawari Drone</span>', s: '10 authentic models, per-string tuning, spacing & jawari buzz.', chips: ['10 Models','Natural JI','Zero Latency'], fn: renderTanpura },
+  { start: 6.2, end: 10.6, pill: 'RHYTHM & PERCUSSION', h: '61 Taals & Live<br/><span class="gold">Tabla Ring</span>', s: 'Dual Dagga/Dayan drumheads, manual bol pads & custom loops.', chips: ['Teentaal','61 Taals','Manjeera'], fn: renderTabla },
+  { start: 10.6, end: 14.4, pill: 'MELODY & CHORDS', h: 'Harmonium &<br/><span class="gold">Swarmandal</span>', s: 'Sargam keyboard locked to your raga with bellows pumping.', chips: ['112 Ragas','Swarmandal','MIDI Ready'], fn: renderHarmonium },
+  { start: 14.4, end: 17.5, pill: 'STUDIO TOOLS', h: 'Pitch Tuner &<br/><span class="gold">WAV Recorder</span>', s: 'Mix live microphone with accompaniment in 44.1 kHz stereo.', chips: ['Live Tuner','44.1 kHz WAV','Offline First'], fn: renderTuner },
+];
+
+window.setFrameTime = function(t) {
+  const intro = document.getElementById('introOverlay');
+  const outro = document.getElementById('outroOverlay');
+  const left = document.getElementById('leftCol');
+  const phone = document.getElementById('phoneWrap');
+  const orb1 = document.getElementById('orb1');
+  const orb2 = document.getElementById('orb2');
+
+  orb1.style.transform = `translate(${Math.sin(t*0.6)*35}px, ${Math.cos(t*0.5)*25}px)`;
+  orb2.style.transform = `translate(${Math.cos(t*0.5)*40}px, ${Math.sin(t*0.4)*30}px)`;
+
+  eqBars.forEach((b, i) => {
+    const h = 6 + Math.abs(Math.sin(t * 6.5 + i * 0.42)) * 28;
+    b.style.height = `${h.toFixed(1)}px`;
+  });
+
+  if (t < 2.2) {
+    intro.style.opacity = t > 1.7 ? (1 - (t - 1.7) / 0.5).toFixed(3) : '1';
+    const sc = 0.88 + 0.12 * easeOutCubic(t / 1.2);
+    intro.style.transform = `scale(${sc.toFixed(3)})`;
+    outro.style.opacity = '0';
+    return;
+  } else {
+    intro.style.opacity = '0';
+  }
+
+  if (t >= 17.5) {
+    const p = Math.min(1, (t - 17.5) / 0.55);
+    outro.style.opacity = p.toFixed(3);
+    outro.style.transform = `scale(${(0.94 + 0.06 * easeOutCubic(p)).toFixed(3)})`;
+    return;
+  } else {
+    outro.style.opacity = '0';
+  }
+
+  const sc = scenes.find(s => t >= s.start && t < s.end) || scenes[0];
+  const local = (t - sc.start) / 0.45;
+  const enter = easeOutCubic(local);
+
+  document.getElementById('pillText').textContent = sc.pill;
+  document.getElementById('headline').innerHTML = sc.h;
+  document.getElementById('subtext').textContent = sc.s;
+  document.getElementById('chips').innerHTML = sc.chips.map(c => `<div class="chip">${c}</div>`).join('');
+  document.getElementById('screen').innerHTML = sc.fn(t);
+
+  left.style.transform = `translateY(${((1 - enter) * 26).toFixed(1)}px)`;
+  left.style.opacity = Math.min(1, enter * 1.15).toFixed(3);
+
+  const floatY = Math.sin(t * 2.1) * 9;
+  const rotY = -12 + Math.sin(t * 0.9) * 4;
+  phone.style.transform = `translateY(calc(-50% + ${floatY.toFixed(1)}px)) perspective(1400px) rotateY(${rotY.toFixed(2)}deg) rotateX(3deg)`;
+};
+
+window.setFrameTime(0);
+</script>
+</body>
+</html>
