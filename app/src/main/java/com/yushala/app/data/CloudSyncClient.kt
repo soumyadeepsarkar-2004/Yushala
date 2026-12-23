@@ -35,7 +35,7 @@ data class CloudBackupSnapshot(
 class CloudSyncClient(
     @Volatile var baseUrl: String = "https://yushala-cloud-backend.onrender.com",
     @Volatile var supabaseUrl: String = "https://benamlnwgceimqtrioqx.supabase.co",
-    @Volatile var supabaseAnonKey: String = ""
+    @Volatile var supabaseAnonKey: String = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJlbmFtbG53Z2NlaW1xdHJpb3F4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwMjczMDQsImV4cCI6MjExMzYwMzMwNH0.jAwwkyymTH8YY-FfUmD3aJmd3WkO5wVe1bNSuaPV_Lg"
 ) {
     @Volatile
     var token: String? = null

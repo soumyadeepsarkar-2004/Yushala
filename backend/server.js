@@ -188,20 +188,55 @@ function signToken(email) {
   return `${payload}.${sig}`;
 }
 
-function verifyToken(authHeader) {
+async function verifyToken(authHeader) {
   if (!authHeader || !authHeader.startsWith("Bearer ")) return null;
   const token = authHeader.slice(7).trim();
   const parts = token.split(".");
-  if (parts.length !== 2) return null;
-  const [payload, sig] = parts;
-  const expected = crypto.createHmac("sha256", TOKEN_SECRET).update(payload).digest("base64url");
-  if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) return null;
-  try {
-    const parsed = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
-    return parsed.email && db.users[parsed.email] ? parsed.email : null;
-  } catch {
-    return null;
+  if (parts.length === 2) {
+    const [payload, sig] = parts;
+    const expected = crypto.createHmac("sha256", TOKEN_SECRET).update(payload).digest("base64url");
+    if (sig.length === expected.length && crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) {
+      try {
+        const parsed = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
+        if (parsed.email && db.users[parsed.email]) return parsed.email;
+      } catch {
+        // fall through
+      }
+    }
   }
+  // Fallback: verify Supabase Auth JWT (3-part token) against /auth/v1/user
+  if (parts.length === 3 && USE_SUPABASE) {
+    try {
+      const resp = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+        headers: {
+          apikey: SUPABASE_SERVICE_ROLE_KEY,
+          Authorization: `Bearer ${token}`
+        }
+      });
+      if (resp.ok) {
+        const user = await resp.json();
+        const email = String(user.email || "").trim().toLowerCase();
+        if (email) {
+          if (!db.users[email]) {
+            const displayName = user.user_metadata?.display_name || email.split("@")[0] || "Musician";
+            db.users[email] = { email, displayName, salt: "supabase-auth", hash: "external", createdAt: new Date().toISOString() };
+            saveDb(db);
+            await sbUpsert("yushala_users", {
+              email,
+              display_name: displayName,
+              password_salt: "supabase-auth",
+              password_hash: "external",
+              created_at: db.users[email].createdAt
+            }, "email").catch(() => {});
+          }
+          return email;
+        }
+      }
+    } catch {
+      return null;
+    }
+  }
+  return null;
 }
 
 function sendJson(res, status, obj) {
@@ -300,7 +335,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     // Authenticated routes
-    const userEmail = verifyToken(req.headers.authorization);
+    const userEmail = await verifyToken(req.headers.authorization);
     if (!userEmail) {
       return sendJson(res, 401, { error: "Authentication required. Sign in first." });
     }
