@@ -63,7 +63,6 @@ fun CloudTabScreen(state: YushalaUiState, vm: YushalaViewModel) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var displayName by remember { mutableStateOf("") }
-    var serverUrl by remember { mutableStateOf(state.cloudUrl) }
 
     Column(
         modifier = Modifier
@@ -72,68 +71,59 @@ fun CloudTabScreen(state: YushalaUiState, vm: YushalaViewModel) {
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Server Connection
+        // Clean Consumer Account Card (No manual server URL input)
         StudioCard(
-            title = "Yushala Cloud Backend",
-            subtitle = if (state.cloudEmail != null) "Signed in: ${state.cloudDisplayName} (${state.cloudEmail})" else "Not signed in"
-        ) {
-            OutlinedTextField(
-                value = serverUrl,
-                onValueChange = {
-                    serverUrl = it
-                    vm.setCloudUrl(it)
-                },
-                label = { Text("Backend Server URL") },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth()
-            )
-            Spacer(Modifier.height(8.dp))
-            Button(
-                onClick = { vm.checkCloudHealth() },
-                colors = ButtonDefaults.buttonColors(containerColor = SaffronGold, contentColor = Color(0xFF240905)),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("TEST CONNECTION", fontWeight = FontWeight.Bold)
+            title = "Yushala Cloud Account",
+            subtitle = if (state.cloudEmail != null) {
+                "Signed in as ${state.cloudDisplayName} (${state.cloudEmail})"
+            } else {
+                "Optional • Sign in for cloud backup & shared loops"
             }
-        }
-
-        // Auth Card
-        StudioCard(title = "Account (Login / Register)") {
-            OutlinedTextField(
-                value = displayName,
-                onValueChange = { displayName = it },
-                label = { Text("Display Name (for register)") },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth()
-            )
-            Spacer(Modifier.height(6.dp))
-            OutlinedTextField(
-                value = email,
-                onValueChange = { email = it },
-                label = { Text("Email") },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth()
-            )
-            Spacer(Modifier.height(6.dp))
-            OutlinedTextField(
-                value = password,
-                onValueChange = { password = it },
-                label = { Text("Password") },
-                visualTransformation = PasswordVisualTransformation(),
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth()
-            )
-            Spacer(Modifier.height(8.dp))
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(
-                    onClick = { vm.cloudLogin(email, password) },
-                    modifier = Modifier.weight(1f),
-                    colors = ButtonDefaults.buttonColors(containerColor = SaffronGold, contentColor = Color(0xFF240905))
-                ) { Text("LOGIN", fontWeight = FontWeight.Bold) }
-                OutlinedButton(
-                    onClick = { vm.cloudRegister(email, password, displayName.ifBlank { "Musician" }) },
-                    modifier = Modifier.weight(1f)
-                ) { Text("REGISTER", color = WarmAmber) }
+        ) {
+            if (state.cloudEmail == null) {
+                OutlinedTextField(
+                    value = displayName,
+                    onValueChange = { displayName = it },
+                    label = { Text("Display Name (for Sign Up)") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(Modifier.height(6.dp))
+                OutlinedTextField(
+                    value = email,
+                    onValueChange = { email = it },
+                    label = { Text("Email") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(Modifier.height(6.dp))
+                OutlinedTextField(
+                    value = password,
+                    onValueChange = { password = it },
+                    label = { Text("Password") },
+                    visualTransformation = PasswordVisualTransformation(),
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(Modifier.height(8.dp))
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(
+                        onClick = { vm.cloudLogin(email, password) },
+                        modifier = Modifier.weight(1f),
+                        colors = ButtonDefaults.buttonColors(containerColor = SaffronGold, contentColor = Color(0xFF240905))
+                    ) { Text("SIGN IN", fontWeight = FontWeight.Bold) }
+                    OutlinedButton(
+                        onClick = { vm.cloudRegister(email, password, displayName.ifBlank { "Musician" }) },
+                        modifier = Modifier.weight(1f)
+                    ) { Text("CREATE ACCOUNT", fontSize = 11.sp, color = WarmAmber) }
+                }
+            } else {
+                Text(
+                    text = "● Connected to Yushala Cloud",
+                    color = EmeraldOk,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
             }
         }
 
