@@ -11,3 +11,8 @@ Yushala bundles real, open-source acoustic recordings under permissive licenses:
   - Original recordings: [rtalwar26/midi-harmonium](https://github.com/rtalwar26/midi-harmonium) (ISC License)
   - SoundFont packaging: [ledlaux/harmonium-companion](https://github.com/ledlaux/harmonium-companion) (MIT License, Vadims Maksimovs / Bytes & Bellows)
   - Processing: Extracted 6 evenly spaced anchor notes (22.05 kHz 16-bit mono PCM WAV, 2.40 s each, DC-removed, peak-normalized to -1.4 dBFS) so pitch shifting across octaves stays within +/-2.5 semitones.
+
+- **Downloadable Pack: Swar Sangam Tanpura & Swarmandal (`tanpura-swarmandal-cc0-v1.zip`)**
+  - Source: [luckylittleraven on Freesound](https://freesound.org/people/luckylittleraven/) (IDs `416605`, `416598`, `416606`, `415464`, `415467`)
+  - License: Creative Commons 0 (CC0 1.0 Public Domain Dedication)
+  - Processing: Mono 44.1 kHz, DC high-pass, silence-trimmed, loudness-normalized (`loudnorm`), and compressed to Ogg Vorbis (`-q:a 5`, `5.57 MB` raw WAV -> `261 KB` `.zip`).

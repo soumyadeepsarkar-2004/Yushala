@@ -199,6 +199,20 @@ const DEFAULT_SAMPLE_PACKS = [
     creditUrl: "https://github.com/ledlaux/harmonium-companion",
     license: "ISC / MIT",
     notes: "Bundled inside the Android APK. 6 real anchor reeds spaced within +/-2.5 semitones."
+  },
+  {
+    id: "tanpura-swarmandal-cc0-v1",
+    name: "Swar Sangam Tanpura & Swarmandal (C#3 / G#2 / A#2)",
+    instrument: "tanpura, swarmandal",
+    bundled: false,
+    format: "ogg",
+    sizeBytes: 267391,
+    contributor: "luckylittleraven (Freesound)",
+    creditUrl: "https://freesound.org/people/luckylittleraven/",
+    license: "CC0-1.0",
+    notes: "On-demand Ogg Vorbis pack (5 samples: C#3, G#2, A#2 Tanpura plucks + 2 Swarmandal strums).",
+    downloadUrl: "https://github.com/soumyadeepsarkar-2004/Yushala/releases/download/pack-tanpura-swarmandal-cc0-v1/tanpura-swarmandal-cc0-v1.zip",
+    sha256: "35762f9698d4d90b348c95534d2ed79f8ba1fd73ecc144a550603e8a0040eeb0"
   }
 ];
 
