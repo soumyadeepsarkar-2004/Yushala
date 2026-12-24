@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Yushala — 138.59 Hz</title>
+<link rel="preconnect" href="https://api.fontshare.com" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://api.fontshare.com/v2/css?f[]=boska@400,500,700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet" />
+<script src="work/film_data.js"></script>
+<style>
+  :root {
+    --obs: #0C0807;
+    --obs-2: #17100D;
+    --cream: #F4ECE0;
+    --ink: #F5EEE3;
+    --ink-dark: #18100D;
+    --muted: #B6A391;
+    --ember: #F07A28;
+    --gold: #FFB94E;
+    --saffron: #FFCE73;
+    --maroon: #3E0B09;
+    --display: "Boska", "Iowan Old Style", Georgia, serif;
+    --sans: "Geist", system-ui, -apple-system, sans-serif;
+    --mono: "Geist Mono", ui-monospace, monospace;
+    --deva: "Noto Sans Devanagari", "Geist", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--obs); color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative;
+    width: 100vw; height: 100vh;
+    overflow: hidden;
+    background: var(--obs);
+    perspective: 1600px;
+  }
+  canvas#fx {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    z-index: 2;
+    pointer-events: none;
+  }
+  #vignette {
+    position: absolute; inset: 0; z-index: 30; pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 52%, rgba(8,4,3,0.68) 100%);
+  }
+  #grain {
+    position: absolute; inset: -10%; z-index: 31; pointer-events: none;
+    opacity: 0.055;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
+  }
+  #flash {
+    position: absolute; inset: 0; z-index: 40; pointer-events: none;
+    background: var(--cream); opacity: 0;
+  }
+  #safezone {
+    position: absolute; inset: 0; z-index: 99; pointer-events: none; display: none;
+  }
+  #safezone.on { display: block; }
+
+  .layer {
+    position: absolute; inset: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+    transform-style: preserve-3d;
+  }
+
+  /* TYPOGRAPHY */
+  .display { font-family: var(--display); font-weight: 500; letter-spacing: -0.028em; line-height: 0.94; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .deva { font-family: var(--deva); font-weight: 700; }
+
+  /* 3D ANDROID PHONE MOCKUP */
+  .phone-wrap {
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 45px 90px rgba(0,0,0,0.72));
+  }
+  .phone {
+    position: relative;
+    border-radius: 44px;
+    background: linear-gradient(155deg, #3a2b25 0%, #16100e 42%, #2a1d17 100%);
+    padding: 11px;
+    box-shadow: inset 0 0 0 1.5px rgba(255,210,140,0.22), 0 0 0 1px rgba(0,0,0,0.85);
+  }
+  .phone-screen {
+    position: relative; width: 100%; height: 100%;
+    border-radius: 34px; overflow: hidden;
+    background: radial-gradient(circle at 50% 0%, #44120E 0%, #1B0907 52%, #110807 100%);
+    display: flex; flex-direction: column;
+    color: var(--ink);
+    border: 1px solid rgba(255,200,120,0.12);
+  }
+  .phone-notch {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    width: 68px; height: 16px; border-radius: 10px; background: #090605; z-index: 5;
+  }
+  .app-topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 34px 18px 10px;
+    border-bottom: 1px solid rgba(255,210,140,0.12);
+    font-size: 11px; font-family: var(--mono); color: #E8C79B;
+  }
+  .app-brand {
+    display: flex; align-items: center; gap: 7px; font-family: var(--display);
+    font-size: 17px; color: #FFF3E0; letter-spacing: -0.01em;
+  }
+  .app-brand img { width: 18px; height: 18px; border-radius: 4px; }
+  .app-body {
+    flex: 1; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .app-card {
+    background: rgba(255,244,228,0.045);
+    border: 1px solid rgba(255,210,140,0.12);
+    border-radius: 16px;
+    padding: 12px 14px;
+  }
+  .app-label { font-family: var(--mono); font-size: 10px; color: #C7AD91; text-transform: uppercase; letter-spacing: 0.08em; }
+  .app-big { font-family: var(--display); font-size: 32px; color: #FFF5E6; line-height: 1.0; margin-top: 3px; }
+  .app-chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .app-chip {
+    font-family: var(--mono); font-size: 9px; padding: 4px 8px; border-radius: 99px;
+    border: 1px solid rgba(255,190,100,0.22); color: #F5DFC2;
+    background: rgba(240,122,40,0.08);
+  }
+  .app-chip.active {
+    background: #F07A28; color: #160A06; border-color: #F07A28; font-weight: 600;
+  }
+  .matra-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px;
+  }
+  .matra-cell {
+    height: 36px; border-radius: 10px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; font-family: var(--mono); font-size: 10px;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,210,140,0.1);
+    color: #C7AD91;
+  }
+  .matra-cell.sam { border-color: rgba(255,185,78,0.5); color: #FFCE73; }
+  .matra-cell.hit {
+    background: linear-gradient(135deg, #F07A28, #FFB94E);
+    color: #1A0904; font-weight: 700; border-color: #FFCE73;
+    box-shadow: 0 0 18px rgba(240,122,40,0.65);
+  }
+  .tuner-arc { width: 100%; height: 92px; margin-top: 6px; }
+  .harm-keys { display: flex; gap: 3px; height: 74px; margin-top: 8px; }
+  .harm-k {
+    flex: 1; border-radius: 5px 5px 8px 8px;
+    background: linear-gradient(180deg, #F7EFE3 0%, #D9CBB5 100%);
+    color: #2B1710; display: flex; align-items: flex-end; justify-content: center;
+    padding-bottom: 6px; font-family: var(--mono); font-size: 9px; font-weight: 600;
+  }
+  .harm-k.on {
+    background: linear-gradient(180deg, #FFB94E 0%, #F07A28 100%);
+    color: #1B0904; box-shadow: 0 0 16px rgba(240,122,40,0.6);
+  }
+  .app-dock {
+    padding: 10px 14px 16px; display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(255,210,140,0.12); background: rgba(12,6,5,0.85);
+    font-family: var(--mono); font-size: 10px; color: #C9B199;
+  }
+  .play-orb {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(135deg, #F07A28, #FFCE73);
+    display: flex; align-items: center; justify-content: center;
+    color: #1A0A04; font-weight: 700; font-size: 12px;
+  }
+
+  /* GLASS BROWSER WINDOW */
+  .browser-card {
+    border-radius: 20px; overflow: hidden;
+    background: #140E0C;
+    border: 1px solid rgba(255,210,140,0.22);
+    box-shadow: 0 50px 110px rgba(0,0,0,0.72), 0 0 0 1px rgba(255,180,90,0.06);
+  }
+  .browser-chrome {
+    height: 36px; background: #1D1411; border-bottom: 1px solid rgba(255,210,140,0.12);
+    display: flex; align-items: center; gap: 10px; padding: 0 14px;
+    font-family: var(--mono); font-size: 12px; color: #C9B199;
+  }
+  .browser-dots { display: flex; gap: 6px; }
+  .browser-dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,210,140,0.24); }
+  .browser-url {
+    flex: 1; text-align: center; background: rgba(0,0,0,0.35);
+    padding: 4px 12px; border-radius: 99px; font-size: 11px; color: #F5DFC2;
+    max-width: 320px; margin: 0 auto;
+  }
+  .browser-card img { width: 100%; display: block; }
+
+  /* RECEIPT STAMP */
+  .receipt {
+    background: #F4ECE0; color: #19100D;
+    border-radius: 6px; padding: 26px 42px;
+    font-family: var(--mono);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.65);
+    position: relative;
+  }
+  .receipt-strike {
+    position: absolute; left: -16px; right: -16px; top: 50%;
+    height: 7px; background: #D9381E; transform: rotate(-6deg);
+    box-shadow: 0 0 22px rgba(217,56,30,0.8);
+  }
+
+  /* PILL */
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    border-radius: 999px;
+    padding: 14px 34px;
+    font-family: var(--mono); font-weight: 500;
+    background: rgba(240,122,40,0.14);
+    border: 1.5px solid rgba(255,185,78,0.62);
+    color: #FFE4B5;
+    box-shadow: 0 0 40px rgba(240,122,40,0.24);
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="fx"></canvas>
+  <div id="dom-root" class="layer"></div>
+  <div id="vignette"></div>
+  <div id="grain"></div>
+  <div id="flash"></div>
+  <div id="safezone">
+    <!-- Drawn only when ?safezone=1 -->
+    <div style="position:absolute;top:0;left:0;right:0;height:250px;background:rgba(255,0,0,0.18);border-bottom:2px dashed rgba(255,80,80,0.8);"></div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:384px;background:rgba(255,0,0,0.18);border-top:2px dashed rgba(255,80,80,0.8);"></div>
+    <div style="position:absolute;top:960px;bottom:384px;right:0;width:140px;background:rgba(255,165,0,0.22);border-left:2px dashed orange;"></div>
+  </div>
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const MODE = params.get("mode") === "vertical" ? "vertical" : "landscape";
+const IS_V = MODE === "vertical";
+if (params.get("safezone") === "1") document.getElementById("safezone").classList.add("on");
+
+const W = IS_V ? 1080 : 1920;
+const H = IS_V ? 1920 : 1080;
+const canvas = document.getElementById("fx");
+canvas.width = W;
+canvas.height = H;
+const ctx = canvas.getContext("2d");
+const root = document.getElementById("dom-root");
+const flash = document.getElementById("flash");
+const grain = document.getElementById("grain");
+
+const ENV = window.AUDIO_ENV;
+const RAGAS = window.RAGAS_DATA;
+const BEAT_TIMES = ENV.beatTimes;
+const BOL_NAMES = ENV.bolNames;
+const KHALI_T = ENV.khaliTime;
+const SAM_T = ENV.samTime;
+const FPS = ENV.fps || 30;
+
+// Helpers
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeOut = (t) => 1 - Math.pow(1 - clamp(t), 3);
+const easeOutQuint = (t) => 1 - Math.pow(1 - clamp(t), 5);
+const easeInOut = (t) => t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2;
+const easeOutBack = (t) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(clamp(t)-1,3) + c1 * Math.pow(clamp(t)-1,2); };
+
+function envAt(t) {
+  const f = clamp(Math.round(t * FPS), 0, ENV.nFrames - 1);
+  return {
+    rms: ENV.rms[f] || 0,
+    bass: ENV.bass[f] || 0,
+    mid: ENV.mid[f] || 0,
+    high: ENV.high[f] || 0,
+    bars: ENV.bars[f] || new Array(24).fill(0),
+  };
+}
+
+function activeMatra(t) {
+  let idx = -1;
+  for (let i = 0; i < BEAT_TIMES.length; i++) {
+    if (t >= BEAT_TIMES[i]) idx = i;
+  }
+  const dt = idx >= 0 ? t - BEAT_TIMES[idx] : 99;
+  return { idx, dt, bol: idx >= 0 ? BOL_NAMES[idx] : "" };
+}
+
+// Deterministic pseudo-random dust motes & explosion particles
+function mulberry32(a) {
+  return function() {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+const rng = mulberry32(20261224);
+const DUST = Array.from({ length: 75 }, () => ({
+  x: rng(), y: rng(), r: 0.9 + rng() * 2.4, sp: 0.012 + rng() * 0.03, a: 0.14 + rng() * 0.42
+}));
+const SHARDS = Array.from({ length: 64 }, () => {
+  const ang = rng() * Math.PI * 2;
+  const spd = 220 + rng() * 880;
+  return {
+    vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+    sz: 3 + rng() * 9, rot: rng() * Math.PI, rv: (rng() - 0.5) * 9,
+    gold: rng() > 0.25
+  };
+});
+
+// Draw vibrating realistic standing-wave Tanpura string
+function drawString(y, amp, freqMult, t, color, width, glow) {
+  ctx.save();
+  ctx.beginPath();
+  const steps = 140;
+  for (let i = 0; i <= steps; i++) {
+    const u = i / steps;
+    const x = u * W;
+    // Standing wave envelope anchored smoothly at edges
+    const env = Math.sin(u * Math.PI);
+    const wave =
+      Math.sin(u * Math.PI * 2 * freqMult + t * 28.0) * 0.65 +
+      Math.sin(u * Math.PI * 4 * freqMult - t * 44.0) * 0.25 +
+      Math.sin(u * Math.PI * 7 * freqMult + t * 62.0) * 0.10;
+    const py = y + wave * amp * env;
+    if (i === 0) ctx.moveTo(x, py);
+    else ctx.lineTo(x, py);
+  }
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  if (glow > 0) {
+    ctx.shadowColor = "#F07A28";
+    ctx.shadowBlur = glow;
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
+// Render real live Android Yushala screen markup
+function phoneScreenHTML(screenIdx, beatIdx, t, e) {
+  const labels = ["TANPURA", "TEENTAAL", "PITCH TUNER", "WAV + MIDI", "CC0 PACKS"];
+  const title = labels[screenIdx % labels.length];
+  let body = "";
+
+  if (screenIdx === 0) {
+    // Live Tanpura screen
+    const strings = ["Pa", "Sa", "Sa", "Sạ"];
+    const activeStr = Math.floor(t * 2.2) % 4;
+    body = `
+      <div class="app-card">
+        <div class="app-label">Raga Yaman • Kalyan Thaat</div>
+        <div class="app-big">138.6 <span style="font-size:15px;color:#E8C79B;">Hz</span></div>
+        <div class="app-chip-row">
+          <span class="app-chip active">C#3 Kali 1</span>
+          <span class="app-chip">Just Intonation</span>
+        </div>
+      </div>
+      <div class="app-card" style="flex:1;margin:10px 0;display:flex;flex-direction:column;justify-content:space-between;">
+        <div class="app-label">Dual Tanpura • Jawari Shimmer</div>
+        <div style="display:flex;justify-content:space-around;align-items:center;flex:1;">
+          ${strings.map((s, i) => {
+            const on = i === activeStr;
+            return `<div style="display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:center;">
+              <div style="width:${on ? 3.5 : 1.8}px;height:110px;border-radius:4px;background:${on ? "linear-gradient(180deg,#FFCE73,#F07A28,#FFCE73)" : "rgba(255,215,150,0.28)"};box-shadow:${on ? "0 0 14px #F07A28" : "none"};"></div>
+              <span style="font-family:var(--mono);font-size:11px;color:${on ? "#FFCE73" : "#A98F77"};font-weight:${on?700:400};">${s}</span>
+            </div>`;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  } else if (screenIdx === 1) {
+    // Live Teentaal grid
+    const bols = ["DHA","DHIN","DHIN","DHA","DHA","DHIN","DHIN","DHA","DHA","TIN","TIN","TA","TA","DHIN","DHIN","DHA"];
+    const hit = beatIdx >= 0 ? beatIdx % 16 : Math.floor(t * 2.5) % 16;
+    body = `
+      <div class="app-card">
+        <div class="app-label">61 Taals • Classical</div>
+        <div class="app-big">Teentaal <span style="font-size:14px;color:#FFCE73;">16</span></div>
+      </div>
+      <div class="app-card" style="flex:1;margin:10px 0;">
+        <div class="app-label">Sam X • Taali 2 • Khali 0</div>
+        <div class="matra-grid">
+          ${bols.map((b, i) => {
+            const cls = i === hit ? "matra-cell hit" : (i === 0 ? "matra-cell sam" : "matra-cell");
+            return `<div class="${cls}"><div>${b}</div><div style="font-size:7px;opacity:0.65;">${i+1}</div></div>`;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  } else if (screenIdx === 2) {
+    // Live Pitch Tuner
+    const deg = Math.sin(t * 3.8) * (3.5 * Math.exp(-((t % 1.4) * 2.2)));
+    const ang = (deg - 90) * Math.PI / 180;
+    const nx = 110 + Math.cos(ang) * 62;
+    const ny = 82 + Math.sin(ang) * 62;
+    body = `
+      <div class="app-card" style="text-align:center;">
+        <div class="app-label">Real-Time Mic Autocorrelation</div>
+        <div class="app-big" style="font-size:46px;color:#FFCE73;">Sa</div>
+        <div style="font-family:var(--mono);font-size:12px;color:#7AE3A5;margin-top:4px;">138.6 Hz • +0.0 cents</div>
+        <svg class="tuner-arc" viewBox="0 0 220 96">
+          <path d="M 30 82 A 80 80 0 0 1 190 82" fill="none" stroke="rgba(255,210,140,0.22)" stroke-width="6" stroke-linecap="round"/>
+          <path d="M 88 6 A 80 80 0 0 1 132 6" fill="none" stroke="#7AE3A5" stroke-width="6" stroke-linecap="round"/>
+          <line x1="110" y1="82" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#FFCE73" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="110" cy="82" r="6" fill="#F07A28"/>
+        </svg>
+      </div>
+      <div class="app-card" style="margin-top:10px;">
+        <div class="app-label">Harmonium Reeds (ISC/MIT)</div>
+        <div class="harm-keys">
+          ${["S","R","G","M","P","D","N"].map((n, i) => `<div class="harm-k ${i === Math.floor(t*3)%7 ? "on":""}">${n}</div>`).join("")}
+        </div>
+      </div>
+    `;
+  } else if (screenIdx === 3) {
+    // WAV Recorder + MIDI + FX
+    const bars = e.bars.slice(0, 14);
+    body = `
+      <div class="app-card">
+        <div class="app-label">44.1 kHz Stereo • Local Only</div>
+        <div class="app-big" style="font-size:26px;">Mic-Mixed WAV</div>
+        <div style="display:flex;align-items:flex-end;gap:4px;height:68px;margin-top:12px;">
+          ${bars.map((v) => `<div style="flex:1;height:${Math.max(10, Math.round(v*64))}px;border-radius:3px;background:linear-gradient(180deg,#FFCE73,#F07A28);"></div>`).join("")}
+        </div>
+      </div>
+      <div class="app-card" style="margin-top:10px;">
+        <div class="app-label">USB / BT MIDI &amp; Per-Bus FX</div>
+        <div class="app-chip-row">
+          <span class="app-chip active">Stereo Reverb</span>
+          <span class="app-chip active">3-Band EQ</span>
+          <span class="app-chip">Compressor</span>
+          <span class="app-chip">ADSR</span>
+          <span class="app-chip active">MIDI Ready</span>
+        </div>
+      </div>
+    `;
+  } else {
+    // CC0 Pack + One-Tap Updates
+    body = `
+      <div class="app-card">
+        <div class="app-label">Acoustic Packs • Offline</div>
+        <div class="app-big" style="font-size:24px;">Real Samples</div>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;font-family:var(--mono);font-size:10px;">
+          <div style="padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,210,140,0.16);display:flex;justify-content:space-between;">
+            <span>Tabla &amp; Tanpura (MIT)</span><span style="color:#7AE3A5;">ON</span>
+          </div>
+          <div style="padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,210,140,0.16);display:flex;justify-content:space-between;">
+            <span>Harmonium Reeds (ISC)</span><span style="color:#7AE3A5;">ON</span>
+          </div>
+          <div style="padding:8px 10px;border-radius:10px;background:rgba(240,122,40,0.14);border:1px solid #F07A28;display:flex;justify-content:space-between;">
+            <span>Swar Sangam (CC0)</span><span style="color:#FFCE73;">261 KB</span>
+          </div>
+        </div>
+      </div>
+      <div class="app-card" style="margin-top:10px;">
+        <div class="app-label">Languages &amp; Updates</div>
+        <div class="app-chip-row">
+          <span class="app-chip active">English</span>
+          <span class="app-chip">हिन्दी</span>
+          <span class="app-chip">Français</span>
+          <span class="app-chip active">1-Tap Update</span>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="phone-screen">
+      <div class="phone-notch"></div>
+      <div class="app-topbar">
+        <div class="app-brand"><img src="file:///C:/projects/Yushala/docs/assets/yushala-logo.svg" /> Yushala</div>
+        <span>${title}</span>
+      </div>
+      <div class="app-body">${body}</div>
+      <div class="app-dock">
+        <span>${screenIdx === 1 ? "150 BPM" : "C#3 Sa"}</span>
+        <div class="play-orb">❚❚</div>
+        <span>FREE</span>
+      </div>
+    </div>
+  `;
+}
+
+// ===========================================================
+// MASTER PURE-FUNCTION FRAME RENDERER: window.setFrameTime(t)
+// ===========================================================
+window.setFrameTime = function(t) {
+  const e = envAt(t);
+  const m = activeMatra(t);
+  const shake = (t >= 5.20 && t < 8.40 && m.dt < 0.14) ? Math.exp(-m.dt * 24) * 8 * e.bass :
+                (t >= SAM_T && t < SAM_T + 0.38) ? Math.exp(-(t - SAM_T) * 14) * 16 :
+                (t >= 1.12 && t < 1.38) ? Math.exp(-(t - 1.12) * 18) * 12 : 0;
+  const sx = Math.sin(t * 97.1) * shake;
+  const sy = Math.cos(t * 131.7) * shake;
+
+  // Background color (Act III Khali beats 9-16 = warm parchment inversion!)
+  const isKhaliLight = t >= KHALI_T && t < 11.35;
+  const stageBg = isKhaliLight ? "#F4ECE0" : "#0C0807";
+  document.getElementById("stage").style.background = stageBg;
+  const vig = document.getElementById("vignette");
+  vig.style.background = isKhaliLight
+    ? "radial-gradient(ellipse at center, transparent 62%, rgba(145,115,82,0.20) 100%)"
+    : "radial-gradient(ellipse at center, transparent 52%, rgba(8,4,3,0.68) 100%)";
+  grain.style.transform = `translate(${((t * 47) % 100) - 50}px, ${((t * 63) % 100) - 50}px)`;
+  grain.style.opacity = isKhaliLight ? "0.032" : "0.06";
+
+  // Hard negative flashes on key impacts!
+  let fl = 0;
+  if (t >= 1.34 && t < 1.42) fl = (1 - (t - 1.34) / 0.08) * 0.90;
+  else if (t >= 2.42 && t < 2.48) fl = (1 - (t - 2.42) / 0.06) * 0.55;
+  else if (t >= SAM_T && t < SAM_T + 0.11) fl = (1 - (t - SAM_T) / 0.11) * 0.92;
+  else if (t >= KHALI_T && t < KHALI_T + 0.06) fl = 0.7;
+  flash.style.opacity = fl.toFixed(3);
+  flash.style.background = isKhaliLight ? "#18100D" : "#F4ECE0";
+
+  // Clear canvas
+  ctx.clearRect(0, 0, W, H);
+  ctx.save();
+  ctx.translate(sx, sy);
+
+  // Subtle volumetric amber stage light
+  if (!isKhaliLight) {
+    const gr = ctx.createRadialGradient(W * 0.5, H * (IS_V ? 0.46 : 0.5), 40, W * 0.5, H * 0.5, Math.max(W, H) * 0.62);
+    const glowA = 0.14 + e.rms * 0.18 + (t >= SAM_T && t < 16.4 ? 0.12 : 0);
+    gr.addColorStop(0, `rgba(195,78,24,${glowA.toFixed(3)})`);
+    gr.addColorStop(0.45, `rgba(82,20,10,${(glowA * 0.55).toFixed(3)})`);
+    gr.addColorStop(1, "rgba(12,8,7,0)");
+    ctx.fillStyle = gr;
+    ctx.fillRect(-40, -40, W + 80, H + 80);
+
+    // Floating warm golden dust motes
+    for (const d of DUST) {
+      const py = ((d.y - t * d.sp) % 1 + 1) % 1;
+      const px = d.x + Math.sin(t * 0.7 + d.y * 12) * 0.015;
+      ctx.fillStyle = `rgba(255,205,130,${(d.a * (0.6 + e.high * 0.9)).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(px * W, py * H, d.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  let html = "";
+
+  // =========================================================================
+  // ACT I: 0.00s - 2.20s — THE PATTERN INTERRUPT ("STOP PAYING FOR SA.")
+  // =========================================================================
+  if (t < 2.20) {
+    const midY = H * (IS_V ? 0.49 : 0.54);
+    if (t < 1.00) {
+      const amp = 4 + e.rms * 48 + Math.exp(-t * 2.2) * 34;
+      drawString(midY, amp, 2.5, t, "#FFCE73", 2.8, 22);
+      drawString(midY, amp * 0.4, 5.0, t + 0.1, "rgba(240,122,40,0.45)", 1.3, 12);
+
+      // Subtle frame-0 identity + snapping frequency readout (cleanly above string!)
+      const hz = (138.59 * easeOutQuint(clamp(t / 0.42))).toFixed(2);
+      html = `
+        <div style="text-align:center;transform:translateY(${IS_V ? -145 : -130}px);">
+          <div class="mono" style="font-size:${IS_V ? 22 : 20}px;letter-spacing:0.22em;color:#C8AB8C;opacity:${clamp(0.55 + t * 0.8)};">C#3 • JUST INTONATION • PA SA SA SA</div>
+          <div class="display" style="font-size:${IS_V ? 128 : 148}px;color:#FFF5E6;margin-top:16px;text-shadow:0 0 60px rgba(240,122,40,0.38);">${hz}<span style="font-size:${IS_V?48:52}px;color:#FFB94E;margin-left:10px;">Hz</span></div>
+        </div>
+        <div style="position:absolute;bottom:${IS_V ? 460 : 88}px;left:0;right:0;text-align:center;opacity:${clamp(0.32 + t * 0.5)};">
+          <span class="mono" style="font-size:${IS_V ? 19 : 16}px;letter-spacing:0.3em;color:#B99A7A;">YUSHALA</span>
+        </div>
+      `;
+    } else if (t < 1.34) {
+      // Staggered beat 1: Clean ₹499/mo receipt struck by red slash — ZERO overlap!
+      const rt = t - 1.00;
+      const slam = easeOutQuint(clamp(rt / 0.14));
+      const exitP = clamp((t - 1.24) / 0.10);
+      html = `
+        <div class="receipt" style="opacity:${1 - exitP};transform:scale(${lerp(1.25, 1.0, slam) + exitP * 0.25}) rotate(${lerp(-4, -2, slam)}deg);">
+          <div style="font-size:16px;opacity:0.65;letter-spacing:0.12em;">MONTHLY SUBSCRIPTION</div>
+          <div style="font-size:${IS_V?68:76}px;font-weight:700;margin-top:4px;">₹499 / mo</div>
+          <div class="receipt-strike" style="transform:scaleX(${easeOut(clamp((rt-0.06)/0.14))}) rotate(-6deg);"></div>
+        </div>
+      `;
+    } else {
+      // Staggered beat 2: Shard burst + 4 strings fracture + razor-clean "Stop paying for Sa."
+      const pt = t - 1.34;
+      const spread = easeOutQuint(clamp(pt / 0.45)) * (IS_V ? 280 : 210);
+      for (let s = 0; s < 4; s++) {
+        const yOff = (s - 1.5) * (spread * 0.68);
+        const amp = (8 + e.bass * 34) * (1 - pt * 0.35);
+        drawString(H * 0.5 + yOff, amp, 2 + s * 0.7, t + s * 0.3, s % 2 === 0 ? "rgba(255,206,115,0.68)" : "rgba(240,122,40,0.45)", 1.9, 14);
+      }
+      if (pt < 0.85) {
+        const burst = easeOut(pt / 0.85);
+        for (const sh of SHARDS) {
+          const px = W * 0.5 + sh.vx * burst * 0.85;
+          const py = H * 0.5 + sh.vy * burst * 0.85;
+          const a = (1 - burst) * 0.88;
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(sh.rot + sh.rv * pt);
+          ctx.fillStyle = sh.gold ? `rgba(255,185,78,${a})` : `rgba(244,236,224,${a})`;
+          ctx.fillRect(-sh.sz / 2, -sh.sz / 2, sh.sz, sh.sz * 0.55);
+          ctx.restore();
+        }
+      }
+      const textOp = easeOut(clamp(pt / 0.16));
+      const textScale = lerp(1.14, 1.0, easeOutQuint(clamp(pt / 0.38)));
+      html = `
+        <div style="text-align:center;opacity:${textOp};transform:scale(${textScale});padding:0 60px;">
+          <div class="display" style="font-size:${IS_V ? 124 : 168}px;color:#FFF5E6;letter-spacing:-0.032em;text-shadow:0 20px 80px rgba(0,0,0,0.9);">Stop paying<br/><span style="color:#FFB94E;">for Sa.</span></div>
+        </div>
+      `;
+    }
+  }
+
+  // =========================================================================
+  // VACUUM BREATH: 2.20s - 2.42s
+  // =========================================================================
+  else if (t < 2.42) {
+    const p = (t - 2.20) / 0.22;
+    const len = lerp(W * 0.9, W * 0.14, easeInOut(p));
+    ctx.strokeStyle = "#FFCE73";
+    ctx.lineWidth = 2.2;
+    ctx.shadowColor = "#F07A28";
+    ctx.shadowBlur = 18;
+    ctx.beginPath();
+    ctx.moveTo(W * 0.5 - len / 2, H * 0.5);
+    ctx.lineTo(W * 0.5 + len / 2, H * 0.5);
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
+
+  // =========================================================================
+  // ACT II: 2.42s - 5.20s — REAL WOOD. REAL SKIN. ZERO PAYWALL. (3D PHONE)
+  // =========================================================================
+  else if (t < 5.20) {
+    const pt = t - 2.42;
+    const inP = easeOutQuint(clamp(pt / 0.72));
+    // Curving Tanpura strings flowing behind the 3D phone!
+    const spread = lerp(18, IS_V ? 360 : 280, inP);
+    for (let s = 0; s < 4; s++) {
+      const y = H * (IS_V ? 0.52 : 0.50) + (s - 1.5) * (spread * 0.42);
+      drawString(y, 10 + e.rms * 42 + (s === 0 ? 8 : 0), 1.8 + s * 0.5, t + s * 0.4, s === 0 ? "rgba(255,206,115,0.52)" : "rgba(240,122,40,0.32)", 1.7, 14);
+    }
+
+    const screenIdx = pt < 1.38 ? 0 : 1;
+    const rotY = IS_V ? lerp(-24, 3, inP) + Math.sin(pt * 1.4) * 3 : lerp(-34, -10, inP) + Math.sin(pt * 1.5) * 4;
+    const rotX = lerp(14, 2, inP);
+    const phoneW = IS_V ? 420 : 352;
+    const phoneH = IS_V ? 850 : 720;
+
+    if (IS_V) {
+      html = `
+        <div style="display:flex;flex-direction:column;align-items:center;gap:30px;transform:translateY(-90px);">
+          <div style="text-align:center;opacity:${easeOut(clamp((pt-0.12)/0.45))};transform:translateY(${lerp(24,0,inP)}px);">
+            <div class="display" style="font-size:78px;color:#FFF5E6;">Real wood.<br/>Real skin.</div>
+            <div class="mono" style="font-size:19px;color:#FFB94E;margin-top:14px;letter-spacing:0.14em;">ZERO PAYWALL • OFFLINE FIRST</div>
+          </div>
+          <div class="phone-wrap" style="transform:scale(${lerp(0.66, 0.90, inP)}) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg);">
+            <div class="phone" style="width:${phoneW}px;height:${phoneH}px;">
+              ${phoneScreenHTML(screenIdx, -1, t, e)}
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      html = `
+        <div style="display:flex;align-items:center;justify-content:center;gap:120px;width:100%;max-width:1540px;padding:0 60px;">
+          <div class="phone-wrap" style="transform:scale(${lerp(0.65, 1.0, inP)}) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg);">
+            <div class="phone" style="width:${phoneW}px;height:${phoneH}px;">
+              ${phoneScreenHTML(screenIdx, -1, t, e)}
+            </div>
+          </div>
+          <div style="max-width:680px;opacity:${easeOut(clamp((pt-0.10)/0.45))};transform:translateX(${lerp(56,0,inP)}px);">
+            <div class="mono" style="font-size:18px;letter-spacing:0.22em;color:#FFB94E;margin-bottom:20px;">HINDUSTANI RIYAZ STUDIO</div>
+            <div class="display" style="font-size:112px;color:#FFF5E6;">Real wood.<br/>Real skin.<br/><span style="color:#F07A28;">Zero paywall.</span></div>
+            <div style="font-size:24px;color:#CBB59F;margin-top:28px;line-height:1.45;max-width:560px;">
+              MIT &amp; CC0 acoustic recordings blended with pure Just Intonation DSP and stereo concert-room reverb.
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  // =========================================================================
+  // ACT III-A: 5.20s - 6.80s — TEENTAAL BEATS 1-4 (CHAKRA MANDALA + SPECTRUM)
+  // =========================================================================
+  else if (t < 6.80) {
+    const cx = W * 0.5, cy = H * (IS_V ? 0.45 : 0.50);
+    const baseR = IS_V ? 245 : 285;
+    const hitIdx = clamp(m.idx, 0, 3);
+    const pulse = Math.exp(-m.dt * 12);
+
+    // Expanding syahi shockwave ripples from every beat!
+    for (let i = 0; i <= hitIdx; i++) {
+      const age = t - BEAT_TIMES[i];
+      if (age >= 0 && age < 0.72) {
+        const rr = baseR * 0.4 + age * (IS_V ? 720 : 880);
+        const alpha = (1 - age / 0.72) * 0.55;
+        ctx.strokeStyle = i === 0 ? `rgba(255,206,115,${alpha})` : `rgba(240,122,40,${alpha * 0.75})`;
+        ctx.lineWidth = i === 0 ? 4 : 2.2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rr, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+
+    // 24-bin TRUE FFT circular acoustic spectrum ring!
+    for (let k = 0; k < 24; k++) {
+      const ang = (k / 24) * Math.PI * 2 - Math.PI / 2;
+      const val = e.bars[k];
+      const len = 24 + val * 140;
+      const x1 = cx + Math.cos(ang) * (baseR - 4);
+      const y1 = cy + Math.sin(ang) * (baseR - 4);
+      const x2 = cx + Math.cos(ang) * (baseR + len);
+      const y2 = cy + Math.sin(ang) * (baseR + len);
+      ctx.strokeStyle = k % 2 === 0 ? "rgba(255,190,90,0.85)" : "rgba(240,122,40,0.68)";
+      ctx.lineWidth = IS_V ? 6 : 7;
+      ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    }
+
+    // 16-Matra radial dots
+    for (let i = 0; i < 16; i++) {
+      const ang = (i / 16) * Math.PI * 2 - Math.PI / 2;
+      const mx = cx + Math.cos(ang) * (baseR - 48);
+      const my = cy + Math.sin(ang) * (baseR - 48);
+      const active = i <= hitIdx;
+      const cur = i === hitIdx;
+      ctx.fillStyle = cur ? "#FFF4E0" : (active ? "#F07A28" : "rgba(255,210,140,0.22)");
+      ctx.beginPath();
+      ctx.arc(mx, my, cur ? 14 + pulse * 6 : (i % 4 === 0 ? 10 : 7), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    html = `
+      <div style="text-align:center;transform:translateY(${IS_V ? -72 : 0}px) scale(${1 + pulse * 0.14});">
+        <div class="mono" style="font-size:${IS_V?20:19}px;letter-spacing:0.25em;color:#FFB94E;">TEENTAAL • ${hitIdx + 1} / 16</div>
+        <div class="display" style="font-size:${IS_V ? 168 : 196}px;color:#FFF5E6;margin-top:8px;text-shadow:0 0 60px rgba(240,122,40,0.5);">${m.bol || "DHA"}</div>
+      </div>
+    `;
+  }
+
+  // =========================================================================
+  // ACT III-B: 6.80s - 8.40s — 112 REAL RAGAS & 61 TAALS / JUST INTONATION
+  // =========================================================================
+  else if (t < 8.40) {
+    if (t < 7.60) {
+      // 112 RAGAS — draw ALL 6 real arohaSemitones pitch curves live!
+      const p = clamp((t - 6.80) / 0.62);
+      const padX = IS_V ? 90 : 180;
+      const topY = IS_V ? 660 : 420;
+      const hSpan = IS_V ? 520 : 460;
+      const wSpan = W - padX * 2;
+      const colors = ["#FFCE73", "#F07A28", "#FFB94E", "#E05A2B", "#FFE4B5", "#C96A29"];
+
+      RAGAS.forEach((rg, ri) => {
+        // Normalize mandra Ni (11) at index 0 to -1 so ALL 6 real raga curves climb upward left-to-right!
+        const pts = rg.semitones.map((val, idx) => {
+          if (idx === 0 && val >= 9) return val - 12;
+          if (idx === rg.semitones.length - 1 && val === 0) return 12;
+          return val;
+        });
+        const padTop = IS_V ? 740 : 450;
+        const hBox = IS_V ? 520 : 430;
+        const drawPts = Math.max(2, Math.ceil(pts.length * easeOut(clamp((p - ri * 0.05) / 0.68))));
+        ctx.save();
+        ctx.beginPath();
+        for (let i = 0; i < drawPts; i++) {
+          const x = padX + (i / (pts.length - 1)) * wSpan;
+          const sem = pts[i];
+          const y = padTop + hBox - ((sem + 1) / 13) * hBox + (ri - 2.5) * 9;
+          if (i === 0) ctx.moveTo(x, y);
+          else {
+            const px = padX + ((i - 1) / (pts.length - 1)) * wSpan;
+            const py = padTop + hBox - ((pts[i - 1] + 1) / 13) * hBox + (ri - 2.5) * 9;
+            ctx.bezierCurveTo((px + x) / 2, py, (px + x) / 2, y, x, y);
+          }
+        }
+        ctx.strokeStyle = colors[ri % colors.length];
+        ctx.lineWidth = ri === 0 ? 5.2 : 3.0;
+        ctx.globalAlpha = ri === 0 ? 1.0 : 0.62;
+        ctx.shadowColor = "#F07A28";
+        ctx.shadowBlur = ri === 0 ? 20 : 8;
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      html = `
+        <div style="text-align:center;transform:translateY(${IS_V ? -380 : -280}px);">
+          <div class="display" style="font-size:${IS_V ? 172 : 210}px;color:#FFF5E6;line-height:0.9;">112 <span style="color:#FFB94E;">ragas.</span></div>
+          <div class="mono" style="font-size:${IS_V ? 18 : 20}px;color:#CBB59F;margin-top:16px;letter-spacing:0.12em;">YAMAN • BHAIRAV • MALKAUNS • DARBARI • TODI • AHIR BHAIRAV</div>
+        </div>
+      `;
+    } else {
+      // 61 TAALS + JUST INTONATION Lissajous harmonic rosette!
+      const p = clamp((t - 7.60) / 0.78);
+      const cx = W * 0.5, cy = H * (IS_V ? 0.54 : 0.58);
+      const rx = IS_V ? 290 : 340, ry = IS_V ? 190 : 185;
+      ctx.save();
+      ctx.beginPath();
+      const maxSteps = Math.floor(380 * easeOut(clamp(p / 0.7)));
+      for (let i = 0; i <= maxSteps; i++) {
+        const a = (i / 380) * Math.PI * 2;
+        // True 3:2 (Pa) x 5:4 (Ga) harmonic Lissajous figure!
+        const x = cx + Math.sin(3 * a + t * 1.4) * rx;
+        const y = cy + Math.sin(2 * a) * ry;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "#FFCE73";
+      ctx.lineWidth = 4;
+      ctx.shadowColor = "#F07A28";
+      ctx.shadowBlur = 24;
+      ctx.stroke();
+      ctx.restore();
+
+      html = `
+        <div style="text-align:center;transform:translateY(${IS_V ? -310 : -220}px);">
+          <div class="display" style="font-size:${IS_V ? 176 : 206}px;color:#FFF5E6;line-height:0.9;">61 <span style="color:#F07A28;">taals.</span></div>
+          <div class="mono" style="font-size:${IS_V ? 21 : 22}px;color:#FFCE73;margin-top:16px;letter-spacing:0.12em;">JUST INTONATION • 1/1 · 9/8 · 5/4 · 4/3 · 3/2 · 5/3 · 15/8</div>
+        </div>
+      `;
+    }
+  }
+
+  // =========================================================================
+  // ACT III-C: 8.40s - 11.35s — KHALI "0" PARCHMENT LIGHT INVERSION!
+  // =========================================================================
+  else if (t < 11.35) {
+    const pt = t - KHALI_T;
+    const cx = W * 0.5, cy = H * (IS_V ? 0.48 : 0.50);
+
+    // Subtle crisp dark ink harmonic bars cleanly BELOW text (no overlap!)
+    const barCount = 24;
+    const totalW = IS_V ? 720 : 1080;
+    const bw = totalW / barCount;
+    for (let i = 0; i < barCount; i++) {
+      const h = 14 + e.bars[i] * (IS_V ? 175 : 165);
+      const bx = cx - totalW / 2 + i * bw + 4;
+      ctx.fillStyle = i % 3 === 0 ? "#D95F18" : "rgba(24,16,13,0.84)";
+      ctx.fillRect(bx, cy + (IS_V ? 275 : 275) - h, bw - 8, h);
+    }
+
+    if (t < 9.92) {
+      // KHALI 0 + Real Harmonium Yaman Chord!
+      html = `
+        <div style="position:relative;text-align:center;transform:translateY(${IS_V ? -175 : -130}px);">
+          <div class="display" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);font-size:${IS_V?420:460}px;color:rgba(217,95,24,0.12);line-height:1;">0</div>
+          <div style="position:relative;">
+            <div class="mono" style="font-size:${IS_V?20:20}px;letter-spacing:0.24em;color:#A8430D;font-weight:600;">KHALI • REAL HARMONIUM REEDS</div>
+            <div class="display" style="font-size:${IS_V ? 104 : 148}px;color:#18100D;margin-top:12px;">Sa — Ga — Pa — Ni</div>
+            <div style="font-size:${IS_V?22:22}px;color:#574035;margin-top:14px;font-weight:500;">Pure acoustic warmth. Recorded, not faked.</div>
+          </div>
+        </div>
+      `;
+    } else {
+      // 9.92s - 11.35s: Accelerating DRUT fill — EN / HI / FR flash!
+      const step = Math.floor((t - 9.92) / 0.35);
+      const words = [
+        { txt: "रियाज़", sub: "हिन्दी • INDIAN SARGAM", cls: "deva" },
+        { txt: "Riyaz", sub: "ENGLISH • WESTERN NOTES", cls: "display" },
+        { txt: "Répétition", sub: "FRANÇAIS • OFFLINE STUDIO", cls: "display" },
+        { txt: "MIT • ISC • CC0", sub: "TABLA · TANPURA · HARMONIUM · SWARMANDAL", cls: "display" },
+      ];
+      const w = words[clamp(step, 0, words.length - 1)];
+      html = `
+        <div style="text-align:center;transform:translateY(${IS_V ? -110 : -85}px) scale(${1 + Math.exp(-((t-9.92)%0.35)*16)*0.12});">
+          <div class="${w.cls}" style="font-size:${step === 3 ? (IS_V?96:132) : (IS_V?128:168)}px;color:#18100D;line-height:1.0;">${w.txt}</div>
+          <div class="mono" style="font-size:${IS_V?21:20}px;letter-spacing:0.20em;color:#A8430D;font-weight:600;margin-top:18px;">${w.sub}</div>
+        </div>
+      `;
+    }
+  }
+
+  // =========================================================================
+  // PRE-SAM SILENCE IRIS: 11.35s - 11.60s
+  // =========================================================================
+  else if (t < SAM_T) {
+    const p = (t - 11.35) / 0.25;
+    const r = lerp(280, 12, easeInOut(p));
+    ctx.fillStyle = "#FFCE73";
+    ctx.shadowColor = "#F07A28";
+    ctx.shadowBlur = 50;
+    ctx.beginPath(); ctx.arc(W * 0.5, H * 0.5, r, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+
+  // =========================================================================
+  // ACT IV: 11.60s - 16.40s — MASSIVE SAM (X) DROP + TWO-DEVICE FLAGSHIP!
+  // =========================================================================
+  else if (t < 16.40) {
+    const pt = t - SAM_T;
+    const inP = easeOutQuint(clamp(pt / 0.65));
+
+    // Golden Chladni explosion on exact SAM impact!
+    if (pt < 1.45) {
+      const bp = easeOut(pt / 1.45);
+      for (const sh of SHARDS) {
+        const px = W * 0.5 + sh.vx * bp * (IS_V ? 0.95 : 1.35);
+        const py = H * 0.5 + sh.vy * bp * (IS_V ? 1.25 : 0.95);
+        const a = (1 - bp) * 0.92;
+        ctx.fillStyle = sh.gold ? `rgba(255,205,120,${a})` : `rgba(240,122,40,${a})`;
+        ctx.beginPath(); ctx.arc(px, py, sh.sz * 0.72, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.strokeStyle = `rgba(255,206,115,${(1 - bp) * 0.72})`;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(W * 0.5, H * 0.5, 90 + bp * (IS_V ? 740 : 960), 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Gentle acoustic strings behind the two devices
+    for (let s = 0; s < 4; s++) {
+      drawString(H * 0.5 + (s - 1.5) * 180, 4 + e.rms * 16, 1.5 + s * 0.4, t, "rgba(255,190,90,0.16)", 1.3, 6);
+    }
+
+    // Feature ticker (each readable line held cleanly ~1.15s!)
+    const tickerIdx = pt < 1.20 ? 0 : pt < 2.40 ? 1 : pt < 3.60 ? 2 : 3;
+    const tickers = [
+      "Real acoustic recordings. Stereo room reverb.",
+      "Pitch tuner  •  Mic-mixed WAV  •  USB & BT MIDI",
+      "Downloadable CC0 packs  •  EN  •  हिन्दी  •  Français",
+      "Offline-first. Zero ads. One-tap updates."
+    ];
+    const phoneScreen = tickerIdx === 0 ? 1 : tickerIdx === 1 ? 2 : tickerIdx === 2 ? 4 : 3;
+
+    if (IS_V) {
+      // Non-overlapping clean vertical flagship stack strictly inside y:260..1500!
+      html = `
+        <div style="display:flex;flex-direction:column;align-items:center;gap:26px;transform:translateY(-82px);width:860px;">
+          <div style="text-align:center;">
+            <div class="mono" style="font-size:18px;letter-spacing:0.24em;color:#FFB94E;">SAM • X • ANDROID + WEB</div>
+            <div class="display" style="font-size:62px;color:#FFF5E6;margin-top:4px;">Every tool for riyaz.</div>
+          </div>
+          <div class="browser-card" style="width:740px;transform:scale(${lerp(0.88, 1.0, inP)}) rotateX(4deg);">
+            <div class="browser-chrome" style="height:28px;font-size:10px;">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="browser-url" style="font-size:10px;padding:2px 10px;">yushala.vercel.app</div>
+            </div>
+            <img src="work/web_hero.png" />
+          </div>
+          <div style="display:flex;align-items:center;gap:28px;">
+            <div class="phone-wrap" style="transform:scale(${lerp(0.76, 1.0, inP)}) rotateY(6deg);">
+              <div class="phone" style="width:268px;height:520px;padding:8px;border-radius:36px;">
+                ${phoneScreenHTML(phoneScreen, m.idx, t, e)}
+              </div>
+            </div>
+            <div style="max-width:410px;text-align:left;">
+              <div class="pill" style="font-size:20px;padding:14px 24px;border-radius:20px;line-height:1.35;">
+                ${tickers[tickerIdx]}
+              </div>
+              <div class="mono" style="margin-top:16px;font-size:15px;color:#CBB59F;line-height:1.6;">
+                FREE • OPEN SOURCE<br/>
+                ANDROID APK + LIVE WEB<br/>
+                NO ADS • NO SUBSCRIPTIONS
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      html = `
+        <div style="display:flex;flex-direction:column;align-items:center;gap:38px;width:100%;max-width:1700px;padding:0 50px;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:64px;width:100%;">
+            <div class="phone-wrap" style="transform:scale(${lerp(0.72, 1.0, inP)}) rotateY(10deg) rotateX(2deg);">
+              <div class="phone" style="width:326px;height:664px;">
+                ${phoneScreenHTML(phoneScreen, m.idx, t, e)}
+              </div>
+            </div>
+            <div class="browser-card" style="width:940px;transform:scale(${lerp(0.82, 1.0, inP)}) rotateY(-7deg) rotateX(2deg);">
+              <div class="browser-chrome">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div class="browser-url">yushala.vercel.app</div>
+              </div>
+              <img src="work/web_hero.png" />
+            </div>
+          </div>
+          <div class="pill" style="font-size:22px;letter-spacing:0.01em;">
+            ${tickers[tickerIdx]}
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  // =========================================================================
+  // ACT V: 16.40s - 21.00s — CHORDAL BREATH & INFINITE LOOP BACK TO FRAME 0
+  // =========================================================================
+  else {
+    const pt = t - 16.40;
+    const inP = easeOutQuint(clamp(pt / 0.85));
+    const loopOut = clamp((t - 20.15) / 0.85);
+    const uiOp = inP * (1 - easeInOut(loopOut));
+
+    // Four converging golden strings collapsing into the single Frame-0 string!
+    const spread = lerp(IS_V ? 260 : 190, 0, easeInOut(clamp((t - 18.8) / 2.1)));
+    for (let s = 0; s < 4; s++) {
+      const y = H * (IS_V ? 0.47 : 0.50) + (s - 1.5) * spread;
+      const col = s === 0 || loopOut > 0.3 ? "#FFCE73" : "rgba(240,122,40,0.45)";
+      const amp = (3 + e.rms * 24) * (1 - 0.5 * loopOut);
+      drawString(y, amp, 2.2 + s * 0.4, t + s * 0.25, col, s === 0 ? 2.6 : 1.5, 16);
+    }
+
+    html = `
+      <div style="text-align:center;opacity:${uiOp};transform:translateY(${IS_V ? -40 : 0}px) scale(${lerp(0.92, 1.0, inP)});">
+        <img src="file:///C:/projects/Yushala/docs/assets/yushala-logo.svg" style="width:${IS_V?148:134}px;height:${IS_V?148:134}px;border-radius:30px;box-shadow:0 24px 70px rgba(240,122,40,0.38);" />
+        <div class="display" style="font-size:${IS_V ? 148 : 168}px;color:#FFF5E6;margin-top:20px;line-height:0.95;">Yushala</div>
+        <div style="font-size:${IS_V ? 30 : 30}px;color:#DFCAB4;margin-top:14px;">Free. Open-source. Built for daily riyaz.</div>
+        <div class="pill" style="margin-top:34px;font-size:${IS_V ? 28 : 26}px;padding:16px 42px;">
+          yushala.vercel.app
+        </div>
+        <div class="mono" style="margin-top:20px;font-size:${IS_V ? 18 : 17}px;letter-spacing:0.22em;color:#A8917A;">
+          ANDROID  •  WEB STUDIO  •  GITHUB
+        </div>
+      </div>
+    `;
+  }
+
+  ctx.restore();
+  root.innerHTML = html;
+};
+
+// Initialize at t=0
+window.setFrameTime(0);
+</script>
+</body>
+</html>

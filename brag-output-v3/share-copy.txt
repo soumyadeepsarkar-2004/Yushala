@@ -1,0 +1,8 @@
+Stop paying ₹499/month for a Tanpura and Tabla.
+
+Yushala is a free, open-source Hindustani classical riyaz studio for Android and the web — 112 ragas with Just Intonation, 61 taals, real MIT/ISC/CC0 acoustic recordings (Tanpura, Tabla, Harmonium reeds, Swarmandal, Manjeera), stereo room reverb, live pitch tuner, mic-mixed WAV recorder, and MIDI. Offline-first, zero ads, zero paywall.
+
+Try it or download the Android APK: https://yushala.vercel.app
+Source: https://github.com/soumyadeepsarkar-2004/Yushala
+
+#hindustaniclassical #indianclassicalmusic #riyaz #tanpura #tabla #harmonium #opensource
