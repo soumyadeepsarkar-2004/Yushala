@@ -3,6 +3,7 @@ package com.yushala.app.ui
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.yushala.app.audio.AcousticSampleBank
 import com.yushala.app.audio.MidiInputManager
 import com.yushala.app.audio.PitchDetector
 import com.yushala.app.audio.RecordingItem
@@ -42,6 +43,7 @@ class YushalaViewModel(application: Application) : AndroidViewModel(application)
     private val store = SessionStore(application.applicationContext)
     private val wavRecorder = SessionWavRecorder(application.applicationContext)
     private val cloudClient = CloudSyncClient()
+    private val sampleBank = AcousticSampleBank()
 
     private val _uiState = MutableStateFlow(loadInitialState())
     val uiState: StateFlow<YushalaUiState> = _uiState.asStateFlow()
@@ -77,7 +79,8 @@ class YushalaViewModel(application: Application) : AndroidViewModel(application)
             viewModelScope.launch {
                 setBpm(newBpm)
             }
-        }
+        },
+        sampleBank = sampleBank
     )
 
     private val pitchDetector = PitchDetector { reading ->
@@ -100,6 +103,9 @@ class YushalaViewModel(application: Application) : AndroidViewModel(application)
         pitchDetector.setRootHz(_uiState.value.rootFreqHz)
         audioEngine.updateState(_uiState.value)
         _uiState.update { it.copy(recordings = wavRecorder.listRecordings()) }
+        viewModelScope.launch(Dispatchers.IO) {
+            sampleBank.loadFromAssets(getApplication<Application>().assets)
+        }
     }
 
     private fun loadInitialState(): YushalaUiState {

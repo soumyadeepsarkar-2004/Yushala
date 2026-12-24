@@ -16,11 +16,11 @@
 
 ## Overview
 
-Yushala is an offline-first, zero-paywall Indian classical (*Hindustani riyaz*) accompaniment studio built from scratch with real-time stereo DSP synthesis — no proprietary sample packs, no ads, and no forced login.
+Yushala is an offline-first, zero-paywall Indian classical (*Hindustani riyaz*) accompaniment studio pairing bundled MIT-licensed acoustic recordings (`oormicreations/naad`) with real-time physical-modeling stereo DSP and room reverb — no proprietary sample packs, no ads, and no forced login.
 
 | Surface | Technology | Location | Live Link |
 | --- | --- | --- | --- |
-| **Android App** | Kotlin, Jetpack Compose, 44.1 kHz `AudioTrack` DSP | [`app/`](app/) | [GitHub Releases](https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest) |
+| **Android App** | Kotlin, Jetpack Compose, Hybrid `AudioTrack` Sampler + DSP | [`app/`](app/) | [GitHub Releases](https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest) |
 | **Web Studio** | Next.js 15, Tailwind CSS, Web Audio API | [`web/`](web/) | [yushala.vercel.app](https://yushala.vercel.app) |
 | **Cloud Backend** | Zero-dependency Node.js `http`, Supabase Postgres | [`backend/`](backend/) | [API Health](https://yushala-cloud-backend.onrender.com/api/health) |
 | **Docs Portal** | Technical documentation (GitHub Pages) | [`docs/`](docs/) | [Documentation Hub](https://soumyadeepsarkar-2004.github.io/Yushala/) |

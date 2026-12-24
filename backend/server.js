@@ -60,6 +60,29 @@ async function sbDelete(table, filterQuery) {
   });
 }
 
+let lastSupabasePingAt = null;
+let lastSupabasePingStatus = USE_SUPABASE ? "pending" : "disabled";
+const SUPABASE_PING_INTERVAL_MS = 5 * 60 * 1000;
+
+async function pingSupabase(force = false) {
+  if (!USE_SUPABASE) return "disabled";
+  const now = Date.now();
+  if (!force && lastSupabasePingAt && now - Date.parse(lastSupabasePingAt) < SUPABASE_PING_INTERVAL_MS) {
+    return lastSupabasePingStatus;
+  }
+  try {
+    await sbFetch("yushala_community_items?select=id&limit=1", { method: "GET" });
+    lastSupabasePingAt = new Date(now).toISOString();
+    lastSupabasePingStatus = "ok";
+    return "ok";
+  } catch (err) {
+    lastSupabasePingAt = new Date(now).toISOString();
+    lastSupabasePingStatus = "error";
+    console.error("Supabase keep-alive ping failed:", err.message);
+    return "error";
+  }
+}
+
 async function hydrateFromSupabase() {
   if (!USE_SUPABASE) return;
   try {
@@ -281,10 +304,15 @@ const server = http.createServer(async (req, res) => {
 
   try {
     if (req.method === "GET" && pathname === "/api/health") {
+      const forceDbPing = url.searchParams.get("db") === "1";
+      const supabasePing = await pingSupabase(forceDbPing);
       return sendJson(res, 200, {
         status: "ok",
         service: "yushala-cloud-backend",
         storage: USE_SUPABASE ? "supabase" : "json",
+        supabasePing,
+        lastSupabasePingAt,
+        uptimeSec: Math.round(process.uptime()),
         users: Object.keys(db.users).length,
         communityItems: db.community.length
       });

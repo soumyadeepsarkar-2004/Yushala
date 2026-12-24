@@ -71,7 +71,7 @@
       <div class="crumb"><a class="inline" href="index.html">Docs</a> / Audio Engine &amp; DSP</div>
       <h1>Audio engine and DSP reference</h1>
       <p class="lead">
-        All audio in <code>YushalaAudioEngine.kt</code> is synthesized in real time at 44.1 kHz stereo PCM via Android <code>AudioTrack</code> with zero external sample libraries.
+        <code>YushalaAudioEngine.kt</code> runs a hybrid 44.1 kHz stereo engine via Android <code>AudioTrack</code>, blending MIT-licensed acoustic recordings (<code>AcousticSampleBank.kt</code>) with physical-modeling DSP voices and a stereo damped Schroeder/Freeverb room reverb.
       </p>
 
       <h2 id="tuning">Just intonation ratios</h2>
@@ -108,14 +108,15 @@
         In <code>Tempered</code> mode, ratios fall back to standard 12-TET: <code>2^(semitone / 12)</code>, centered on either <code>440 Hz</code> or <code>432 Hz</code>.
       </p>
 
-      <h2 id="instruments">Instrument synthesis</h2>
+      <h2 id="instruments">Hybrid sample &amp; DSP voices</h2>
       <ul>
-        <li><strong>Tanpura 1 and 2 (10 models):</strong> Dual independent stereo drones supporting <code>Pa/Ma/Ni/Dha/Sa</code> presets, pluck spacing, string order switch, stereo pan, per-string gain/decay, and <code>1.4 Hz</code> jawari upper-harmonic modulation.</li>
-        <li><strong>Tabla (3 models, 61 taals):</strong> Synthesized Dayan (treble resonant drumhead tuned to Sa) and Bayan (gliding bass membrane) across 7 tempo families from Ati Vilambit to Ati Drut.</li>
-        <li><strong>Harmonium and lehra:</strong> Reed oscillator bank with bellows pumping, octave coupler, sustained chords (<code>Sa-Pa-Sa</code> / <code>Sa-Ma-Sa</code>), and raga-locked sargam keyboard.</li>
-        <li><strong>Swarmandal and vibraphone:</strong> 1 to 3 octave plucked string cascades locked to active raga degrees.</li>
-        <li><strong>Manjeera (6 models):</strong> Cymbal accent engine synced to the taal beat grid with <code>x1</code> to <code>x4</code> speed multipliers.</li>
-        <li><strong>Per-instrument FX:</strong> Independent EQ, reverb, soft compressor, and ADSR envelopes routed per bus before soft analog saturation limiting.</li>
+        <li><strong>Tanpura 1 and 2 (10 models):</strong> For <code>Pa-Sa-Sa-Sa</code> presets, layers a seamless pitch-locked acoustic tanpura recording (<code>tanpura_g.wav</code>, octave-folded from <code>130.81 Hz</code>) underneath physical-modeling strings with nonlinear <em>jawari</em> soft-clipping, dual gourd low-pass resonance, nail transient, and independent harmonic drift.</li>
+        <li><strong>Tabla (3 models, 61 taals):</strong> Plays real acoustic round-robin bol WAVs (<code>dha</code>, <code>dhin</code>, <code>dhi</code>, <code>ge</code>, <code>ga</code>, <code>ke</code>, <code>na</code>, <code>ta</code>, <code>ti</code>, <code>tin</code>, <code>tun</code>) pitch-tuned per file to the chosen Dayan pitch with ±3.3 ms micro-timing humanization and velocity variation on non-Sam beats, falling back cleanly to Bessel-mode <em>syahi</em> synthesis and gliding Bayan wrist <em>meend</em>.</li>
+        <li><strong>Harmonium and lehra:</strong> Triple-reed detuned chorus (<code>-3.3c</code>, <code>0c</code>, <code>+3.6c</code>) with bellows pressure swell, subtle filtered air breath, and wood-cabinet warmth.</li>
+        <li><strong>Swarmandal and vibraphone:</strong> Doubled steel-wire plucked cascades with plectrum transient and sympathetic shimmer; warm mallet vibraphone with motor tremolo.</li>
+        <li><strong>Manjeera (6 models):</strong> Real acoustic brass round-robin hits (with 6-mode metallic fallback) synced to the taal beat grid.</li>
+        <li><strong>Room reverb &amp; per-instrument FX:</strong> 4 parallel damped comb filters + 2 series allpass diffusers per stereo channel, DC blocking, real per-bus EQ routing, soft compressor, and analog <code>tanh</code> limiting.</li>
+        <li><strong>Sample credits (<code>assets/samples/CREDITS.md</code>):</strong> Bundled open-source acoustic recordings (<code>2.28 MB</code> optimized mono 16-bit 44.1 kHz WAVs) originate from <a class="inline" href="https://github.com/oormicreations/naad">oormicreations/naad</a> under the MIT License.</li>
       </ul>
 
       <h2 id="catalogs">Catalogs and localization</h2>
@@ -142,7 +143,7 @@
     <aside class="toc" aria-label="On this page">
       <div class="toc-title">On this page</div>
       <a href="#tuning">Just intonation ratios</a>
-      <a href="#instruments">Instrument synthesis</a>
+      <a href="#instruments">Hybrid sample &amp; DSP voices</a>
       <a href="#catalogs">Catalogs and localization</a>
       <a href="#recording">Tuner, WAV and MIDI</a>
     </aside>

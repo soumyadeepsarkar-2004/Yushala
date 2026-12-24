@@ -144,10 +144,13 @@
             <tr><td><code>TOKEN_SECRET</code></td><td>Render</td><td>Secret used for HMAC bearer token signing.</td></tr>
             <tr><td><code>SUPABASE_URL</code></td><td>Render</td><td>Project URL; enables Supabase mode together with service key.</td></tr>
             <tr><td><code>SUPABASE_SERVICE_ROLE_KEY</code></td><td>Render (secret)</td><td>Server-only PostgREST and JWT verification key. Never ship in client apps.</td></tr>
-            <tr><td><code>YUSHALA_HEALTH_URL</code></td><td>GitHub Actions</td><td>Target URL pinged by <code>.github/workflows/keep-alive.yml</code>.</td></tr>
+            <tr><td><code>YUSHALA_HEALTH_URL</code></td><td>GitHub Actions</td><td>Target URL pinged by <code>.github/workflows/keep-alive.yml</code> with <code>?db=1</code> so both Render and Supabase Postgres receive a live heartbeat.</td></tr>
           </tbody>
         </table>
       </div>
+      <p>
+        <code>GET /api/health</code> performs a lightweight read against <code>yushala_community_items</code> (throttled to once every 5 minutes, or forced via <code>?db=1</code>) and returns <code>supabasePing</code> plus <code>lastSupabasePingAt</code>. Note that GitHub Actions free <code>schedule</code> triggers can be delayed by 2 to 6 hours under runner load; to eliminate Render free-tier 15-minute cold starts completely, point a free external monitor (such as cron-job.org or UptimeRobot) at <code>/api/health</code> every 10 minutes.
+      </p>
 
       <h2 id="android-build">Build the Android APK</h2>
       <p>Requires JDK 17 and Android SDK configured in <code>local.properties</code>:</p>
@@ -173,7 +176,7 @@ node backend/server.js</code></pre>
       <h2 id="troubleshooting">Troubleshooting</h2>
       <ul>
         <li><strong>Gradle says <code>JAVA_HOME is set to an invalid directory</code>:</strong> Point <code>JAVA_HOME</code> to JDK 17 (for example, Eclipse Temurin 17) before running <code>gradlew</code>.</li>
-        <li><strong>First cloud call feels slow:</strong> Render free web services spin down after 15 minutes idle and take up to ~60 seconds to wake; <code>keep-alive.yml</code> mitigates this automatically.</li>
+        <li><strong>First cloud call feels slow:</strong> Render free web services spin down after 15 minutes idle and take up to ~60 seconds to wake. <code>keep-alive.yml</code> pings <code>/api/health?db=1</code>, though GitHub Actions schedules can drift by hours; use a 10-minute external monitor for continuous uptime.</li>
         <li><strong><code>storage</code> reads <code>json</code> instead of <code>supabase</code>:</strong> Confirm both <code>SUPABASE_URL</code> and <code>SUPABASE_SERVICE_ROLE_KEY</code> are set in Render Environment settings and redeploy.</li>
         <li><strong>WAV recording has no voice:</strong> Grant Android microphone permission and check the Mic Monitor Level slider; without permission, Yushala falls back cleanly to accompaniment-only recording.</li>
       </ul>
