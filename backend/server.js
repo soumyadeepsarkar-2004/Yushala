@@ -175,10 +175,39 @@ const DEFAULT_COMMUNITY = [
   }
 ];
 
+const DEFAULT_SAMPLE_PACKS = [
+  {
+    id: "core-naad-tabla-tanpura-v1",
+    name: "Core Tabla, Tanpura & Manjeera",
+    instrument: "tabla, tanpura, manjeera",
+    bundled: true,
+    format: "wav",
+    sizeBytes: 2390000,
+    contributor: "Oormi Creations and Contributors (naad)",
+    creditUrl: "https://github.com/oormicreations/naad",
+    license: "MIT",
+    notes: "Bundled inside the Android APK. 29 mono 44.1 kHz acoustic recordings."
+  },
+  {
+    id: "core-harmonium-reeds-v1",
+    name: "Indian Harmonium Anchor Reeds (G2–F4)",
+    instrument: "harmonium",
+    bundled: true,
+    format: "wav",
+    sizeBytes: 635300,
+    contributor: "rtalwar26 / Vadims Maksimovs (harmonium-companion)",
+    creditUrl: "https://github.com/ledlaux/harmonium-companion",
+    license: "ISC / MIT",
+    notes: "Bundled inside the Android APK. 6 real anchor reeds spaced within +/-2.5 semitones."
+  }
+];
+
 function loadDb() {
   try {
     if (fs.existsSync(DB_FILE)) {
-      return JSON.parse(fs.readFileSync(DB_FILE, "utf8"));
+      const parsed = JSON.parse(fs.readFileSync(DB_FILE, "utf8"));
+      if (!Array.isArray(parsed.sampleSubmissions)) parsed.sampleSubmissions = [];
+      return parsed;
     }
   } catch (err) {
     console.error("Failed reading DB, resetting:", err.message);
@@ -189,7 +218,8 @@ function loadDb() {
     ragas: {},
     loops: {},
     backups: {},
-    community: DEFAULT_COMMUNITY
+    community: DEFAULT_COMMUNITY,
+    sampleSubmissions: []
   };
 }
 
@@ -360,6 +390,65 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === "GET" && pathname === "/api/community/items") {
       return sendJson(res, 200, { items: db.community });
+    }
+
+    if (req.method === "GET" && pathname === "/api/packs") {
+      return sendJson(res, 200, { packs: DEFAULT_SAMPLE_PACKS });
+    }
+
+    if (req.method === "POST" && pathname === "/api/sample-submissions") {
+      const body = await readBody(req);
+      const contributorName = String(body.contributorName || "").trim().slice(0, 120);
+      const contributorLink = String(body.contributorLink || "").trim().slice(0, 300);
+      const contactEmail = String(body.contactEmail || "").trim().slice(0, 180);
+      const instrument = String(body.instrument || "").trim().toLowerCase();
+      const pitchLabel = String(body.pitchLabel || "").trim().slice(0, 60);
+      const recordingUrl = String(body.recordingUrl || "").trim().slice(0, 500);
+      const license = String(body.license || "CC-BY-4.0").trim().slice(0, 40);
+      const notes = String(body.notes || "").trim().slice(0, 1000);
+
+      const allowedInstruments = new Set(["tanpura", "tabla", "harmonium", "swarmandal", "manjeera", "other"]);
+      if (!contributorName) {
+        return sendJson(res, 400, { error: "Contributor name is required." });
+      }
+      if (!allowedInstruments.has(instrument)) {
+        return sendJson(res, 400, { error: "Choose a valid instrument." });
+      }
+      if (!/^https?:\/\/\S+/i.test(recordingUrl)) {
+        return sendJson(res, 400, { error: "Provide an https:// link to your recording folder or file (Drive, GitHub, Dropbox, or Archive.org)." });
+      }
+
+      const submission = {
+        id: `sub_${crypto.randomUUID()}`,
+        contributorName,
+        contributorLink,
+        contactEmail,
+        instrument,
+        pitchLabel,
+        recordingUrl,
+        license,
+        notes,
+        status: "pending_review",
+        submittedAt: new Date().toISOString()
+      };
+      db.sampleSubmissions = Array.isArray(db.sampleSubmissions) ? db.sampleSubmissions : [];
+      db.sampleSubmissions.unshift(submission);
+      if (db.sampleSubmissions.length > 500) db.sampleSubmissions.length = 500;
+      saveDb(db);
+      await sbUpsert("yushala_sample_submissions", {
+        id: submission.id,
+        contributor_name: submission.contributorName,
+        contributor_link: submission.contributorLink,
+        contact_email: submission.contactEmail,
+        instrument: submission.instrument,
+        pitch_label: submission.pitchLabel,
+        recording_url: submission.recordingUrl,
+        license: submission.license,
+        notes: submission.notes,
+        status: submission.status,
+        submitted_at: submission.submittedAt
+      }, "id").catch((e) => console.error("Supabase submission upsert (apply latest schema if table missing):", e.message));
+      return sendJson(res, 201, { ok: true, id: submission.id, status: submission.status });
     }
 
     // Authenticated routes

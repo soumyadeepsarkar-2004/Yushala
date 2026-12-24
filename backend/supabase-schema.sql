@@ -55,6 +55,20 @@ create table if not exists yushala_community_items (
   published_at timestamptz not null default now()
 );
 
+create table if not exists yushala_sample_submissions (
+  id text primary key,
+  contributor_name text not null,
+  contributor_link text not null default '',
+  contact_email text not null default '',
+  instrument text not null,
+  pitch_label text not null default '',
+  recording_url text not null,
+  license text not null default 'CC-BY-4.0',
+  notes text not null default '',
+  status text not null default 'pending_review',
+  submitted_at timestamptz not null default now()
+);
+
 -- Enable Row Level Security (server uses service_role key; clients never access tables directly)
 alter table yushala_users enable row level security;
 alter table yushala_sessions enable row level security;
@@ -62,3 +76,4 @@ alter table yushala_custom_ragas enable row level security;
 alter table yushala_custom_loops enable row level security;
 alter table yushala_backups enable row level security;
 alter table yushala_community_items enable row level security;
+alter table yushala_sample_submissions enable row level security;

@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { href: "/ragas", label: "Ragas" },
   { href: "/taals", label: "Taals" },
   { href: "/instruments", label: "Instruments" },
+  { href: "/contribute", label: "Contribute" },
   { href: "/guide", label: "Guide" },
   { href: "/cloud", label: "Cloud" },
 ];
@@ -150,6 +151,11 @@ export function SiteFooter() {
                 <li>
                   <Link href="/cloud" className="hover:text-ink">
                     Cloud status
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/contribute" className="hover:text-ink">
+                    Contribute samples
                   </Link>
                 </li>
                 <li>

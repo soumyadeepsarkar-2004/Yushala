@@ -66,5 +66,5 @@ export const TANPURA_PRESETS: Array<{
 export const RELEASES_URL =
   "https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest";
 export const REPO_URL = "https://github.com/soumyadeepsarkar-2004/Yushala";
-export const HEALTH_URL =
-  "https://yushala-cloud-backend.onrender.com/api/health";
+export const API_BASE = "https://yushala-cloud-backend.onrender.com";
+export const HEALTH_URL = `${API_BASE}/api/health`;
