@@ -234,6 +234,27 @@ class YushalaAudioEngine(
     fun triggerSwarmandalStrum(ascending: Boolean = true) {
         ensureEngineRunningForManual()
         val s = state
+        // Layer a real recorded CC0 Swarmandal strum when the optional pack is installed
+        val strumClip = sampleBank?.nextSwarmandalStrum()
+        if (strumClip != null) {
+            val strumRate = sampleBank.computePlaybackRate(
+                clip = strumClip,
+                targetHz = s.rootFreqHz,
+                outputSampleRate = SAMPLE_RATE,
+                foldOctave = true,
+                minRate = 0.72,
+                maxRate = 1.40
+            )
+            activeVoices.add(
+                SampledOneShotVoice(
+                    instrumentId = InstrumentId.SWARMANDAL,
+                    clip = strumClip,
+                    playbackRate = strumRate,
+                    gain = s.swarmandalVolume * 0.34f,
+                    pan = s.swarmandalPan
+                )
+            )
+        }
         val baseScale = if (ascending) s.activeRaga.aroha else s.activeRaga.avaroha
         val octaves = s.swarmandalOctaves.coerceIn(1, 3)
         var noteIdx = 0
@@ -246,7 +267,7 @@ class YushalaAudioEngine(
                 activeVoices.add(
                     PluckVoice(
                         freqHz = freq,
-                        gain = s.swarmandalVolume * 0.20f,
+                        gain = s.swarmandalVolume * (if (strumClip != null) 0.14f else 0.20f),
                         delaySamples = noteIdx * (SAMPLE_RATE * 0.068).toInt() + Random.nextInt(0, 120),
                         decaySec = 2.3f,
                         pan = (s.swarmandalPan + (idx - baseScale.size / 2f) * 0.06f).coerceIn(-1f, 1f)
@@ -596,13 +617,35 @@ class YushalaAudioEngine(
         val freq = rootHz * intervalRatio(cfg.semitoneOffset, 0, state.scaleMode)
         val finalFreq = if (cfg.semitoneOffset == 0 && (cfg.label.contains("̣") || cfg.index == 3)) freq * 0.5 else freq
         val decaySec = 2.8f + cfg.decay * 3.0f
+        val panPos = (t.pan + (stringIdx - 1.5f) * 0.05f).coerceIn(-1f, 1f)
+        // Layer real CC0 Tanpura pluck recording when the downloadable pack is installed
+        val cc0Clip = sampleBank?.nearestTanpuraPluck(finalFreq)
+        if (cc0Clip != null) {
+            val rate = sampleBank.computePlaybackRate(
+                clip = cc0Clip,
+                targetHz = finalFreq,
+                outputSampleRate = SAMPLE_RATE,
+                foldOctave = true,
+                minRate = 0.72,
+                maxRate = 1.40
+            )
+            activeVoices.add(
+                SampledOneShotVoice(
+                    instrumentId = instId,
+                    clip = cc0Clip,
+                    playbackRate = rate,
+                    gain = t.volume * cfg.gain * 0.36f * layerScale,
+                    pan = panPos
+                )
+            )
+        }
         activeVoices.add(
             TanpuraVoice(
                 instrumentId = instId,
                 freqHz = finalFreq,
-                gain = t.volume * cfg.gain * 0.25f * layerScale,
+                gain = t.volume * cfg.gain * (if (cc0Clip != null) 0.14f else 0.25f) * layerScale,
                 decaySeconds = decaySec,
-                pan = (t.pan + (stringIdx - 1.5f) * 0.05f).coerceIn(-1f, 1f),
+                pan = panPos,
                 buzz = t.jawariBuzz
             )
         )
@@ -691,6 +734,35 @@ class YushalaAudioEngine(
         val pan: Float
         val done: Boolean
         fun nextSample(): Float
+    }
+
+    /**
+     * Generic one-shot acoustic sample voice for downloaded CC0 Tanpura plucks and Swarmandal strums.
+     */
+    private class SampledOneShotVoice(
+        override val instrumentId: InstrumentId,
+        private val clip: AcousticSampleBank.SampleClip,
+        private val playbackRate: Double,
+        private val gain: Float,
+        override val pan: Float
+    ) : Voice {
+        private var pos = 0.0
+        private val pcm = clip.pcm
+        private val fadeInLen = 64
+        private val fadeOutLen = 441 // ~10ms smooth tail
+        override val done: Boolean get() = pos >= pcm.size - 1
+
+        override fun nextSample(): Float {
+            val idx = pos.toInt()
+            if (idx >= pcm.size - 1) return 0f
+            val frac = (pos - idx).toFloat()
+            var s = pcm[idx] + (pcm[idx + 1] - pcm[idx]) * frac
+            if (idx < fadeInLen) s *= idx.toFloat() / fadeInLen
+            val rem = pcm.size - idx
+            if (rem < fadeOutLen) s *= rem.toFloat() / fadeOutLen
+            pos += playbackRate
+            return s * gain
+        }
     }
 
     /**

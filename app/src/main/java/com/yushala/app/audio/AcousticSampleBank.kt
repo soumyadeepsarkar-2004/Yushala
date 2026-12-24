@@ -79,6 +79,9 @@ class AcousticSampleBank {
 
     private val harmoniumKeys = listOf("harm_g2", "harm_c3", "harm_f3", "harm_b3", "harm_d4", "harm_f4")
     private val customHarmoniumKeys = java.util.concurrent.CopyOnWriteArrayList<String>()
+    private val customTanpuraKeys = java.util.concurrent.CopyOnWriteArrayList<String>()
+    private val customSwarmandalKeys = java.util.concurrent.CopyOnWriteArrayList<String>()
+    private val swarmandalCounter = AtomicInteger(0)
 
     /**
      * Loads any downloaded community sample packs inside filesDir/packs/<id>/manifest.json
@@ -110,9 +113,19 @@ class AcousticSampleBank {
                         }
                     }
                     if (clip != null) {
-                        val fullKey = if (instrument == "harmonium") "pack_harm_${dir.name}_$key" else key
+                        val isSwarm = key.contains("swarm") || key.contains("harp") || instrument == "swarmandal"
+                        val isTanp = key.contains("tanpura") || instrument == "tanpura"
+                        val fullKey = if (instrument == "harmonium" && !isSwarm && !isTanp) {
+                            "pack_harm_${dir.name}_$key"
+                        } else {
+                            "pack_${dir.name}_$key"
+                        }
                         clips[fullKey] = clip
-                        if (instrument == "harmonium" && clip.isPitched && !customHarmoniumKeys.contains(fullKey)) {
+                        if (isSwarm && !customSwarmandalKeys.contains(fullKey)) {
+                            customSwarmandalKeys.add(fullKey)
+                        } else if (isTanp && clip.isPitched && !customTanpuraKeys.contains(fullKey)) {
+                            customTanpuraKeys.add(fullKey)
+                        } else if (instrument == "harmonium" && clip.isPitched && !customHarmoniumKeys.contains(fullKey)) {
                             customHarmoniumKeys.add(fullKey)
                         }
                         count++
@@ -198,6 +211,26 @@ class AcousticSampleBank {
         val available = allKeys.mapNotNull { clips[it] }
         if (available.isEmpty()) return null
         return available.minByOrNull { abs(ln(targetHz / it.baseHz)) }
+    }
+
+    /**
+     * Picks the closest downloaded CC0 Tanpura pluck recording (e.g. C#3, G#2, A#2)
+     * in log-frequency space so pitch shifting stays minimal and natural.
+     */
+    fun nearestTanpuraPluck(targetHz: Double): SampleClip? {
+        if (targetHz <= 1.0 || customTanpuraKeys.isEmpty()) return null
+        val available = customTanpuraKeys.mapNotNull { clips[it] }
+        if (available.isEmpty()) return null
+        return available.minByOrNull { abs(ln(targetHz / it.baseHz)) }
+    }
+
+    /**
+     * Round-robin selector for downloaded CC0 Swarmandal / Indian harp strum recordings.
+     */
+    fun nextSwarmandalStrum(): SampleClip? {
+        if (customSwarmandalKeys.isEmpty()) return null
+        val idx = (swarmandalCounter.getAndIncrement() and Int.MAX_VALUE) % customSwarmandalKeys.size
+        return clips[customSwarmandalKeys[idx]]
     }
 
     /**
