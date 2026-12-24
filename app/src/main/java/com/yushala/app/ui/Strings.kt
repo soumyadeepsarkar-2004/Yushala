@@ -21,7 +21,17 @@ data class LocalizedLabels(
     val aboutMenu: String,
     val aboutTitle: String,
     val aboutBody: String,
-    val close: String
+    val close: String,
+    val appUpdatesTitle: String,
+    val installedVersionLabel: String,
+    val checkUpdates: String,
+    val checkingUpdates: String,
+    val installUpdatePrefix: String,
+    val updateAvailableSuffix: String,
+    val updateKeepsData: String,
+    val downloadAndInstall: String,
+    val downloading: String,
+    val later: String
 )
 
 fun labelsFor(language: String): LocalizedLabels = when (language) {
@@ -42,8 +52,18 @@ fun labelsFor(language: String): LocalizedLabels = when (language) {
         tunerMenu = "पिच मीटर / ट्यूनर",
         aboutMenu = "युशाला के बारे में",
         aboutTitle = "युशाला के बारे में",
-        aboutBody = "युशाला v1.0 — निःशुल्क, ओपन-सोर्स भारतीय शास्त्रीय संगीत रियाज़ ऐप। 112 राग, 61 ताल, तानपुरा 1 व 2, तबला, हारमोनियम, स्वरमंडल, वाइब्राफोन, मंजीरा, FX, लाइव पिच ट्यूनर, माइक+मिक्स WAV रिकॉर्डिंग, MIDI इनपुट और वैकल्पिक क्लाउड सिंक।",
-        close = "बंद करें"
+        aboutBody = "युशाला — निःशुल्क, ओपन-सोर्स भारतीय शास्त्रीय संगीत रियाज़ स्टूडियो। 112 राग, 61 ताल, वास्तविक MIT/ISC ध्वनि रिकॉर्डिंग (तबला, तानपुरा, मंजीरा, हारमोनियम रीड्स), स्टीरियो रूम रीवर्ब, स्वरमंडल, वाइब्राफोन, FX, लाइव पिच ट्यूनर, माइक+मिक्स WAV रिकॉर्डिंग, MIDI इनपुट, क्लाउड/Supabase सिंक और एक-टैप ऐप अपडेट।",
+        close = "बंद करें",
+        appUpdatesTitle = "ऐप अपडेट",
+        installedVersionLabel = "इंस्टॉल संस्करण:",
+        checkUpdates = "अपडेट जांचें",
+        checkingUpdates = "जांच जारी...",
+        installUpdatePrefix = "इंस्टॉल करें",
+        updateAvailableSuffix = "उपलब्ध है",
+        updateKeepsData = "सभी सत्र, राग और रिकॉर्डिंग सुरक्षित रहेंगी।",
+        downloadAndInstall = "डाउनलोड और इंस्टॉल",
+        downloading = "डाउनलोड हो रहा है...",
+        later = "बाद में"
     )
     "Français" -> LocalizedLabels(
         session = "SESSION",
@@ -62,8 +82,18 @@ fun labelsFor(language: String): LocalizedLabels = when (language) {
         tunerMenu = "Accordeur / Hauteur",
         aboutMenu = "À propos de Yushala",
         aboutTitle = "À propos de Yushala",
-        aboutBody = "Yushala v1.0 — Studio gratuit et open-source de musique classique indienne. 112 ragas, 61 taals, Tanpura 1 & 2, Tabla, Harmonium, Swarmandal, Vibraphone, Manjeera, FX, accordeur en direct, enregistrement WAV, MIDI et synchronisation Cloud optionnelle.",
-        close = "Fermer"
+        aboutBody = "Yushala — Studio gratuit et open-source de musique classique indienne. 112 ragas, 61 taals, enregistrements acoustiques MIT/ISC (Tabla, Tanpura, Manjeera, anches d'Harmonium), réverbe de salle stéréo, Swarmandal, Vibraphone, FX, accordeur en direct, enregistrement WAV, MIDI, synchronisation Cloud/Supabase et mises à jour en un clic.",
+        close = "Fermer",
+        appUpdatesTitle = "Mises à jour",
+        installedVersionLabel = "Version installée :",
+        checkUpdates = "VÉRIFIER",
+        checkingUpdates = "VÉRIFICATION...",
+        installUpdatePrefix = "INSTALLER",
+        updateAvailableSuffix = "disponible",
+        updateKeepsData = "Conserve toutes vos sessions, ragas et enregistrements.",
+        downloadAndInstall = "TÉLÉCHARGER & INSTALLER",
+        downloading = "TÉLÉCHARGEMENT...",
+        later = "PLUS TARD"
     )
     else -> LocalizedLabels(
         session = "SESSION",
@@ -82,7 +112,17 @@ fun labelsFor(language: String): LocalizedLabels = when (language) {
         tunerMenu = "Pitch Meter / Tuner",
         aboutMenu = "About Yushala",
         aboutTitle = "About Yushala",
-        aboutBody = "Yushala v1.0 — Free, open-source Indian classical riyaz studio for Android. 112 ragas, 61 taals, Tanpura 1 & 2, Tabla, Harmonium/Lehra, Swarmandal, Vibraphone, Manjeera, FX (EQ/Reverb/Compressor/ADSR), live Pitch Tuner, mic-mixed WAV recording, USB/BT MIDI input, and optional cloud sync.",
-        close = "CLOSE"
+        aboutBody = "Yushala — Free, open-source Hindustani riyaz studio for Android. 112 ragas, 61 taals, real MIT/ISC acoustic recordings (Tabla, Tanpura, Manjeera, Harmonium reeds) + stereo room reverb, Swarmandal, Vibraphone, per-instrument FX, live Pitch Tuner, mic-mixed WAV recording, USB/BT MIDI input, dual Cloud/Supabase Auth sync, and one-tap GitHub Releases updates.",
+        close = "CLOSE",
+        appUpdatesTitle = "App Updates",
+        installedVersionLabel = "Installed version:",
+        checkUpdates = "CHECK UPDATES",
+        checkingUpdates = "CHECKING...",
+        installUpdatePrefix = "INSTALL",
+        updateAvailableSuffix = "Available",
+        updateKeepsData = "Keeps all sessions, ragas, and recordings.",
+        downloadAndInstall = "DOWNLOAD & INSTALL",
+        downloading = "DOWNLOADING...",
+        later = "LATER"
     )
 }

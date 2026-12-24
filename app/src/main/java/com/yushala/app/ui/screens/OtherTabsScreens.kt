@@ -41,6 +41,7 @@ import com.yushala.app.data.InstrumentFx
 import com.yushala.app.data.InstrumentId
 import com.yushala.app.data.YushalaUiState
 import com.yushala.app.ui.YushalaViewModel
+import com.yushala.app.ui.labelsFor
 import com.yushala.app.ui.components.StudioCard
 import com.yushala.app.ui.components.StudioSlider
 import com.yushala.app.ui.components.StudioToggle
@@ -476,10 +477,11 @@ fun SettingsTabScreen(state: YushalaUiState, vm: YushalaViewModel) {
             }
         }
 
-        StudioCard(title = "App Updates") {
+        val strings = labelsFor(state.appLanguage)
+        StudioCard(title = strings.appUpdatesTitle) {
             val ctx = LocalContext.current
             val currentVer = remember(ctx) { AppUpdater.currentVersionName(ctx) }
-            Text("Installed version: v$currentVer", color = WarmAmber, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            Text("${strings.installedVersionLabel} v$currentVer", color = WarmAmber, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
             if (state.updateStatus != null) {
                 Text(state.updateStatus ?: "", color = MutedSand, fontSize = 11.sp)
             }
@@ -490,23 +492,23 @@ fun SettingsTabScreen(state: YushalaUiState, vm: YushalaViewModel) {
                     enabled = !state.updateChecking && state.updateDownloadProgress == null,
                     modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.buttonColors(containerColor = StudioSurface, contentColor = SoftCream)
-                ) { Text(if (state.updateChecking) "CHECKING..." else "CHECK UPDATES", fontSize = 11.sp) }
+                ) { Text(if (state.updateChecking) strings.checkingUpdates else strings.checkUpdates, fontSize = 11.sp) }
                 val upd = state.availableUpdate
                 if (upd != null) {
                     Button(
                         onClick = { vm.openUpdateDialog() },
                         modifier = Modifier.weight(1f),
                         colors = ButtonDefaults.buttonColors(containerColor = SaffronGold, contentColor = Color(0xFF240905))
-                    ) { Text("INSTALL ${upd.tagName}", fontSize = 11.sp, fontWeight = FontWeight.Bold) }
+                    ) { Text("${strings.installUpdatePrefix} ${upd.tagName}", fontSize = 11.sp, fontWeight = FontWeight.Bold) }
                 }
             }
         }
 
-        StudioCard(title = "About Yushala") {
+        StudioCard(title = strings.aboutTitle) {
             val ctx = LocalContext.current
             val currentVer = remember(ctx) { AppUpdater.currentVersionName(ctx) }
             Text(
-                text = "Yushala v$currentVer — Free, open-source Hindustani riyaz studio. 112 ragas + custom microtonal shruti editor, 61 taals, hybrid MIT/ISC acoustic recordings (Tabla, Tanpura, Manjeera, Harmonium reeds) + stereo room reverb, Swarmandal, Vibraphone, per-instrument FX, live WAV session recording, custom loop recorder, USB/BT MIDI input, Pitch Tuner, dual Cloud/Supabase Auth sync, and one-tap GitHub Releases updates.",
+                text = "Yushala v$currentVer — ${strings.aboutBody.substringAfter("— ", strings.aboutBody)}",
                 color = MutedSand,
                 fontSize = 12.sp
             )

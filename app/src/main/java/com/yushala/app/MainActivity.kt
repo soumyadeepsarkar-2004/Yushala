@@ -243,12 +243,12 @@ private fun YushalaRoot(vm: YushalaViewModel = viewModel()) {
         AlertDialog(
             onDismissRequest = { if (progress == null) vm.dismissUpdateDialog() },
             containerColor = StudioCard,
-            title = { Text("Update ${pendingUpdate.tagName} Available", color = WarmAmber, fontWeight = FontWeight.Bold) },
+            title = { Text("${strings.appUpdatesTitle}: ${pendingUpdate.tagName} ${strings.updateAvailableSuffix}", color = WarmAmber, fontWeight = FontWeight.Bold) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = if (sizeMb > 0.1) "Size: ${"%.1f".format(sizeMb)} MB • Keeps all sessions, ragas, and recordings."
-                        else "Downloads signed APK and opens Android's updater.",
+                        text = if (sizeMb > 0.1) "${"%.1f".format(sizeMb)} MB • ${strings.updateKeepsData}"
+                        else strings.updateKeepsData,
                         color = SaffronGold,
                         fontSize = 12.sp
                     )
@@ -266,7 +266,7 @@ private fun YushalaRoot(vm: YushalaViewModel = viewModel()) {
                             color = SaffronGold
                         )
                         Text(
-                            text = "Downloading ${(progress * 100).roundToInt()}%...",
+                            text = "${strings.downloading} ${(progress * 100).roundToInt()}%",
                             color = Color.LightGray,
                             fontSize = 11.sp
                         )
@@ -277,11 +277,11 @@ private fun YushalaRoot(vm: YushalaViewModel = viewModel()) {
                 TextButton(
                     enabled = progress == null,
                     onClick = { vm.downloadAndInstallUpdate() }
-                ) { Text(if (progress == null) "DOWNLOAD & INSTALL" else "DOWNLOADING...", color = SaffronGold) }
+                ) { Text(if (progress == null) strings.downloadAndInstall else strings.downloading, color = SaffronGold) }
             },
             dismissButton = {
                 if (progress == null) {
-                    TextButton(onClick = { vm.dismissUpdateDialog() }) { Text("LATER", color = Color.LightGray) }
+                    TextButton(onClick = { vm.dismissUpdateDialog() }) { Text(strings.later, color = Color.LightGray) }
                 }
             }
         )
