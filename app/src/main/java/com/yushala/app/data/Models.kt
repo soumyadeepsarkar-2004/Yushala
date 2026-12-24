@@ -336,7 +336,12 @@ data class YushalaUiState(
     val updateChecking: Boolean = false,
     val updateDownloadProgress: Float? = null,
     val updateStatus: String? = null,
-    val showUpdateDialog: Boolean = false
+    val showUpdateDialog: Boolean = false,
+    val samplePacks: List<com.yushala.app.audio.SamplePackInfo> = com.yushala.app.audio.SamplePackManager.bundledDefaults(),
+    val packsLoading: Boolean = false,
+    val activePackDownloadId: String? = null,
+    val packDownloadProgress: Float = 0f,
+    val packsStatus: String? = null
 ) {
     val activeRaga: RagaDef get() = ragas.firstOrNull { it.id == activeRagaId } ?: ragas.first()
     val activeTaal: TaalDef get() = taals.firstOrNull { it.id == activeTaalId } ?: taals.first()

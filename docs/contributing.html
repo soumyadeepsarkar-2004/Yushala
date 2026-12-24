@@ -81,6 +81,7 @@
         <li><strong>Web studio (<code>web/</code>):</strong> Next.js 15 App Router deployed to Vercel at <a class="inline" href="https://yushala.vercel.app">yushala.vercel.app</a> using Hallmark&apos;s Kiln darkroom tokens (Boska + Geist), cursor-reactive Tanpura canvas, and live Web Audio API synthesis using the exact Kotlin just intonation ratios.</li>
         <li><strong>Cloud backend (<code>backend/</code>):</strong> Zero-dependency Node.js <code>http</code> API running on Render Docker free tier with automatic Supabase PostgREST persistence across 6 RLS-enabled tables and dual HMAC / Supabase JWT verification.</li>
         <li><strong>Promo media (<code>brag-output/</code>):</strong> HTML/Playwright/FFmpeg motion-graphics templates generating 16:9 landscape MP4/GIF previews and 9:16 vertical Reels without version numbers.</li>
+        <li><strong>Sample packs &amp; contributions:</strong> Open <a class="inline" href="https://yushala.vercel.app/contribute">yushala.vercel.app/contribute</a> to check room noise and submit recording links. Maintainers package approved submissions into compact Ogg Vorbis packs via <code>scripts/build_sample_pack.py</code>, publish them on GitHub Releases, and register them in <code>GET /api/packs</code> for on-demand download inside Android (<code>SamplePackManager.kt</code>).</li>
         <li><strong>Documentation (<code>docs/</code>):</strong> Static zero-build technical docs portal hosted strictly via GitHub Pages with smooth sliding active navigation and scroll-spy.</li>
       </ul>
 
@@ -98,6 +99,9 @@ node backend/test-api.js
 
 # Web production build
 cd web &amp;&amp; npm run build
+
+# Build a downloadable Ogg Vorbis acoustic sample pack
+python scripts/build_sample_pack.py --input raw_wavs/ --out dist/my-pack --id my-pack-v1 --name "My Tanpura" --instrument tanpura --contributor "Your Name" --license "CC-BY-4.0"
 
 # Re-render promo media (requires Playwright + FFmpeg)
 python brag-output/render_all.py</code></pre>

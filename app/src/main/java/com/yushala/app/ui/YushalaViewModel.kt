@@ -5,6 +5,8 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.yushala.app.audio.AcousticSampleBank
 import com.yushala.app.audio.MidiInputManager
+import com.yushala.app.audio.SamplePackInfo
+import com.yushala.app.audio.SamplePackManager
 import com.yushala.app.audio.PitchDetector
 import com.yushala.app.audio.RecordingItem
 import com.yushala.app.audio.SessionWavRecorder
@@ -105,9 +107,95 @@ class YushalaViewModel(application: Application) : AndroidViewModel(application)
         audioEngine.updateState(_uiState.value)
         _uiState.update { it.copy(recordings = wavRecorder.listRecordings()) }
         viewModelScope.launch(Dispatchers.IO) {
-            sampleBank.loadFromAssets(getApplication<Application>().assets)
+            val appCtx = getApplication<Application>()
+            sampleBank.loadFromAssets(appCtx.assets)
+            sampleBank.loadInstalledPacks(SamplePackManager.packsRoot(appCtx))
         }
+        refreshSamplePacks(silent = true)
         checkForUpdates(manual = false)
+    }
+
+    fun refreshSamplePacks(silent: Boolean = false) {
+        if (_uiState.value.packsLoading) return
+        _uiState.update { it.copy(packsLoading = true, packsStatus = if (silent) it.packsStatus else "Refreshing packs...") }
+        viewModelScope.launch(Dispatchers.IO) {
+            val appCtx = getApplication<Application>()
+            val installed = SamplePackManager.listInstalledPackIds(appCtx)
+            val res = SamplePackManager.fetchCatalog(_uiState.value.cloudUrl, installed)
+            res.fold(
+                onSuccess = { list ->
+                    _uiState.update {
+                        it.copy(
+                            packsLoading = false,
+                            samplePacks = list,
+                            packsStatus = if (silent) it.packsStatus else "${list.size} pack(s) available"
+                        )
+                    }
+                },
+                onFailure = {
+                    val fallback = SamplePackManager.bundledDefaults()
+                    _uiState.update {
+                        it.copy(
+                            packsLoading = false,
+                            samplePacks = fallback,
+                            packsStatus = if (silent) it.packsStatus else "Offline: showing bundled core packs"
+                        )
+                    }
+                }
+            )
+        }
+    }
+
+    fun downloadSamplePack(pack: SamplePackInfo) {
+        if (_uiState.value.activePackDownloadId != null || pack.downloadUrl.isBlank()) return
+        _uiState.update {
+            it.copy(
+                activePackDownloadId = pack.id,
+                packDownloadProgress = 0.02f,
+                packsStatus = "Downloading ${pack.name}..."
+            )
+        }
+        viewModelScope.launch(Dispatchers.IO) {
+            val appCtx = getApplication<Application>()
+            val res = SamplePackManager.downloadAndInstall(appCtx, pack) { p ->
+                _uiState.update { it.copy(packDownloadProgress = p) }
+            }
+            res.fold(
+                onSuccess = {
+                    sampleBank.loadInstalledPacks(SamplePackManager.packsRoot(appCtx))
+                    val installed = SamplePackManager.listInstalledPackIds(appCtx)
+                    _uiState.update { s ->
+                        s.copy(
+                            activePackDownloadId = null,
+                            packDownloadProgress = 0f,
+                            samplePacks = s.samplePacks.map { if (it.id == pack.id || installed.contains(it.id)) it.copy(isInstalled = true) else it },
+                            packsStatus = "Installed ${pack.name}",
+                            statusBanner = "Installed pack: ${pack.name}"
+                        )
+                    }
+                },
+                onFailure = { e ->
+                    _uiState.update {
+                        it.copy(
+                            activePackDownloadId = null,
+                            packDownloadProgress = 0f,
+                            packsStatus = "Pack failed: ${e.message}"
+                        )
+                    }
+                }
+            )
+        }
+    }
+
+    fun removeSamplePack(packId: String) {
+        val appCtx = getApplication<Application>()
+        SamplePackManager.deletePack(appCtx, packId)
+        _uiState.update { s ->
+            s.copy(
+                samplePacks = s.samplePacks.map { if (it.id == packId && !it.bundled) it.copy(isInstalled = false) else it },
+                packsStatus = "Removed pack"
+            )
+        }
     }
 
     fun checkForUpdates(manual: Boolean = true) {

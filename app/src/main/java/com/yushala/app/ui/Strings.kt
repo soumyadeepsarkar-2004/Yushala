@@ -31,7 +31,10 @@ data class LocalizedLabels(
     val updateKeepsData: String,
     val downloadAndInstall: String,
     val downloading: String,
-    val later: String
+    val later: String,
+    val packsTitle: String,
+    val refreshPacks: String,
+    val contributeBtn: String
 )
 
 fun labelsFor(language: String): LocalizedLabels = when (language) {
@@ -63,7 +66,10 @@ fun labelsFor(language: String): LocalizedLabels = when (language) {
         updateKeepsData = "सभी सत्र, राग और रिकॉर्डिंग सुरक्षित रहेंगी।",
         downloadAndInstall = "डाउनलोड और इंस्टॉल",
         downloading = "डाउनलोड हो रहा है...",
-        later = "बाद में"
+        later = "बाद में",
+        packsTitle = "इंस्ट्रूमेंट पैक व श्रेय",
+        refreshPacks = "पैक रिफ्रेश करें",
+        contributeBtn = "रिकॉर्डिंग योगदान करें"
     )
     "Français" -> LocalizedLabels(
         session = "SESSION",
@@ -93,7 +99,10 @@ fun labelsFor(language: String): LocalizedLabels = when (language) {
         updateKeepsData = "Conserve toutes vos sessions, ragas et enregistrements.",
         downloadAndInstall = "TÉLÉCHARGER & INSTALLER",
         downloading = "TÉLÉCHARGEMENT...",
-        later = "PLUS TARD"
+        later = "PLUS TARD",
+        packsTitle = "Packs d'instruments & crédits",
+        refreshPacks = "ACTUALISER",
+        contributeBtn = "CONTRIBUER"
     )
     else -> LocalizedLabels(
         session = "SESSION",
@@ -123,6 +132,9 @@ fun labelsFor(language: String): LocalizedLabels = when (language) {
         updateKeepsData = "Keeps all sessions, ragas, and recordings.",
         downloadAndInstall = "DOWNLOAD & INSTALL",
         downloading = "DOWNLOADING...",
-        later = "LATER"
+        later = "LATER",
+        packsTitle = "Instrument Packs & Credits",
+        refreshPacks = "REFRESH PACKS",
+        contributeBtn = "CONTRIBUTE SAMPLES"
     )
 }

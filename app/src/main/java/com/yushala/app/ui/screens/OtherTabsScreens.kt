@@ -504,6 +504,82 @@ fun SettingsTabScreen(state: YushalaUiState, vm: YushalaViewModel) {
             }
         }
 
+        StudioCard(title = strings.packsTitle) {
+            val ctx = LocalContext.current
+            if (state.packsStatus != null) {
+                Text(state.packsStatus ?: "", color = MutedSand, fontSize = 11.sp)
+                Spacer(Modifier.height(4.dp))
+            }
+            state.samplePacks.forEach { pack ->
+                val sizeMb = pack.sizeBytes / (1024.0 * 1024.0)
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 4.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(StudioSurface)
+                        .padding(10.dp)
+                ) {
+                    Text(pack.name, color = SoftCream, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        "${pack.contributor} • ${pack.license} • ${"%.1f".format(sizeMb)} MB",
+                        color = MutedSand,
+                        fontSize = 10.sp
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        if (pack.creditUrl.isNotBlank()) {
+                            Text(
+                                "Credit Link",
+                                color = WarmAmber,
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.clickable {
+                                    ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(pack.creditUrl)))
+                                }
+                            )
+                        }
+                        if (pack.bundled) {
+                            Text("BUNDLED", color = EmeraldOk, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        } else if (pack.isInstalled) {
+                            Text("INSTALLED", color = EmeraldOk, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                            Text(
+                                "REMOVE",
+                                color = DeepTerracotta,
+                                fontSize = 10.sp,
+                                modifier = Modifier.clickable { vm.removeSamplePack(pack.id) }
+                            )
+                        } else if (pack.downloadUrl.isNotBlank()) {
+                            val downloadingThis = state.activePackDownloadId == pack.id
+                            Text(
+                                if (downloadingThis) "DOWNLOADING ${(state.packDownloadProgress * 100).toInt()}%" else "DOWNLOAD",
+                                color = SaffronGold,
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.clickable(enabled = state.activePackDownloadId == null) { vm.downloadSamplePack(pack) }
+                            )
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(6.dp))
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    onClick = { vm.refreshSamplePacks(silent = false) },
+                    enabled = !state.packsLoading,
+                    modifier = Modifier.weight(1f),
+                    colors = ButtonDefaults.buttonColors(containerColor = StudioSurface, contentColor = SoftCream)
+                ) { Text(strings.refreshPacks, fontSize = 10.sp) }
+                Button(
+                    onClick = {
+                        ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://yushala.vercel.app/contribute")))
+                    },
+                    modifier = Modifier.weight(1f),
+                    colors = ButtonDefaults.buttonColors(containerColor = SaffronGold, contentColor = Color(0xFF240905))
+                ) { Text(strings.contributeBtn, fontSize = 10.sp, fontWeight = FontWeight.Bold) }
+            }
+        }
+
         StudioCard(title = strings.aboutTitle) {
             val ctx = LocalContext.current
             val currentVer = remember(ctx) { AppUpdater.currentVersionName(ctx) }

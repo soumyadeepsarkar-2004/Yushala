@@ -78,6 +78,53 @@ class AcousticSampleBank {
     )
 
     private val harmoniumKeys = listOf("harm_g2", "harm_c3", "harm_f3", "harm_b3", "harm_d4", "harm_f4")
+    private val customHarmoniumKeys = java.util.concurrent.CopyOnWriteArrayList<String>()
+
+    /**
+     * Loads any downloaded community sample packs inside filesDir/packs/<id>/manifest.json
+     * (supporting both uncompressed PCM16 WAV and compressed Ogg Vorbis via Android MediaCodec).
+     */
+    fun loadInstalledPacks(packsRoot: java.io.File): Int {
+        if (!packsRoot.isDirectory) return 0
+        var count = 0
+        packsRoot.listFiles()?.filter { it.isDirectory }?.forEach { dir ->
+            val manifestFile = java.io.File(dir, "manifest.json")
+            if (!manifestFile.exists()) return@forEach
+            try {
+                val root = org.json.JSONObject(manifestFile.readText())
+                val instrument = root.optString("instrument", "").lowercase()
+                val arr = root.optJSONArray("samples") ?: return@forEach
+                for (i in 0 until arr.length()) {
+                    val o = arr.optJSONObject(i) ?: continue
+                    val key = o.optString("key", "").lowercase()
+                    val fileName = o.optString("file", "")
+                    val estHz = o.optDouble("estHz", 0.0)
+                    if (key.isBlank() || fileName.isBlank()) continue
+                    val f = java.io.File(dir, fileName)
+                    if (!f.exists()) continue
+                    val clip = if (f.extension.equals("wav", ignoreCase = true)) {
+                        decodePcm16Wav(f.readBytes(), estHz, estHz > 1.0, instrument == "tanpura")
+                    } else {
+                        SamplePackManager.decodeCompressedToMono(f)?.let { (pcm, sr) ->
+                            SampleClip(pcm, sr, estHz, estHz > 1.0, instrument == "tanpura")
+                        }
+                    }
+                    if (clip != null) {
+                        val fullKey = if (instrument == "harmonium") "pack_harm_${dir.name}_$key" else key
+                        clips[fullKey] = clip
+                        if (instrument == "harmonium" && clip.isPitched && !customHarmoniumKeys.contains(fullKey)) {
+                            customHarmoniumKeys.add(fullKey)
+                        }
+                        count++
+                    }
+                }
+            } catch (_: Exception) {
+                // Skip malformed pack gracefully
+            }
+        }
+        if (count > 0) loaded.set(true)
+        return count
+    }
 
     private val bolPools: Map<TablaBol, List<String>> = mapOf(
         TablaBol.DHA to listOf("dha_1", "dha_2", "dha_3"),
@@ -147,7 +194,8 @@ class AcousticSampleBank {
      */
     fun nearestHarmoniumClip(targetHz: Double): SampleClip? {
         if (targetHz <= 1.0) return null
-        val available = harmoniumKeys.mapNotNull { clips[it] }
+        val allKeys = harmoniumKeys + customHarmoniumKeys
+        val available = allKeys.mapNotNull { clips[it] }
         if (available.isEmpty()) return null
         return available.minByOrNull { abs(ln(targetHz / it.baseHz)) }
     }
