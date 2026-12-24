@@ -10,6 +10,7 @@ captures/
 .cxx/
 *.jks
 *.keystore
+keystore.properties
 
 # Backend local runtime data
 backend/data/

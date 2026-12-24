@@ -29,6 +29,7 @@ import com.yushala.app.data.TanpuraStringPreset
 import com.yushala.app.data.TempoFamily
 import com.yushala.app.data.YushalaUiState
 import com.yushala.app.data.defaultStringsFor
+import com.yushala.app.update.AppUpdater
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -105,6 +106,99 @@ class YushalaViewModel(application: Application) : AndroidViewModel(application)
         _uiState.update { it.copy(recordings = wavRecorder.listRecordings()) }
         viewModelScope.launch(Dispatchers.IO) {
             sampleBank.loadFromAssets(getApplication<Application>().assets)
+        }
+        checkForUpdates(manual = false)
+    }
+
+    fun checkForUpdates(manual: Boolean = true) {
+        if (_uiState.value.updateChecking) return
+        val currentVersion = AppUpdater.currentVersionName(getApplication())
+        _uiState.update {
+            it.copy(
+                updateChecking = true,
+                updateStatus = if (manual) "Checking GitHub Releases..." else it.updateStatus
+            )
+        }
+        viewModelScope.launch(Dispatchers.IO) {
+            val res = AppUpdater.checkLatestRelease(currentVersion)
+            res.fold(
+                onSuccess = { info ->
+                    if (info != null) {
+                        _uiState.update {
+                            it.copy(
+                                updateChecking = false,
+                                availableUpdate = info,
+                                updateStatus = "Update ${info.tagName} available",
+                                showUpdateDialog = manual,
+                                statusBanner = "Update ${info.tagName} ready — tap to install"
+                            )
+                        }
+                    } else {
+                        _uiState.update {
+                            it.copy(
+                                updateChecking = false,
+                                availableUpdate = null,
+                                updateStatus = if (manual) "You're up to date (v$currentVersion)" else it.updateStatus
+                            )
+                        }
+                    }
+                },
+                onFailure = { e ->
+                    _uiState.update {
+                        it.copy(
+                            updateChecking = false,
+                            updateStatus = if (manual) "Check failed: ${e.message}" else it.updateStatus
+                        )
+                    }
+                }
+            )
+        }
+    }
+
+    fun openUpdateDialog() {
+        if (_uiState.value.availableUpdate != null) {
+            _uiState.update { it.copy(showUpdateDialog = true) }
+        }
+    }
+
+    fun dismissUpdateDialog() {
+        _uiState.update { it.copy(showUpdateDialog = false) }
+    }
+
+    fun downloadAndInstallUpdate() {
+        val info = _uiState.value.availableUpdate ?: return
+        if (_uiState.value.updateDownloadProgress != null && _uiState.value.updateDownloadProgress!! < 1f) return
+        _uiState.update {
+            it.copy(updateDownloadProgress = 0.01f, updateStatus = "Downloading ${info.apkName}...")
+        }
+        viewModelScope.launch(Dispatchers.IO) {
+            val appCtx = getApplication<Application>()
+            val result = AppUpdater.downloadApk(appCtx, info) { progress ->
+                _uiState.update { it.copy(updateDownloadProgress = progress) }
+            }
+            result.fold(
+                onSuccess = { apkFile ->
+                    launch(Dispatchers.Main) {
+                        val launched = AppUpdater.launchInstaller(appCtx, apkFile)
+                        _uiState.update {
+                            it.copy(
+                                updateDownloadProgress = null,
+                                showUpdateDialog = false,
+                                updateStatus = if (launched) "Opening installer for ${info.tagName}" else "Allow 'Install unknown apps' then tap Install again",
+                                statusBanner = if (launched) "Installing ${info.tagName}" else "Enable 'Install unknown apps' to finish updating"
+                            )
+                        }
+                    }
+                },
+                onFailure = { e ->
+                    _uiState.update {
+                        it.copy(
+                            updateDownloadProgress = null,
+                            updateStatus = "Download failed: ${e.message}"
+                        )
+                    }
+                }
+            )
         }
     }
 

@@ -8,6 +8,8 @@ import java.nio.ByteOrder
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
+import kotlin.math.abs
+import kotlin.math.ln
 import kotlin.math.pow
 
 /**
@@ -65,8 +67,17 @@ class AcousticSampleBank {
         Meta("tin_1", "samples/tin_1.wav", 264.1, true, false),
         Meta("tin_2", "samples/tin_2.wav", 310.6, true, false),
         Meta("tun_1", "samples/tun_1.wav", 284.5, true, false),
-        Meta("tun_2", "samples/tun_2.wav", 222.7, true, false)
+        Meta("tun_2", "samples/tun_2.wav", 222.7, true, false),
+        // Real Indian Harmonium anchor reeds (G2..F4, 22.05 kHz mono PCM WAV)
+        Meta("harm_g2", "samples/harm_g2.wav", 98.00, true, true),
+        Meta("harm_c3", "samples/harm_c3.wav", 130.81, true, true),
+        Meta("harm_f3", "samples/harm_f3.wav", 174.61, true, false),
+        Meta("harm_b3", "samples/harm_b3.wav", 246.94, true, false),
+        Meta("harm_d4", "samples/harm_d4.wav", 293.66, true, false),
+        Meta("harm_f4", "samples/harm_f4.wav", 349.23, true, false)
     )
+
+    private val harmoniumKeys = listOf("harm_g2", "harm_c3", "harm_f3", "harm_b3", "harm_d4", "harm_f4")
 
     private val bolPools: Map<TablaBol, List<String>> = mapOf(
         TablaBol.DHA to listOf("dha_1", "dha_2", "dha_3"),
@@ -128,6 +139,17 @@ class AcousticSampleBank {
         val pool = listOf("manjeera_1", "manjeera_2")
         val idx = (manjeeraCounter.getAndIncrement() and Int.MAX_VALUE) % pool.size
         return clips[pool[idx]] ?: clips["manjeera_1"] ?: clips["manjeera_2"]
+    }
+
+    /**
+     * Picks the recorded Harmonium anchor reed closest in pitch (in log-frequency / semitone distance)
+     * so pitch-shifting stays subtle and natural across octaves.
+     */
+    fun nearestHarmoniumClip(targetHz: Double): SampleClip? {
+        if (targetHz <= 1.0) return null
+        val available = harmoniumKeys.mapNotNull { clips[it] }
+        if (available.isEmpty()) return null
+        return available.minByOrNull { abs(ln(targetHz / it.baseHz)) }
     }
 
     /**

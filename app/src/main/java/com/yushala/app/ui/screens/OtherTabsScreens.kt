@@ -27,6 +27,9 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import com.yushala.app.update.AppUpdater
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -473,9 +476,37 @@ fun SettingsTabScreen(state: YushalaUiState, vm: YushalaViewModel) {
             }
         }
 
+        StudioCard(title = "App Updates") {
+            val ctx = LocalContext.current
+            val currentVer = remember(ctx) { AppUpdater.currentVersionName(ctx) }
+            Text("Installed version: v$currentVer", color = WarmAmber, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            if (state.updateStatus != null) {
+                Text(state.updateStatus ?: "", color = MutedSand, fontSize = 11.sp)
+            }
+            Spacer(Modifier.height(6.dp))
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    onClick = { vm.checkForUpdates(manual = true) },
+                    enabled = !state.updateChecking && state.updateDownloadProgress == null,
+                    modifier = Modifier.weight(1f),
+                    colors = ButtonDefaults.buttonColors(containerColor = StudioSurface, contentColor = SoftCream)
+                ) { Text(if (state.updateChecking) "CHECKING..." else "CHECK UPDATES", fontSize = 11.sp) }
+                val upd = state.availableUpdate
+                if (upd != null) {
+                    Button(
+                        onClick = { vm.openUpdateDialog() },
+                        modifier = Modifier.weight(1f),
+                        colors = ButtonDefaults.buttonColors(containerColor = SaffronGold, contentColor = Color(0xFF240905))
+                    ) { Text("INSTALL ${upd.tagName}", fontSize = 11.sp, fontWeight = FontWeight.Bold) }
+                }
+            }
+        }
+
         StudioCard(title = "About Yushala") {
+            val ctx = LocalContext.current
+            val currentVer = remember(ctx) { AppUpdater.currentVersionName(ctx) }
             Text(
-                text = "Yushala v1.0 Pro — Free, complete Indian classical riyaz accompaniment app. 34 ragas + custom microtonal shruti editor, 22 taals, Tanpura 1 & 2, Tabla (Dayan + Bayan), Harmonium Lehra, Swarmandal, Vibraphone, Manjeera, real EQ/Reverb/Compressor/ADSR FX, live WAV session recording, custom loop recorder, USB/BT MIDI input, live Pitch Tuner, and full Cloud Backend sync.",
+                text = "Yushala v$currentVer — Free, open-source Hindustani riyaz studio. 112 ragas + custom microtonal shruti editor, 61 taals, hybrid MIT/ISC acoustic recordings (Tabla, Tanpura, Manjeera, Harmonium reeds) + stereo room reverb, Swarmandal, Vibraphone, per-instrument FX, live WAV session recording, custom loop recorder, USB/BT MIDI input, Pitch Tuner, dual Cloud/Supabase Auth sync, and one-tap GitHub Releases updates.",
                 color = MutedSand,
                 fontSize = 12.sp
             )

@@ -16,7 +16,7 @@
 
 ## Overview
 
-Yushala is an offline-first, zero-paywall Indian classical (*Hindustani riyaz*) accompaniment studio pairing bundled MIT-licensed acoustic recordings (`oormicreations/naad`) with real-time physical-modeling stereo DSP and room reverb — no proprietary sample packs, no ads, and no forced login.
+Yushala is an offline-first, zero-paywall Indian classical (*Hindustani riyaz*) accompaniment studio pairing bundled open-source acoustic recordings (MIT `oormicreations/naad` Tabla/Tanpura/Manjeera + ISC/MIT `midi-harmonium`/`harmonium-companion` multi-sampled Harmonium reeds) with real-time physical-modeling stereo DSP and room reverb — no proprietary sample packs, no ads, and no forced login.
 
 | Surface | Technology | Location | Live Link |
 | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Yushala is an offline-first, zero-paywall Indian classical (*Hindustani riyaz*) 
 - **Harmonium, Lehra, Swarmandal & Vibraphone** — Just Intonation (`Natural`) and Equal Tempered (`440/432 Hz`), bellows pumping, octave coupler, sustained chords, and 1–3 octave Swarmandal
 - **FX, Pitch Tuner, WAV & MIDI** — Per-instrument FX routing (EQ, Reverb, Compressor, ADSR), live mic autocorrelation Pitch Tuner, 44.1 kHz mic-mixed stereo `.wav` recording saved locally on-device, and USB/Bluetooth MIDI input
 - **Optional Free Cloud Sync** — Zero login needed for offline play; sign in anytime to back up sessions, custom ragas, and custom loops to Supabase Postgres or pull community presets
-- **Localization** — English, Hindi, and French UI strings plus Indian sargam and Western notation
+- **Localization & In-App Updates** — English, Hindi, and French UI strings, Indian sargam and Western notation, plus one-tap signed APK updates directly from GitHub Releases (Settings → App Updates)
 
 ## Documentation
 

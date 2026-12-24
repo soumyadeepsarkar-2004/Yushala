@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -120,7 +121,13 @@ private fun YushalaRoot(vm: YushalaViewModel = viewModel()) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(SaffronGold)
-                    .clickable { vm.clearBanner() }
+                    .clickable {
+                        if (state.availableUpdate != null && (state.statusBanner ?: "").contains("Update")) {
+                            vm.openUpdateDialog()
+                        } else {
+                            vm.clearBanner()
+                        }
+                    }
                     .padding(horizontal = 12.dp, vertical = 5.dp)
             ) {
                 Text(
@@ -225,6 +232,57 @@ private fun YushalaRoot(vm: YushalaViewModel = viewModel()) {
             text = { Text(strings.aboutBody, color = Color.White, fontSize = 13.sp) },
             confirmButton = {
                 TextButton(onClick = { showAboutDialog = false }) { Text(strings.close, color = SaffronGold) }
+            }
+        )
+    }
+
+    val pendingUpdate = state.availableUpdate
+    if (state.showUpdateDialog && pendingUpdate != null) {
+        val progress = state.updateDownloadProgress
+        val sizeMb = pendingUpdate.apkSizeBytes / (1024.0 * 1024.0)
+        AlertDialog(
+            onDismissRequest = { if (progress == null) vm.dismissUpdateDialog() },
+            containerColor = StudioCard,
+            title = { Text("Update ${pendingUpdate.tagName} Available", color = WarmAmber, fontWeight = FontWeight.Bold) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = if (sizeMb > 0.1) "Size: ${"%.1f".format(sizeMb)} MB • Keeps all sessions, ragas, and recordings."
+                        else "Downloads signed APK and opens Android's updater.",
+                        color = SaffronGold,
+                        fontSize = 12.sp
+                    )
+                    if (pendingUpdate.releaseNotes.isNotBlank()) {
+                        Text(
+                            text = pendingUpdate.releaseNotes.take(420),
+                            color = Color.White,
+                            fontSize = 11.sp
+                        )
+                    }
+                    if (progress != null) {
+                        LinearProgressIndicator(
+                            progress = { progress },
+                            modifier = Modifier.fillMaxWidth(),
+                            color = SaffronGold
+                        )
+                        Text(
+                            text = "Downloading ${(progress * 100).roundToInt()}%...",
+                            color = Color.LightGray,
+                            fontSize = 11.sp
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    enabled = progress == null,
+                    onClick = { vm.downloadAndInstallUpdate() }
+                ) { Text(if (progress == null) "DOWNLOAD & INSTALL" else "DOWNLOADING...", color = SaffronGold) }
+            },
+            dismissButton = {
+                if (progress == null) {
+                    TextButton(onClick = { vm.dismissUpdateDialog() }) { Text("LATER", color = Color.LightGray) }
+                }
             }
         )
     }

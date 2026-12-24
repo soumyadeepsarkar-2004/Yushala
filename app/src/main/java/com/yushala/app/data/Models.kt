@@ -331,7 +331,12 @@ data class YushalaUiState(
     val cloudDisplayName: String? = null,
     val cloudLoading: Boolean = false,
     val communityItems: List<CloudCommunityItem> = emptyList(),
-    val statusBanner: String? = null
+    val statusBanner: String? = null,
+    val availableUpdate: com.yushala.app.update.UpdateInfo? = null,
+    val updateChecking: Boolean = false,
+    val updateDownloadProgress: Float? = null,
+    val updateStatus: String? = null,
+    val showUpdateDialog: Boolean = false
 ) {
     val activeRaga: RagaDef get() = ragas.firstOrNull { it.id == activeRagaId } ?: ragas.first()
     val activeTaal: TaalDef get() = taals.firstOrNull { it.id == activeTaalId } ?: taals.first()

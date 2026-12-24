@@ -188,15 +188,47 @@ class YushalaAudioEngine(
         val swara = Swara.fromSemitone(semitoneOffset)
         val cents = s.activeRaga.swaraCents[swara] ?: 0
         val freq = s.rootFreqHz * intervalRatio(semitoneOffset, cents, s.scaleMode)
-        activeVoices.add(
-            HarmoniumVoice(
-                freqHz = freq,
-                gain = s.harmoniumVolume * 0.42f,
-                durationSec = durationSec,
-                sustain = s.harmoniumSustain,
-                pan = s.harmoniumPan
+        spawnHarmoniumNote(freq, s.harmoniumVolume * 0.44f, durationSec, s.harmoniumSustain, s.harmoniumPan)
+    }
+
+    private fun spawnHarmoniumNote(
+        freqHz: Double,
+        gain: Float,
+        durationSec: Float,
+        sustain: Float,
+        pan: Float
+    ) {
+        val clip = sampleBank?.nearestHarmoniumClip(freqHz)
+        if (clip != null) {
+            val rate = sampleBank.computePlaybackRate(
+                clip = clip,
+                targetHz = freqHz,
+                outputSampleRate = SAMPLE_RATE,
+                foldOctave = false,
+                minRate = 0.20,
+                maxRate = 1.85
             )
-        )
+            activeVoices.add(
+                SampledHarmoniumVoice(
+                    clip = clip,
+                    playbackRate = rate,
+                    gain = gain * 1.18f,
+                    durationSec = durationSec,
+                    sustain = sustain,
+                    pan = pan
+                )
+            )
+        } else {
+            activeVoices.add(
+                HarmoniumVoice(
+                    freqHz = freqHz,
+                    gain = gain,
+                    durationSec = durationSec,
+                    sustain = sustain,
+                    pan = pan
+                )
+            )
+        }
     }
 
     fun triggerSwarmandalStrum(ascending: Boolean = true) {
@@ -489,14 +521,12 @@ class YushalaAudioEngine(
                 val cents = s.activeRaga.swaraCents[swara] ?: 0
                 val freq = rootHz * intervalRatio(deg, cents, s.scaleMode)
                 val beatSec = (60.0 / s.bpm.coerceIn(20, 340)).toFloat()
-                activeVoices.add(
-                    HarmoniumVoice(
-                        freqHz = freq,
-                        gain = s.harmoniumVolume * (if (isSam) 0.34f else 0.26f),
-                        durationSec = beatSec * 0.94f,
-                        sustain = s.harmoniumSustain,
-                        pan = s.harmoniumPan
-                    )
+                spawnHarmoniumNote(
+                    freqHz = freq,
+                    gain = s.harmoniumVolume * (if (isSam) 0.36f else 0.28f),
+                    durationSec = beatSec * 0.94f,
+                    sustain = s.harmoniumSustain,
+                    pan = s.harmoniumPan
                 )
             }
 
@@ -851,7 +881,61 @@ class YushalaAudioEngine(
     }
 
     /**
-     * Triple-reed detuned Harmonium voice with wood-box warmth filter and subtle bellows breath.
+     * Plays a real recorded Indian Harmonium anchor reed resampled cleanly to the exact target frequency,
+     * with seamless equal-power sustain looping for long vilambit notes and subtle bellows swell.
+     */
+    private class SampledHarmoniumVoice(
+        private val clip: AcousticSampleBank.SampleClip,
+        private val playbackRate: Double,
+        private val gain: Float,
+        durationSec: Float,
+        private val sustain: Float,
+        override val pan: Float
+    ) : Voice {
+        override val instrumentId: InstrumentId = InstrumentId.HARMONIUM
+        private var age = 0
+        private var pos = 0.0
+        private val maxAge = (SAMPLE_RATE * durationSec.coerceAtLeast(0.18f)).toInt()
+        private val pcm = clip.pcm
+        private val loopStart = (pcm.size * 0.26).toInt().coerceAtLeast(0)
+        private val loopEnd = (pcm.size * 0.88).toInt().coerceAtMost(pcm.size - 2)
+        private val xfade = (pcm.size * 0.08).toInt().coerceAtLeast(128)
+        private var boxLp = 0f
+        override val done: Boolean get() = age >= maxAge
+
+        override fun nextSample(): Float {
+            val t = age.toDouble() / SAMPLE_RATE
+            val total = maxAge.toDouble() / SAMPLE_RATE
+            val attack = (t / 0.032).coerceIn(0.0, 1.0)
+            val release = ((total - t) / (0.08 + sustain * 0.22)).coerceIn(0.0, 1.0)
+            val env = (attack * release).toFloat()
+            val bellows = (0.95 + 0.05 * sin(TWO_PI * 2.1 * t)).toFloat()
+
+            if (pos >= loopEnd) {
+                pos = loopStart + (pos - loopEnd)
+            }
+            val idx = pos.toInt().coerceIn(0, pcm.size - 2)
+            val frac = (pos - idx).toFloat()
+            var s = pcm[idx] + (pcm[idx + 1] - pcm[idx]) * frac
+            // Equal-power crossfade near loop end back into loopStart for click-free sustains
+            if (idx >= loopEnd - xfade && loopStart + xfade < pcm.size) {
+                val progress = ((idx - (loopEnd - xfade)).toFloat() / xfade).coerceIn(0f, 1f)
+                val wrapIdx = (loopStart - xfade + (idx - (loopEnd - xfade))).coerceIn(0, pcm.size - 2)
+                val wrapS = pcm[wrapIdx]
+                val gOut = cos(progress * (PI.toFloat() * 0.5f))
+                val gIn = sin(progress * (PI.toFloat() * 0.5f))
+                s = s * gOut + wrapS * gIn
+            }
+            // Subtle cabinet warmth smoothing prevents aliasing artifacts on upward shifts
+            boxLp += 0.42f * (s - boxLp)
+            pos += playbackRate
+            age++
+            return boxLp * bellows * env * gain
+        }
+    }
+
+    /**
+     * Triple-reed detuned Harmonium fallback voice with wood-box warmth filter and subtle bellows breath.
      */
     private class HarmoniumVoice(
         private val freqHz: Double,

@@ -56,4 +56,12 @@ class AcousticSampleBankTest {
         assertEquals(0.5f, bank.sampleLoopLinear(pcm, 0.5), 0.001f)
         assertEquals(-0.5f, bank.sampleLoopLinear(pcm, 3.5), 0.001f)
     }
+
+    @Test
+    fun harmonium22kAnchorComputesExactPlaybackRateWithoutOctaveFolding() {
+        val bank = AcousticSampleBank()
+        val harmC3 = AcousticSampleBank.SampleClip(FloatArray(16), 22050, 130.81, true, true)
+        val rateCSharp3 = bank.computePlaybackRate(harmC3, 138.59, 44100, foldOctave = false, minRate = 0.20, maxRate = 1.85)
+        assertEquals((138.59 / 130.81) * 0.5, rateCSharp3, 0.002)
+    }
 }

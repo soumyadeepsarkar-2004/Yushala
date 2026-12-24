@@ -149,7 +149,7 @@
         </table>
       </div>
       <p>
-        <code>GET /api/health</code> performs a lightweight read against <code>yushala_community_items</code> (throttled to once every 5 minutes, or forced via <code>?db=1</code>) and returns <code>supabasePing</code> plus <code>lastSupabasePingAt</code>. Note that GitHub Actions free <code>schedule</code> triggers can be delayed by 2 to 6 hours under runner load; to eliminate Render free-tier 15-minute cold starts completely, point a free external monitor (such as cron-job.org or UptimeRobot) at <code>/api/health</code> every 10 minutes.
+        <code>GET /api/health</code> performs a lightweight read against <code>yushala_community_items</code> (throttled to once every 5 minutes, or forced via <code>?db=1</code>) and returns <code>supabasePing</code> plus <code>lastSupabasePingAt</code>. A live <strong>cron-job.org</strong> monitor pings <code>/api/health</code> every 10 minutes (keeping Render free tier warm 24/7 while keeping Supabase Postgres active), backed up by <code>.github/workflows/keep-alive.yml</code>.
       </p>
 
       <h2 id="android-build">Build the Android APK</h2>
@@ -158,7 +158,7 @@
 cd Yushala
 ./gradlew testDebugUnitTest assembleDebug</code></pre>
       <p>
-        The output APK is written to <code>app/build/outputs/apk/debug/app-debug.apk</code>.
+        The debug APK is written to <code>app/build/outputs/apk/debug/app-debug.apk</code>. To build a signed release APK, create a local <code>keystore.properties</code> file (gitignored) pointing at your <code>.jks</code> keystore and run <code>./gradlew assembleRelease</code>. Installed releases include a built-in GitHub Releases updater (<strong>Settings &rarr; App Updates</strong>) that downloads new signed APKs via <code>FileProvider</code> and upgrades in place without losing local sessions, custom ragas, or WAV recordings.
       </p>
 
       <h2 id="self-host">Self-host the backend</h2>
