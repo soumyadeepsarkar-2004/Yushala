@@ -13,7 +13,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <button class="menu-btn" type="button" onclick="document.getElementById('sb').classList.toggle('open')">Menu</button>
+      <button class="menu-btn" type="button">Menu</button>
       <a class="brand" href="index.html">
         <img src="assets/yushala-logo.svg" alt="Yushala" />
         <span>Yushala</span>
@@ -21,12 +21,13 @@
       <span class="brand-sep">/</span>
       <span class="brand-sub">Docs</span>
     </div>
-    <nav class="topbar-links">
+    <nav class="topbar-links" aria-label="External links">
       <a href="https://yushala.vercel.app">Web App</a>
       <a href="https://yushala-cloud-backend.onrender.com/api/health">API Health</a>
       <a href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">Releases</a>
       <a href="https://github.com/soumyadeepsarkar-2004/Yushala">GitHub</a>
     </nav>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <div class="shell">
@@ -37,24 +38,32 @@
         <a class="nav-link" href="index.html#architecture">Architecture map</a>
         <a class="nav-link" href="index.html#repository">Repository layout</a>
         <a class="nav-link" href="index.html#offline-model">Offline-first model</a>
+        <a class="nav-link" href="index.html#quick-links">Quick links</a>
       </div>
       <div class="nav-group">
         <div class="nav-group-title">Audio and DSP</div>
         <a class="nav-link" href="instruments.html">Engine overview</a>
         <a class="nav-link" href="instruments.html#tuning">Just intonation ratios</a>
         <a class="nav-link" href="instruments.html#instruments">Instrument synthesis</a>
+        <a class="nav-link" href="instruments.html#catalogs">Catalogs and localization</a>
         <a class="nav-link" href="instruments.html#recording">Tuner, WAV and MIDI</a>
       </div>
       <div class="nav-group">
         <div class="nav-group-title">Backend and build</div>
         <a class="nav-link active" href="guide.html">REST API reference</a>
+        <a class="nav-link" href="#dual-auth">Dual auth flow</a>
         <a class="nav-link" href="#schema">Supabase schema</a>
+        <a class="nav-link" href="#env-vars">Env vars and keep-alive</a>
         <a class="nav-link" href="#android-build">Build the Android APK</a>
         <a class="nav-link" href="#self-host">Self-host backend</a>
+        <a class="nav-link" href="#troubleshooting">Troubleshooting</a>
       </div>
       <div class="nav-group">
         <div class="nav-group-title">Community</div>
         <a class="nav-link" href="contributing.html">Contributing guide</a>
+        <a class="nav-link" href="contributing.html#how-built">How it is built</a>
+        <a class="nav-link" href="contributing.html#workflow">PR workflow</a>
+        <a class="nav-link" href="contributing.html#standards">Coding standards</a>
       </div>
     </aside>
 
@@ -62,7 +71,7 @@
       <div class="crumb"><a class="inline" href="index.html">Docs</a> / Backend API &amp; Build Guide</div>
       <h1>Backend API and build guide</h1>
       <p class="lead">
-        Complete REST API reference for <code>backend/server.js</code>, Supabase Postgres schema documentation, and local Android / web build instructions.
+        Complete REST API reference for <code>backend/server.js</code>, dual auth verification, Supabase Postgres schema, environment variables, and local build instructions.
       </p>
 
       <h2 id="api">REST API reference</h2>
@@ -97,6 +106,15 @@
         </table>
       </div>
 
+      <h2 id="dual-auth">Dual auth flow</h2>
+      <p>
+        In the Android Cloud tab, users can switch between <strong>Yushala Cloud</strong> and <strong>Supabase Auth</strong> (with sign-in, account creation, password reset, and show/hide password eye toggle):
+      </p>
+      <ul>
+        <li><strong>Yushala Cloud (2-part HMAC token):</strong> Passwords are salted and hashed with Node.js <code>scryptSync</code>; tokens are signed with <code>TOKEN_SECRET</code> and verified with <code>crypto.timingSafeEqual</code>.</li>
+        <li><strong>Supabase Auth (3-part JWT):</strong> Android calls Supabase <code>/auth/v1/signup</code>, <code>/auth/v1/token?grant_type=password</code>, or <code>/auth/v1/recover</code> using the public <code>anon</code> key. When sent to Render, <code>server.js</code> verifies the JWT against <code>${SUPABASE_URL}/auth/v1/user</code> and auto-provisions the matching row in <code>yushala_users</code>.</li>
+      </ul>
+
       <h2 id="schema">Supabase Postgres schema</h2>
       <p>
         Apply <code>backend/supabase-schema.sql</code> in the Supabase SQL Editor. All six tables enable Row Level Security so clients never query Postgres directly:
@@ -109,6 +127,27 @@
         <li><code>yushala_backups</code> — latest full JSON snapshot per account.</li>
         <li><code>yushala_community_items</code> — public community presets and shared loops.</li>
       </ul>
+
+      <h2 id="env-vars">Environment variables and keep-alive</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Variable</th>
+              <th>Where set</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>PORT</code></td><td>Render</td><td>HTTP listen port (defaults to <code>8787</code>).</td></tr>
+            <tr><td><code>DATA_DIR</code></td><td>Render / local</td><td>Directory for fallback local JSON cache (<code>yushala-db.json</code>).</td></tr>
+            <tr><td><code>TOKEN_SECRET</code></td><td>Render</td><td>Secret used for HMAC bearer token signing.</td></tr>
+            <tr><td><code>SUPABASE_URL</code></td><td>Render</td><td>Project URL; enables Supabase mode together with service key.</td></tr>
+            <tr><td><code>SUPABASE_SERVICE_ROLE_KEY</code></td><td>Render (secret)</td><td>Server-only PostgREST and JWT verification key. Never ship in client apps.</td></tr>
+            <tr><td><code>YUSHALA_HEALTH_URL</code></td><td>GitHub Actions</td><td>Target URL pinged by <code>.github/workflows/keep-alive.yml</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2 id="android-build">Build the Android APK</h2>
       <p>Requires JDK 17 and Android SDK configured in <code>local.properties</code>:</p>
@@ -131,19 +170,31 @@ node backend/server.js</code></pre>
         Run smoke tests against a local or staging instance with <code>node backend/test-api.js</code>.
       </p>
 
+      <h2 id="troubleshooting">Troubleshooting</h2>
+      <ul>
+        <li><strong>Gradle says <code>JAVA_HOME is set to an invalid directory</code>:</strong> Point <code>JAVA_HOME</code> to JDK 17 (for example, Eclipse Temurin 17) before running <code>gradlew</code>.</li>
+        <li><strong>First cloud call feels slow:</strong> Render free web services spin down after 15 minutes idle and take up to ~60 seconds to wake; <code>keep-alive.yml</code> mitigates this automatically.</li>
+        <li><strong><code>storage</code> reads <code>json</code> instead of <code>supabase</code>:</strong> Confirm both <code>SUPABASE_URL</code> and <code>SUPABASE_SERVICE_ROLE_KEY</code> are set in Render Environment settings and redeploy.</li>
+        <li><strong>WAV recording has no voice:</strong> Grant Android microphone permission and check the Mic Monitor Level slider; without permission, Yushala falls back cleanly to accompaniment-only recording.</li>
+      </ul>
+
       <footer class="doc-footer">
         <a class="inline" href="instruments.html">Previous: Audio engine and DSP</a>
-        <a class="inline" href="https://yushala.vercel.app">Open web studio</a>
+        <a class="inline" href="contributing.html">Next: Contributing guide</a>
       </footer>
     </main>
 
     <aside class="toc" aria-label="On this page">
       <div class="toc-title">On this page</div>
       <a href="#api">REST API reference</a>
+      <a href="#dual-auth">Dual auth flow</a>
       <a href="#schema">Supabase schema</a>
+      <a href="#env-vars">Env vars and keep-alive</a>
       <a href="#android-build">Build the Android APK</a>
       <a href="#self-host">Self-host backend</a>
+      <a href="#troubleshooting">Troubleshooting</a>
     </aside>
   </div>
+  <script src="docs.js" defer></script>
 </body>
 </html>

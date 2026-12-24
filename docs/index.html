@@ -14,7 +14,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <button class="menu-btn" type="button" onclick="document.getElementById('sb').classList.toggle('open')">Menu</button>
+      <button class="menu-btn" type="button">Menu</button>
       <a class="brand" href="index.html">
         <img src="assets/yushala-logo.svg" alt="Yushala" />
         <span>Yushala</span>
@@ -28,6 +28,7 @@
       <a href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">Releases</a>
       <a href="https://github.com/soumyadeepsarkar-2004/Yushala">GitHub</a>
     </nav>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <div class="shell">
@@ -38,24 +39,32 @@
         <a class="nav-link" href="#architecture">Architecture map</a>
         <a class="nav-link" href="#repository">Repository layout</a>
         <a class="nav-link" href="#offline-model">Offline-first model</a>
+        <a class="nav-link" href="#quick-links">Quick links</a>
       </div>
       <div class="nav-group">
         <div class="nav-group-title">Audio and DSP</div>
         <a class="nav-link" href="instruments.html">Engine overview</a>
         <a class="nav-link" href="instruments.html#tuning">Just intonation ratios</a>
         <a class="nav-link" href="instruments.html#instruments">Instrument synthesis</a>
+        <a class="nav-link" href="instruments.html#catalogs">Catalogs and localization</a>
         <a class="nav-link" href="instruments.html#recording">Tuner, WAV and MIDI</a>
       </div>
       <div class="nav-group">
         <div class="nav-group-title">Backend and build</div>
         <a class="nav-link" href="guide.html">REST API reference</a>
+        <a class="nav-link" href="guide.html#dual-auth">Dual auth flow</a>
         <a class="nav-link" href="guide.html#schema">Supabase schema</a>
+        <a class="nav-link" href="guide.html#env-vars">Env vars and keep-alive</a>
         <a class="nav-link" href="guide.html#android-build">Build the Android APK</a>
         <a class="nav-link" href="guide.html#self-host">Self-host backend</a>
+        <a class="nav-link" href="guide.html#troubleshooting">Troubleshooting</a>
       </div>
       <div class="nav-group">
         <div class="nav-group-title">Community</div>
         <a class="nav-link" href="contributing.html">Contributing guide</a>
+        <a class="nav-link" href="contributing.html#how-built">How it is built</a>
+        <a class="nav-link" href="contributing.html#workflow">PR workflow</a>
+        <a class="nav-link" href="contributing.html#standards">Coding standards</a>
       </div>
     </aside>
 
@@ -70,11 +79,11 @@
       <div class="doc-grid">
         <a class="doc-card" href="instruments.html">
           <strong>Audio engine and DSP</strong>
-          <span>44.1 kHz synthesis, just intonation ratios, jawari modulation, WAV recording, and MIDI.</span>
+          <span>44.1 kHz synthesis, just intonation ratios, catalogs, localization, WAV recording, and MIDI.</span>
         </a>
         <a class="doc-card" href="guide.html">
           <strong>Backend API and build guide</strong>
-          <span>REST endpoints, Supabase Postgres schema, Gradle APK compilation, and deployment.</span>
+          <span>REST endpoints, dual auth, Supabase Postgres schema, env vars, APK builds, and troubleshooting.</span>
         </a>
       </div>
 
@@ -113,13 +122,20 @@
             </tr>
             <tr>
               <td><strong>Docs Portal</strong></td>
-              <td>Static HTML/CSS (GitHub Pages)</td>
+              <td>Static HTML/CSS/JS (GitHub Pages)</td>
               <td><code>docs/</code></td>
               <td><a class="inline" href="https://soumyadeepsarkar-2004.github.io/Yushala/">GitHub Pages</a></td>
             </tr>
           </tbody>
         </table>
       </div>
+
+      <pre><code>Android App (offline DSP, local .wav)
+   └─ optional JSON sync ─► Render Node.js API (HMAC or Supabase JWT)
+                               └─ PostgREST (service_role) ─► Supabase Postgres (6 RLS tables)
+
+GitHub Actions keep-alive ──► pings Render /api/health to prevent free-tier spin-down
+Next.js 15 Web Studio (Vercel) ──► browser Web Audio API + live /api/health fetch</code></pre>
 
       <h2 id="repository">Repository layout</h2>
       <pre><code>Yushala/
@@ -136,6 +152,7 @@
 ├── web/                     # Next.js 15 flagship website deployed to Vercel
 │   └── src/                 # /, /ragas, /taals, /instruments, /guide, /cloud
 ├── docs/                    # Technical documentation portal served by GitHub Pages
+├── brag-output/             # Promo video templates (16:9 + 9:16 Reel) and renderer
 └── .github/workflows/       # Scheduled keep-alive ping for Render and Supabase</code></pre>
 
       <h2 id="offline-model">Offline-first model</h2>
@@ -170,5 +187,6 @@
       <a href="#quick-links">Quick links</a>
     </aside>
   </div>
+  <script src="docs.js" defer></script>
 </body>
 </html>

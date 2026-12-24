@@ -13,7 +13,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <button class="menu-btn" type="button" onclick="document.getElementById('sb').classList.toggle('open')">Menu</button>
+      <button class="menu-btn" type="button">Menu</button>
       <a class="brand" href="index.html">
         <img src="assets/yushala-logo.svg" alt="Yushala" />
         <span>Yushala</span>
@@ -21,12 +21,13 @@
       <span class="brand-sep">/</span>
       <span class="brand-sub">Docs</span>
     </div>
-    <nav class="topbar-links">
+    <nav class="topbar-links" aria-label="External links">
       <a href="https://yushala.vercel.app">Web App</a>
       <a href="https://yushala-cloud-backend.onrender.com/api/health">API Health</a>
       <a href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">Releases</a>
       <a href="https://github.com/soumyadeepsarkar-2004/Yushala">GitHub</a>
     </nav>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <div class="shell">
@@ -37,26 +38,32 @@
         <a class="nav-link" href="index.html#architecture">Architecture map</a>
         <a class="nav-link" href="index.html#repository">Repository layout</a>
         <a class="nav-link" href="index.html#offline-model">Offline-first model</a>
+        <a class="nav-link" href="index.html#quick-links">Quick links</a>
       </div>
       <div class="nav-group">
         <div class="nav-group-title">Audio and DSP</div>
         <a class="nav-link" href="instruments.html">Engine overview</a>
         <a class="nav-link" href="instruments.html#tuning">Just intonation ratios</a>
         <a class="nav-link" href="instruments.html#instruments">Instrument synthesis</a>
+        <a class="nav-link" href="instruments.html#catalogs">Catalogs and localization</a>
         <a class="nav-link" href="instruments.html#recording">Tuner, WAV and MIDI</a>
       </div>
       <div class="nav-group">
         <div class="nav-group-title">Backend and build</div>
         <a class="nav-link" href="guide.html">REST API reference</a>
+        <a class="nav-link" href="guide.html#dual-auth">Dual auth flow</a>
         <a class="nav-link" href="guide.html#schema">Supabase schema</a>
+        <a class="nav-link" href="guide.html#env-vars">Env vars and keep-alive</a>
         <a class="nav-link" href="guide.html#android-build">Build the Android APK</a>
         <a class="nav-link" href="guide.html#self-host">Self-host backend</a>
+        <a class="nav-link" href="guide.html#troubleshooting">Troubleshooting</a>
       </div>
       <div class="nav-group">
         <div class="nav-group-title">Community</div>
         <a class="nav-link active" href="contributing.html">Contributing guide</a>
         <a class="nav-link" href="#how-built">How it is built</a>
         <a class="nav-link" href="#workflow">PR workflow</a>
+        <a class="nav-link" href="#standards">Coding standards</a>
       </div>
     </aside>
 
@@ -64,7 +71,7 @@
       <div class="crumb"><a class="inline" href="index.html">Docs</a> / Contributing</div>
       <h1>Contributing and system design</h1>
       <p class="lead">
-        How Yushala is engineered end to end across Android, Next.js, Node.js, and Supabase Postgres — and how to contribute cleanly.
+        How Yushala is engineered end to end across Android, Next.js, Node.js, and Supabase Postgres, and how to contribute cleanly.
       </p>
 
       <h2 id="how-built">How the entire platform is built</h2>
@@ -72,8 +79,9 @@
         <li><strong>Android Studio (<code>app/</code>):</strong> 20 Kotlin files using Jetpack Compose + Material 3, pure 44.1 kHz stereo <code>AudioTrack</code> synthesis, offline-first persistence in <code>SessionStore.kt</code>, real-time pitch autocorrelation (<code>PitchDetector.kt</code>), mic-mixed WAV capture (<code>SessionWavRecorder.kt</code>), USB/BT MIDI routing, and English/Hindi/French UI strings (<code>Strings.kt</code>).</li>
         <li><strong>Catalog data:</strong> 112 ragas (<code>RagaCatalog.kt</code>) and 61 taals (<code>TaalCatalog.kt</code>) tested by <code>MusicMathTest</code> and extracted into <code>web/src/data/</code> so web and Android share identical source data.</li>
         <li><strong>Web studio (<code>web/</code>):</strong> Next.js 15 App Router deployed to Vercel at <a class="inline" href="https://yushala.vercel.app">yushala.vercel.app</a> using Hallmark&apos;s Kiln darkroom tokens (Boska + Geist), cursor-reactive Tanpura canvas, and live Web Audio API synthesis using the exact Kotlin just intonation ratios.</li>
-        <li><strong>Cloud backend (<code>backend/</code>):</strong> Zero-dependency Node.js <code>http</code> API running on Render Docker free tier with automatic Supabase PostgREST persistence across 6 RLS-enabled tables (falling back to local JSON if env vars are absent).</li>
-        <li><strong>Documentation (<code>docs/</code>):</strong> Static zero-build technical docs portal hosted strictly via GitHub Pages.</li>
+        <li><strong>Cloud backend (<code>backend/</code>):</strong> Zero-dependency Node.js <code>http</code> API running on Render Docker free tier with automatic Supabase PostgREST persistence across 6 RLS-enabled tables and dual HMAC / Supabase JWT verification.</li>
+        <li><strong>Promo media (<code>brag-output/</code>):</strong> HTML/Playwright/FFmpeg motion-graphics templates generating 16:9 landscape MP4/GIF previews and 9:16 vertical Reels without version numbers.</li>
+        <li><strong>Documentation (<code>docs/</code>):</strong> Static zero-build technical docs portal hosted strictly via GitHub Pages with smooth sliding active navigation and scroll-spy.</li>
       </ul>
 
       <h2 id="workflow">Pull request workflow</h2>
@@ -89,7 +97,10 @@ node --check backend/server.js
 node backend/test-api.js
 
 # Web production build
-cd web &amp;&amp; npm run build</code></pre>
+cd web &amp;&amp; npm run build
+
+# Re-render promo media (requires Playwright + FFmpeg)
+python brag-output/render_all.py</code></pre>
         </li>
         <li>Never commit secrets, <code>.env</code> files, keystores, <code>node_modules/</code>, or <code>.next/</code> build outputs.</li>
         <li>Open a PR explaining what changed, why, and which checks you ran.</li>
@@ -99,6 +110,7 @@ cd web &amp;&amp; npm run build</code></pre>
       <ul>
         <li><strong>Audio accuracy:</strong> New ragas must define valid <code>aroha</code>, <code>avaroha</code>, <code>vadi</code>, <code>samvadi</code>, <code>thaat</code>, and <code>defaultTanpura</code>. New taals must match <code>bols.size == matras</code> and <code>vibhags.sum() == matras</code>.</li>
         <li><strong>Privacy:</strong> Keep <code>.wav</code> audio recordings local on-device. Do not upload raw user audio to cloud sync tables.</li>
+        <li><strong>Security:</strong> Keep <code>SUPABASE_SERVICE_ROLE_KEY</code> strictly on the backend server. Only the public <code>anon</code> key belongs in client code, protected by Row Level Security.</li>
         <li><strong>Clean-room rule:</strong> All code, DSP algorithms, UI layouts, and SVG assets must be original and free of proprietary samples or trademarks.</li>
       </ul>
 
@@ -115,5 +127,6 @@ cd web &amp;&amp; npm run build</code></pre>
       <a href="#standards">Coding standards</a>
     </aside>
   </div>
+  <script src="docs.js" defer></script>
 </body>
 </html>

@@ -13,7 +13,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <button class="menu-btn" type="button" onclick="document.getElementById('sb').classList.toggle('open')">Menu</button>
+      <button class="menu-btn" type="button">Menu</button>
       <a class="brand" href="index.html">
         <img src="assets/yushala-logo.svg" alt="Yushala" />
         <span>Yushala</span>
@@ -21,12 +21,13 @@
       <span class="brand-sep">/</span>
       <span class="brand-sub">Docs</span>
     </div>
-    <nav class="topbar-links">
+    <nav class="topbar-links" aria-label="External links">
       <a href="https://yushala.vercel.app">Web App</a>
       <a href="https://yushala-cloud-backend.onrender.com/api/health">API Health</a>
       <a href="https://github.com/soumyadeepsarkar-2004/Yushala/releases/latest">Releases</a>
       <a href="https://github.com/soumyadeepsarkar-2004/Yushala">GitHub</a>
     </nav>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <div class="shell">
@@ -37,24 +38,32 @@
         <a class="nav-link" href="index.html#architecture">Architecture map</a>
         <a class="nav-link" href="index.html#repository">Repository layout</a>
         <a class="nav-link" href="index.html#offline-model">Offline-first model</a>
+        <a class="nav-link" href="index.html#quick-links">Quick links</a>
       </div>
       <div class="nav-group">
         <div class="nav-group-title">Audio and DSP</div>
         <a class="nav-link active" href="instruments.html">Engine overview</a>
         <a class="nav-link" href="#tuning">Just intonation ratios</a>
         <a class="nav-link" href="#instruments">Instrument synthesis</a>
+        <a class="nav-link" href="#catalogs">Catalogs and localization</a>
         <a class="nav-link" href="#recording">Tuner, WAV and MIDI</a>
       </div>
       <div class="nav-group">
         <div class="nav-group-title">Backend and build</div>
         <a class="nav-link" href="guide.html">REST API reference</a>
+        <a class="nav-link" href="guide.html#dual-auth">Dual auth flow</a>
         <a class="nav-link" href="guide.html#schema">Supabase schema</a>
+        <a class="nav-link" href="guide.html#env-vars">Env vars and keep-alive</a>
         <a class="nav-link" href="guide.html#android-build">Build the Android APK</a>
         <a class="nav-link" href="guide.html#self-host">Self-host backend</a>
+        <a class="nav-link" href="guide.html#troubleshooting">Troubleshooting</a>
       </div>
       <div class="nav-group">
         <div class="nav-group-title">Community</div>
         <a class="nav-link" href="contributing.html">Contributing guide</a>
+        <a class="nav-link" href="contributing.html#how-built">How it is built</a>
+        <a class="nav-link" href="contributing.html#workflow">PR workflow</a>
+        <a class="nav-link" href="contributing.html#standards">Coding standards</a>
       </div>
     </aside>
 
@@ -109,6 +118,14 @@
         <li><strong>Per-instrument FX:</strong> Independent EQ, reverb, soft compressor, and ADSR envelopes routed per bus before soft analog saturation limiting.</li>
       </ul>
 
+      <h2 id="catalogs">Catalogs and localization</h2>
+      <ul>
+        <li><strong>112 ragas (<code>RagaCatalog.kt</code>):</strong> Covers 12 thaat/category groupings (Kafi, Bilawal, Kalyan, Khamaj, Bhairav, Asavari, Bhairavi, Marwa, Todi, Poorvi, Carnatic/Mixed) with aroha, avaroha, vadi, samvadi, prahar, default Tanpura preset, microtonal <code>swaraCents</code>, and <code>lehraDegrees</code>.</li>
+        <li><strong>61 taals (<code>TaalCatalog.kt</code>):</strong> Classical, Vilambit, Drut, Dhrupad, Thumri, Devotional, Ghazal, Folk, and Rare Classical cycles from 6-beat Dadra to 21-beat Ganesh Taal with explicit <code>vibhags</code>, <code>bols</code>, and <code>Sam / Taali / Khali</code> markers.</li>
+        <li><strong>Shruti editor:</strong> Allows overriding per-swara cent deviations and saving custom ragas locally or backing them up to Supabase.</li>
+        <li><strong>Languages and notation (<code>Strings.kt</code>):</strong> Supports English, Hindi (Devanagari), and French UI strings alongside Indian sargam and Western note notation.</li>
+      </ul>
+
       <h2 id="recording">Tuner, WAV recorder and MIDI</h2>
       <ul>
         <li><strong>Pitch tuner (<code>PitchDetector.kt</code>):</strong> Real-time microphone autocorrelation reporting nearest swara, frequency (Hz), and cent deviation.</li>
@@ -126,8 +143,10 @@
       <div class="toc-title">On this page</div>
       <a href="#tuning">Just intonation ratios</a>
       <a href="#instruments">Instrument synthesis</a>
+      <a href="#catalogs">Catalogs and localization</a>
       <a href="#recording">Tuner, WAV and MIDI</a>
     </aside>
   </div>
+  <script src="docs.js" defer></script>
 </body>
 </html>
