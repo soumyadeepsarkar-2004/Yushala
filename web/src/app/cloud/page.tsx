@@ -8,6 +8,9 @@ interface HealthData {
   status?: string;
   service?: string;
   storage?: string;
+  cache?: string;
+  supabaseCircuit?: string;
+  latencyMs?: { p50: number; p95: number; p99: number; samples: number };
   users?: number;
   communityItems?: number;
 }
@@ -81,28 +84,46 @@ export default function CloudPage() {
         ) : (
           <dl className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <dd className="figure text-5xl text-ink">
-                {loading ? "…" : data?.status === "ok" ? "Online" : "Checking"}
-              </dd>
+              {loading ? (
+                <div className="h-12 w-28 animate-pulse rounded-md bg-paper-3" aria-hidden="true" />
+              ) : (
+                <dd className="figure text-5xl text-ink">
+                  {data?.status === "ok" ? "Online" : "Checking"}
+                </dd>
+              )}
               <dt className="mt-1 text-sm text-muted">API status</dt>
             </div>
             <div>
-              <dd className="figure text-5xl text-ink">
-                {loading ? "…" : data?.storage ?? "unknown"}
-              </dd>
+              {loading ? (
+                <div className="h-12 w-32 animate-pulse rounded-md bg-paper-3" aria-hidden="true" />
+              ) : (
+                <dd className="figure text-5xl text-ink">
+                  {data?.storage ?? "unknown"}
+                </dd>
+              )}
               <dt className="mt-1 text-sm text-muted">Storage engine</dt>
             </div>
             <div>
-              <dd className="figure text-5xl text-ink">
-                {loading ? "…" : data?.communityItems ?? 0}
-              </dd>
+              {loading ? (
+                <div className="h-12 w-16 animate-pulse rounded-md bg-paper-3" aria-hidden="true" />
+              ) : (
+                <dd className="figure text-5xl text-ink">
+                  {data?.communityItems ?? 0}
+                </dd>
+              )}
               <dt className="mt-1 text-sm text-muted">Community presets</dt>
             </div>
             <div>
-              <dd className="figure text-5xl text-ink">
-                {loading ? "…" : data?.users ?? 0}
-              </dd>
-              <dt className="mt-1 text-sm text-muted">Registered accounts</dt>
+              {loading ? (
+                <div className="h-12 w-16 animate-pulse rounded-md bg-paper-3" aria-hidden="true" />
+              ) : (
+                <dd className="figure text-5xl text-ink">
+                  {data?.latencyMs ? `${data.latencyMs.p95}ms` : `${data?.users ?? 0}`}
+                </dd>
+              )}
+              <dt className="mt-1 text-sm text-muted">
+                {data?.latencyMs ? "p95 API latency" : "Registered accounts"}
+              </dt>
             </div>
           </dl>
         )}

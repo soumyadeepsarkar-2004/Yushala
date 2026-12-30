@@ -5,8 +5,11 @@ import { Play, Search, Square } from "lucide-react";
 import { TAALS, TAAL_CATEGORIES, type TaalEntry } from "@/lib/catalog";
 import { yushalaAudio } from "@/lib/audio";
 
+import { useDebouncedValue } from "@/lib/useDebouncedValue";
+
 export default function TaalsPage() {
   const [query, setQuery] = useState("");
+  const debouncedQuery = useDebouncedValue(query, 180);
   const [category, setCategory] = useState("All");
   const [selectedId, setSelectedId] = useState<string>(TAALS[0]?.id ?? "teentaal");
   const [playing, setPlaying] = useState(false);
@@ -18,7 +21,7 @@ export default function TaalsPage() {
     TAALS.find((t) => t.id === selectedId) ?? TAALS[0];
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = debouncedQuery.trim().toLowerCase();
     return TAALS.filter((t) => {
       if (category !== "All" && t.category !== category) return false;
       if (!q) return true;
@@ -28,7 +31,7 @@ export default function TaalsPage() {
         String(t.matras).includes(q)
       );
     });
-  }, [query, category]);
+  }, [debouncedQuery, category]);
 
   useEffect(() => {
     if (timerRef.current !== null) {
@@ -201,7 +204,27 @@ export default function TaalsPage() {
             </tr>
           </thead>
           <tbody>
-            {filtered.map((t) => (
+            {filtered.length === 0 ? (
+              <tr>
+                <td colSpan={6} className="py-12 text-center">
+                  <p className="font-display text-2xl text-ink">No matching taals</p>
+                  <p className="mt-1 text-sm text-muted">
+                    Try searching by matra count, category, or clear filters.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuery("");
+                      setCategory("All");
+                    }}
+                    className="btn-ghost mt-4"
+                  >
+                    Clear filters
+                  </button>
+                </td>
+              </tr>
+            ) : (
+              filtered.map((t) => (
               <tr key={t.id}>
                 <td className="font-display text-2xl font-medium text-ink">
                   {t.name}
@@ -230,7 +253,8 @@ export default function TaalsPage() {
                   </button>
                 </td>
               </tr>
-            ))}
+            ))
+            )}
           </tbody>
         </table>
       </div>

@@ -1,0 +1,27 @@
+name: Post-Deploy Smoke Check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Render backend health & p95 endpoint
+        run: |
+          curl -fsS --max-time 25 https://yushala-cloud-backend.onrender.com/api/health | tee health.json
+          grep -q '"status":"ok"' health.json
+
+      - name: Check sample packs endpoint
+        run: |
+          curl -fsS --max-time 20 https://yushala-cloud-backend.onrender.com/api/packs | grep -q '"packs"'
+
+      - name: Check Vercel web routes
+        run: |
+          for route in "/" "/ragas" "/taals" "/instruments" "/guide" "/cloud" "/contribute"; do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 20 "https://yushala.vercel.app${route}")
+            echo "${route} -> HTTP ${code}"
+            test "$code" -eq 200
+          done

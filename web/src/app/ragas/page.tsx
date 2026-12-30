@@ -6,9 +6,15 @@ import { PITCH_OPTIONS, RAGAS, THAATS, type RagaEntry } from "@/lib/catalog";
 import { yushalaAudio } from "@/lib/audio";
 import { RagaSparkline } from "@/components/RagaSparkline";
 
+import { useDebouncedValue } from "@/lib/useDebouncedValue";
+
+const PAGE_SIZE = 25;
+
 export default function RagasPage() {
   const [query, setQuery] = useState("");
+  const debouncedQuery = useDebouncedValue(query, 180);
   const [thaat, setThaat] = useState("All");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [pitchIdx, setPitchIdx] = useState(1);
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [noteIdx, setNoteIdx] = useState<number | null>(null);
@@ -16,7 +22,7 @@ export default function RagasPage() {
   const pitch = PITCH_OPTIONS[pitchIdx];
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = debouncedQuery.trim().toLowerCase();
     return RAGAS.filter((r) => {
       if (thaat !== "All" && r.thaat !== thaat) return false;
       if (!q) return true;
@@ -27,7 +33,10 @@ export default function RagasPage() {
         r.aroha.join(" ").toLowerCase().includes(q)
       );
     });
-  }, [query, thaat]);
+  }, [debouncedQuery, thaat]);
+
+  const visibleRagas = filtered.slice(0, visibleCount);
+  const hasMore = filtered.length > visibleCount;
 
   const audition = (raga: RagaEntry) => {
     setPlayingId(raga.id);
@@ -117,7 +126,28 @@ export default function RagasPage() {
             </tr>
           </thead>
           <tbody>
-            {filtered.map((r) => {
+            {visibleRagas.length === 0 ? (
+              <tr>
+                <td colSpan={7} className="py-12 text-center">
+                  <p className="font-display text-2xl text-ink">No matching ragas</p>
+                  <p className="mt-1 text-sm text-muted">
+                    Try a different name, thaat, or clear your search filter.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuery("");
+                      setThaat("All");
+                      setVisibleCount(PAGE_SIZE);
+                    }}
+                    className="btn-ghost mt-4"
+                  >
+                    Clear filters
+                  </button>
+                </td>
+              </tr>
+            ) : (
+              visibleRagas.map((r) => {
               const isPlaying = playingId === r.id;
               return (
                 <tr key={r.id}>
@@ -162,10 +192,23 @@ export default function RagasPage() {
                   </td>
                 </tr>
               );
-            })}
+            })
+            )}
           </tbody>
         </table>
       </div>
+
+      {hasMore && (
+        <div className="mt-8 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+            className="btn-ghost"
+          >
+            Show more ({filtered.length - visibleCount} remaining)
+          </button>
+        </div>
+      )}
     </div>
   );
 }
