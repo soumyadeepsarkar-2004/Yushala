@@ -7,6 +7,7 @@ import { yushalaAudio } from "@/lib/audio";
 import { RagaSparkline } from "@/components/RagaSparkline";
 
 import { useDebouncedValue } from "@/lib/useDebouncedValue";
+import { ALANKAR_PATTERNS } from "@/lib/alankars";
 
 const PAGE_SIZE = 25;
 
@@ -16,10 +17,13 @@ export default function RagasPage() {
   const [thaat, setThaat] = useState("All");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [pitchIdx, setPitchIdx] = useState(1);
+  const [alankarId, setAlankarId] = useState("straight");
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [noteIdx, setNoteIdx] = useState<number | null>(null);
 
   const pitch = PITCH_OPTIONS[pitchIdx];
+  const alankar =
+    ALANKAR_PATTERNS.find((a) => a.id === alankarId) ?? ALANKAR_PATTERNS[0];
 
   const filtered = useMemo(() => {
     const q = debouncedQuery.trim().toLowerCase();
@@ -40,7 +44,8 @@ export default function RagasPage() {
 
   const audition = (raga: RagaEntry) => {
     setPlayingId(raga.id);
-    yushalaAudio.playRagaAroha(pitch.saHz440, raga.arohaSemitones, "Natural", (i) => {
+    const phrase = alankar.build(raga.arohaSemitones);
+    yushalaAudio.playRagaAroha(pitch.saHz440, phrase, "Natural", (i) => {
       setNoteIdx(i);
       if (i === null) setPlayingId(null);
     });
@@ -85,6 +90,21 @@ export default function RagasPage() {
               {PITCH_OPTIONS.map((p, i) => (
                 <option key={p.label} value={i}>
                   {p.label} ({p.saHz440.toFixed(1)} Hz)
+                </option>
+              ))}
+            </select>
+            <label htmlFor="raga-alankar" className="text-sm text-muted">
+              Alankar
+            </label>
+            <select
+              id="raga-alankar"
+              value={alankarId}
+              onChange={(e) => setAlankarId(e.target.value)}
+              className="h-11 rounded-pill border border-rule bg-paper-2 px-4 text-sm text-ink"
+            >
+              {ALANKAR_PATTERNS.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.label}
                 </option>
               ))}
             </select>
