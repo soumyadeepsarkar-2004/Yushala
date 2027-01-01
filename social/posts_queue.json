@@ -1,0 +1,117 @@
+{
+  "updatedAt": "2027-01-01",
+  "platforms": {
+    "instagram": [
+      {
+        "id": "ig-01",
+        "format": "reel_9x16",
+        "status": "published",
+        "url": "https://www.instagram.com/yushalastudio/reel/DhVLUamqqMz/",
+        "topic": "Launch Reel — Stop Paying For Riyaz",
+        "metrics": { "views": 127, "likes": 2, "comments": 0 }
+      },
+      {
+        "id": "ig-02",
+        "format": "reel_9x16",
+        "status": "published",
+        "url": "https://www.instagram.com/yushalastudio/reel/DhV2nKeK0Lj/",
+        "topic": "v3 Launch Film — 138.59 Hz / Stop paying for Sa.",
+        "metrics": { "views": 47, "likes": 2, "comments": 0 }
+      },
+      {
+        "id": "ig-03",
+        "format": "feed_post",
+        "status": "published",
+        "url": "https://www.instagram.com/yushalastudio/p/DhqGKh_qvpt/",
+        "topic": "6 Alankar patterns + call for contributors"
+      },
+      {
+        "id": "ig-04",
+        "format": "carousel_1080x1350",
+        "status": "ready",
+        "topic": "Why most riyaz apps sound robotic (5-slide breakdown)",
+        "cta": "Save for practice & try free at yushala.vercel.app"
+      },
+      {
+        "id": "ig-05",
+        "format": "reel_9x16",
+        "status": "ready",
+        "topic": "Web preview vs Android real acoustic samples (honest side-by-side)",
+        "cta": "Download APK or contribute samples at yushala.vercel.app/contribute"
+      }
+    ],
+    "youtube": [
+      {
+        "id": "yt-01",
+        "format": "short_9x16",
+        "status": "published",
+        "url": "https://www.youtube.com/watch?v=EI_1-YvDZdo",
+        "topic": "Stop paying for Sa. — Free Open-Source Riyaz Studio #Shorts"
+      },
+      {
+        "id": "yt-02",
+        "format": "landscape_16x9",
+        "status": "private_ready",
+        "url": "https://www.youtube.com/watch?v=GPpViG9la8E",
+        "topic": "Stop paying for Sa. — Full Launch Film"
+      },
+      {
+        "id": "yt-03",
+        "format": "short_9x16",
+        "status": "idea",
+        "topic": "Raga Yaman vs Bhairav in pure Just Intonation (20s)"
+      }
+    ],
+    "x": [
+      {
+        "id": "x-01",
+        "format": "video_post",
+        "status": "published",
+        "topic": "Pinned v3 Launch Film"
+      },
+      {
+        "id": "x-02",
+        "format": "text_post",
+        "status": "published",
+        "url": "https://x.com/yushalastudio/status/2138351413361324542",
+        "topic": "Shipped 6 Alankar patterns from r/icm feedback"
+      },
+      {
+        "id": "x-03",
+        "format": "text_post",
+        "status": "published",
+        "url": "https://x.com/yushalastudio/status/2139014524334403613",
+        "topic": "Be Inside Yushala — call for acoustic contributors"
+      },
+      {
+        "id": "x-04",
+        "format": "text_post",
+        "status": "published",
+        "url": "https://x.com/yushalastudio/status/2139015295826276559",
+        "topic": "Why most riyaz apps sound robotic"
+      },
+      {
+        "id": "x-05",
+        "format": "text_post",
+        "status": "published",
+        "url": "https://x.com/yushalastudio/status/2139038183430275104",
+        "topic": "Raga Yaman vs Bhairav in 10 seconds"
+      },
+      {
+        "id": "x-06",
+        "format": "poll",
+        "status": "ready",
+        "topic": "Which real acoustic instrument should we record next? (Tanpura / Tabla / Harmonium / Swarmandal)"
+      }
+    ],
+    "reddit": [
+      {
+        "id": "rd-01",
+        "format": "discussion",
+        "status": "published",
+        "url": "https://www.reddit.com/r/icm/comments/1ysrwdp/i_built_yushala_a_free_opensource_hindustani/",
+        "topic": "r/icm launch showcase (12 upvotes, 4 user comments + 4 OP replies)"
+      }
+    ]
+  }
+}
